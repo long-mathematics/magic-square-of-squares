@@ -83,7 +83,7 @@ If $r=s=1$, then $C=-t/2$. The possibilities $\pm1,\pm1/2$ conflict with distinc
 
 It remains to take $r=2$, $s=\pm1$, $|t|=1$. Replacing $\theta$ by $\theta+\pi$ allows $t=1$ since $-1$ is a square in the rational circle. The sum of the squares of the two coefficients of $\sin w,\cos w$ is a rational square, as this coefficient vector is a rational multiple of $(\cos w,-\sin w)$. Put $u=S/(1+C)$, so $C=(1-u^2)/(1+u^2)$ and $u\ne0$.
 
-* For $s=-1$ the squared length is $2(1+C)(5-4C)$. This requires $(1+u^2)(1+9u^2)$ to be a square, by substituting $C$ and clearing the squared denominator. Hence $x=9u^2$ is a positive square abscissa on $E_+: y^2=x(x+1)(x+9)$. No such abscissa occurs.
+* For $s=-1$ the squared length is $2(1+C)(5-4C)$. Substitution gives $4(1+9u^2)/(1+u^2)^2$, so $1+9u^2$ is a square. Also $1+u^2=1/\cos^2(\theta/2)$ is a rational square because the phase $e^{i\theta}$ is a square on the rational circle. Thus $(1+u^2)(1+9u^2)$ is a square. Hence $x=9u^2$ is a positive square abscissa on $E_+: y^2=x(x+1)(x+9)$. No such abscissa occurs.
 * For $s=1$ the squared length is $8C^2+6C+2=4(u^4-3u^2+4)/(1+u^2)^2$. Write $v^2=u^4-3u^2+4$ and $X=(v+2)/u^2$. Then $(X^2-1)u^2=4X-3$. Thus $x=4X-3,\ y=4u(X^2-1)$ give a point with nonzero ordinate on $E_7:y^2=x(x-1)(x+7)$. This too is impossible.
 
 ## Two equal pairs of coefficients

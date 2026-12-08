@@ -46,6 +46,10 @@ The following 14 points are known. Only the first two rows are needed for the ex
 | $3/2$ | $\pm10$ | $-2$ |
 | $1/4$ | $\pm5/4$ | $1/2$ |
 
+The first four rows exhaust **all points with $x$ integral at two**, equivalently all odd $t$. The fifth exhausts the separate class $t\equiv0\pmod{16}$. For $t\equiv1\pmod4$ the [rank-two elliptic cover](genus-two-one.md) gives $t=1,5$. For $t\equiv0\pmod{16}$ the [rank-one cover](genus-two-zero.md) gives $t=0$.
+
+The two unresolved classes are $t\equiv-2\pmod{16}$ and $v_2(t)=-1$. The last two rows exhibit points in them. A [bounded search](../code/curve_search.gp) through naive height $10^6$ in $x$ (the maximum of the absolute numerator and the positive denominator in lowest terms) finds exactly the 14 points displayed. It also checks the genus-three curve in $u$ and its quotient in $u^2$ to the same height. Search alone gives no upper bound on heights.
+
 ## Reproduction
 
 Run from the repository root with PARI/GP, Python 3 and a SageMath-enabled interpreter for the last command. Check the GP output for errors as well as the printed success messages.
@@ -54,7 +58,10 @@ Run from the repository root with PARI/GP, Python 3 and a SageMath-enabled inter
 gp -fq code/genus_two_descent.gp
 gp -fq code/genus_two_unit.gp
 python3 code/genus_three_covers.py
-sage -python code/genus_three.py
+gp -fq -s 128M code/genus_two_one.gp
+gp -fq code/genus_two_zero.gp
+gp -fq code/curve_search.gp
+python code/genus_three.py
 ~~~
 
 The checkers verify arithmetic used in the proofs. The rank bounds, lifting arguments and implications for the original problem also require the mathematical arguments linked above.

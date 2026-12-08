@@ -1,0 +1,57 @@
+\\ Rank bound and logarithm for the t = 0 disc of the genus-two curve.
+\\ Run with gp -fq code/genus_two_zero.gp.
+check(ok,msg)=if(!ok,error(msg));
+kp=y^3-3*y^2-4*y+16; K=bnfinit(kp,1); a=Mod(y,kp)/2;
+F=x^3-x+1; d=-a; c=d*subst(F,x,a);
+check(2*a^3-3*a^2-2*a+4==0,"base cubic");
+B=x^3+d*subst(deriv(F),x,a)*x^2+3*a*d*c*x+d*c^2;
+check(lift((x-a)^3*subst(B,x,c/(x-a))-c^2*d*F)==0,"map");
+E=ellinit([0,polcoef(B,2),0,polcoef(B,1),polcoef(B,0)],K);
+T=[subst(F,x,a),subst(F,x,a)];
+check(ellisoncurve(E,T) && a+c/T[1]==0,"base point");
+lp=polresultant(lift(B),kp,y); lp=lp/content(lp);
+check(poldegree(lp)==9 && polisirreducible(lp),"absolute polynomial");
+red=polredbest(lp,1); L=bnfinit(red[1],1); b=red[2];
+al=Mod(nfisincl(kp,L.pol,1),L.pol)/2;
+emb(w)=subst(lift(w),y,2*al);
+check(sum(i=0,3,emb(polcoef(B,i))*b^i)==0,"embedding");
+check(L.no==1 && bnfcertify(L)==1 && L.sign==[1,4],"class group");
+print("Certified degree-nine field, class number 1, signature ",L.sign);
+sortpr(V)=vecsort(V,P->P.f);
+p2=sortpr(idealprimedec(K,2));
+p5=select(P->nfeltval(K,a-3,P)>0,idealprimedec(K,5));
+check(apply(P->[P.e,P.f,nfeltval(K,a,P)],p2)==[[1,1,-1],[1,2,1]],"dyadic places");
+check(#p5==1 && p5[1].f==1,"place above 5");
+bad=idealfactor(K,poldisc(B));
+check(#bad[,1]==6 && apply(P->nfeltval(K,poldisc(B),P),p2)==[-12,6],"dyadic discriminant");
+check(nfeltval(K,poldisc(B),p5[1])==4,"5 discriminant");
+check(sum(i=1,6,bad[i,1].p==23 && bad[i,2]==1)==3,"remaining discriminant");
+l2=sortpr(idealprimedec(L,2));
+l5=sortpr(select(P->nfeltval(L,al-3,P)>0,idealprimedec(L,5)));
+check(apply(P->[P.e,P.f,nfeltval(L,al,P)],l2)==[[1,3,-1],[1,6,1]],"dyadic extensions");
+check(apply(P->[P.e,P.f],l5)==[[1,1],[1,2]],"extensions above 5");
+gen(P)=nfbasistoalg(L,bnfisprincipal(L,P,3)[2]);
+localdata(P)=[P,gen(P),idealstar(L,idealpow(L,P,if(P.p==2,3,1)),2,2)];
+bits(w,h)={my(v=nfeltval(L,w,h[1]),u=w/h[2]^v);concat([v%2],Vec(ideallog(L,u,h[3]))%2)};
+encode(w,Z)=concat(apply(h->bits(w,h),Z))~;
+columns(V,Z)=Mod(Mat(apply(w->encode(w,Z),V)),2);
+places=concat(p2,p5); W=[[l2[1]],[l2[2]],l5];
+S=concat(concat([Mod(-1,L.pol)],L.fu),apply(gen,l5));
+U=[[-5/8],[3*a-7,a/2],[-100]];
+constraint(i)={
+  my(Z=apply(localdata,W[i]),A=columns(apply(q->emb(q)-b,U[i]),Z));
+  for(j=1,#U[i],check(nfislocalpower(K,places[i],subst(B,x,U[i][j]),2),"local point"));
+  check(matrank(A)==[1,2,1][i],"local dimension");
+  matker(A~)~*columns(S,Z)
+};
+M=matconcat([constraint(1);constraint(2);constraint(3)]);
+check(#S==7 && matrank(M)==6,"rank bound");
+print("Local dimensions 1, 2, 1. Seven global candidates, constraint rank six.");
+P=p2[2]; u=a/2;
+v(w)=nfeltval(K,w,P);
+check(v(u)==0 && v(u^2+u+1)>0,"residue direction");
+check(vector(3,j,v(polcoef(B,j-1)))==[3,3,1] && v(T[1]-1)>0,"local model");
+Q=ellmul(E,T,2); z=-Q[1]/Q[2];
+check(v(z)==1 && v(z/2-1)>0,"formal logarithm");
+print("At the quadratic dyadic place log(T) reduces to 1, the tangent to 1/u outside F2.");
+quit;

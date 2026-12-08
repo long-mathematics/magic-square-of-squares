@@ -37,7 +37,7 @@ check(#S==9 && matrank(M)==7,"global dimension bound");
 print("Local ranks 4 and 1. Global candidates ",#S,", constraint rank ",matrank(M),".");
 T=[[-a^2+4*a-3,-4*a^2+5*a-4],[1-a^2,-2*a^2-a+4]];
 coord(w)=vector(3,j,polcoef(lift(w),j-1))~;
-shortlog(P)={my(Q=ellmul(E,P,2),z=-Q[1]/Q[2]);check(valuation(lift(z),2)==1,"formal parameter");coord(z/2)};
+shortlog(P)={my(Q=ellmul(E,P,2),z=-Q[1]/Q[2]);check(valuation(lift(Q[1]),2)==-2 && valuation(lift(Q[2]),2)==-3 && valuation(lift(z),2)==1,"formal parameter");coord(z/2)};
 for(i=1,2,check(ellisoncurve(E,T[i]) && a+c/T[i][1]==[-1,3][i],"lift"));
 A=Mat(apply(shortlog,T));
 check(lift(A*Mod(1,4))==[3,3;3,1;1,1],"logarithms");

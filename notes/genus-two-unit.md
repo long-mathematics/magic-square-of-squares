@@ -55,7 +55,7 @@ At 5 one can use $X=5$. The certificate checks local solubility and independence
 
 Use the unramified cubic $K_2$ with basis $1,\alpha,\alpha^2$ and the elliptic logarithm for the differential $dX/(2Y)$. On the formal subgroup with parameter $z=-X/Y$ the logarithm is $z$ plus odd terms of degree at least three with 2-integral coefficients. Indeed the invariant differential has integral expansion with constant term one and is even in $z$, so only odd denominators occur on integration. The logarithm extends to the whole local group by multiplying into this subgroup and dividing the resulting logarithm by the same integer. This applies at bad reduction as well.
 
-The points $2P_i$ have formal parameter of valuation one. Hence $\log P_i\equiv z(2P_i)/2\bmod4$. In the indicated basis the two columns modulo 4 are
+The coordinates of both $2P_i$ have valuations $(-2,-3)$, so they lie in the formal subgroup with parameter of valuation one. Hence $\log P_i\equiv z(2P_i)/2\bmod4$. In the indicated basis the two columns modulo 4 are
 $$
 \begin{pmatrix}3&3\\3&1\\1&1\end{pmatrix}.
 $$
