@@ -6,6 +6,12 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 ## Rank three
 
+**[Intermediate-exponent result](notes/rank-three-intermediate.md).** We propose a proof excluding every center root $e=p^2qr$ for distinct primes. A rank-three example would need **at least five prime factors counted with multiplicity**. The [independent audit](audits/schwarz-p2qr.md) reduces 134 weighted patterns to 16. Laurent polynomial identities, local congruences and elliptic descent exclude all 16, even for disjoint composite groups with those same row directions.
+
+* [Equal pairs of weights](notes/rank-three-pairs.md) give unconditional finiteness for every fixed ratio. If all nonextreme entries occur in one column, the [ratio of larger to smaller weight must be below 4/3](notes/rank-three-gap.md).
+* [Zero-coefficient relations](notes/rank-three-zero.md) exclude infinite families by denominator parity and elliptic descent.
+* [Local tests](notes/rank-three-local.md) handle unequal valuations and include a signed quartic obstruction independent of rank.
+
 **[Proposed exclusion theorem](notes/rational-points.md).** A primitive magic square must have valuation rank four if every Gaussian exponent at $p^k\parallel e$ is $0$ or $\pm k$. In particular this holds for **every squarefree center root**. The [earlier reduction](notes/rank-three-finiteness.md) eliminates seven relation patterns and reduces the eighth to two curves. We now exclude all admissible lifts on both curves by 2-descent, a Mordell–Weil sieve and elliptic Chabauty. The proofs are unrefereed.
 
 | Part of the argument | Scope |
@@ -18,7 +24,7 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 **[Rational points on the two curves](notes/rational-points.md).** The genus-three curve has exactly four rational points. For the genus-two curve we have 14 points, a proof that they exhaust all cases needed for the theorem, and a [sieve and reconstruction proof](notes/genus-two-height.md) that any additional point must have $x$ of height greater than $2\cdot10^{15}$.
 
-**Open cases.** A rank-three solution would require a prime power with an intermediate exponent $0<|n_{pj}|<k$. Rank four remains a separate problem. The [rational-point record](notes/rational-points.md) distinguishes the complete genus-three computation from the more general question of enumerating every genus-two point.
+**Open cases.** A rank-three solution would require a prime power with an intermediate exponent $0<|n_{pj}|<k$. The general cases $p^3qr$, $p^2q^2r$ and $p^2qrs$ still need work. Rank four remains a separate problem. The [rational-point record](notes/rational-points.md) distinguishes the complete genus-three computation from the more general question of enumerating every genus-two point.
 
 ## Three routes toward nonexistence
 
@@ -57,7 +63,7 @@ Each audit identifies the paper version, checked statements, new deductions and 
 
 ## Reproduce the checks
 
-Run from the repository root with Python 3.10 or later, with assertions enabled. The scripts in the following block use only the standard library. The [curve computations](notes/rational-points.md#reproduction) additionally use PARI/GP and SageMath, with C++17 and GMP for the height certificate.
+Run from the repository root with Python 3.10 or later, with assertions enabled. The scripts in the following block use only the standard library. The [intermediate-exponent certificates](notes/rank-three-intermediate.md#6-reproduction-and-limits) use Python, SageMath and PARI/GP. The [curve computations](notes/rational-points.md#reproduction) additionally use PARI/GP and SageMath, with C++17 and GMP for the height certificate.
 
 ~~~sh
 python3 code/check_valuations.py
