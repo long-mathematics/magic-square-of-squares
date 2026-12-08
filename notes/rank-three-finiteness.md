@@ -1,5 +1,7 @@
 # Finiteness for rank three with zero or extreme exponents
 
+**Follow-up.** The [rational-point calculations](rational-points.md) exclude all admissible lifts on both curves. This note records the reduction they use.
+
 **Research note · 8 December 2026.** The result below combines the row classification, the prime comparisons, and the geometry of explicit curves. It is a proposed proof, developed with AI and not independently refereed. The assertion is ineffective and does not settle nonexistence.
 
 ## Theorem and scope

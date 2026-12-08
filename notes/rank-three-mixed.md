@@ -1,6 +1,6 @@
 # Additional arithmetic restrictions on the mixed 1122 curves
 
-**Research note · 8 December 2026.** This note strengthens the necessary conditions in [the finiteness theorem](rank-three-finiteness.md). Its arguments are supplementary. We still cannot exclude every rational lift.
+**Research note · 8 December 2026.** This note strengthens the necessary conditions in [the finiteness theorem](rank-three-finiteness.md). Its arguments are supplementary. The later [rational-point calculations](rational-points.md) exclude all admissible lifts without requiring the height search.
 
 Use the [normalized angles](rank-three-characters.md) and choose the corner and edge of weight one as $a,c=a+b$. Put $d=a-b$. In order $a,c,b,d$ the signed relation has weights $(1,\sigma,2r,2s)$ with $\sigma,r,s\in\{\pm1\}$. Let $R_j=\cos\theta_j$ for each offset $j$. Use $A=R_a,\ C=\sigma R_c,\ B=rR_b,\ D=sR_d$. Thus the four phases with these real parts and unchanged imaginary parts have all-positive relation magnitudes, since negating a real part sends a phase to its negative conjugate. The extra minus signs are allowed for valuation calculations.
 

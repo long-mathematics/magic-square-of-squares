@@ -6,7 +6,7 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 ## Rank three
 
-**[Main result and proof map](notes/rank-three-finiteness.md).** We obtain a finiteness result for primitive rank-three squares when every exponent at $p^k\parallel e$ is $0$ or $\pm k$. This includes every squarefree center root $e$. The argument remains unrefereed. Seven of the eight possible relation types are eliminated. In the last type, the two coefficients of magnitude one must occur at a corner and an edge. Two explicit curves of genera two and three account for what remains. Faltings' theorem gives finiteness and leaves the possibility of isolated solutions.
+**[Proposed exclusion theorem](notes/rational-points.md).** A primitive magic square must have valuation rank four if every Gaussian exponent at $p^k\parallel e$ is $0$ or $\pm k$. In particular this holds for **every squarefree center root**. The [earlier reduction](notes/rank-three-finiteness.md) eliminates seven relation patterns and reduces the eighth to two curves. We now exclude all admissible lifts on both curves by 2-descent, a Mordell–Weil sieve and elliptic Chabauty. The proofs are unrefereed.
 
 | Part of the argument | Scope |
 |---|---|
@@ -16,7 +16,7 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 | [Restrictions on the surviving 1122 curves](notes/rank-three-mixed.md) | An exact search gives $PQ>10^{11}$, where $PQ$ is the product of the prime powers with a zero exponent in one pair. It is independent of the size of the other prime factors. |
 | [Geometry for general relations](notes/rank-three-geometry.md) | Includes intermediate exponents. Every fixed ratio of two proportional columns allows only finitely many squares. The corner ratio 2 to 1 and edge ratio 3 to 1 are impossible. |
 
-**Open cases.** We need the rational points that actually lift from the two curves and a way to handle general rank-three relations with $0<|n_{pj}|<k$. Rank four remains a separate problem.
+**Open cases.** A rank-three solution would require a prime power with an intermediate exponent $0<|n_{pj}|<k$. Rank four remains a separate problem. The [rational-point record](notes/rational-points.md) distinguishes the complete genus-three computation from the more general question of enumerating every genus-two point.
 
 ## Three routes toward nonexistence
 
@@ -55,7 +55,7 @@ Each audit identifies the paper version, checked statements, new deductions and 
 
 ## Reproduce the checks
 
-Run from the repository root with Python 3.10 or later, with assertions enabled. The scripts below use only the standard library.
+Run from the repository root with Python 3.10 or later, with assertions enabled. The scripts in the following block use only the standard library. The [curve computations](notes/rational-points.md#reproduction) additionally use PARI/GP and SageMath.
 
 ~~~sh
 python3 code/check_valuations.py

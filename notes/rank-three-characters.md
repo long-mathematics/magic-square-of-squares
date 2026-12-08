@@ -130,7 +130,7 @@ $$
 w^2=u^8-16u^6+126u^4+80u^2+1.
 $$
 
-This polynomial is squarefree, giving genus three. Squarefreeness in both calculations can be checked by Euclidean division modulo 7. By [Faltings' theorem](https://doi.org/10.1007/BF01388432) each curve has only finitely many rational points. Each $x$ leaves finitely many $t$ by the displayed quadratic, then finitely many $a,b$ by the doubled-pair equation, which has nonzero right side $1-x^2$. Hence only finitely many primitive squares can arise from the mixed placements. Computing those rational points is open here.
+This polynomial is squarefree, giving genus three. Squarefreeness in both calculations can be checked by Euclidean division modulo 7. By [Faltings' theorem](https://doi.org/10.1007/BF01388432) each curve has only finitely many rational points. Each $x$ leaves finitely many $t$ by the displayed quadratic, then finitely many $a,b$ by the doubled-pair equation, which has nonzero right side $1-x^2$. Hence only finitely many primitive squares can arise from the mixed placements. The [follow-up calculations](rational-points.md) resolve the lifting question.
 
 ## Elliptic certificates
 
