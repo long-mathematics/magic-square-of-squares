@@ -1,0 +1,97 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.87in,top=0.89in,bottom=0.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00685F}
+\definecolor{ink}{HTML}{182C3A}
+\definecolor{pale}{HTML}{EDF6F4}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Why simultaneous multiplication breaks a magic square of squares}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}NUMBER THEORY \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink}8 December 2026}
+\fancyfoot[L]{\small\sffamily\color{sea}Magic squares of squares \quad / \quad Elliptic curves}
+\fancyfoot[R]{\small\sffamily\thepage\enspace / \enspace 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\subt}[1]{\par\vspace{4pt}{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\ord}{v_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{{\raggedright\fontsize{22}{25}\selectfont\color{ink}\bfseries #1\par}}
+\begin{document}\color{ink}
+\heading{Why simultaneous multiplication\\ breaks a magic square of squares}
+\boxnote{\textbf{Proposition.} Start with any hypothetical primitive $3\times3$ magic square of nine distinct positive integer squares. In Robertson's elliptic-curve description, multiply all three points by the same integer $m$ with $|m|\ge2$. The resulting nine entries cannot be arranged into \emph{any} magic square, even after common rescaling.}
+\subt{1. The candidate transformation}
+Write the center entry as $c$. Solving the linear magic conditions gives the array on the left. Regrouping its entries gives the three progressions on the right.
+\[
+\begin{pmatrix}
+c+a&c-a-b&c+b\\
+c-a+b&c&c+a-b\\
+c-b&c+a+b&c-a
+\end{pmatrix}
+\qquad\longrightarrow\qquad
+(t-a,\ t,\ t+a),\quad t\in\{c-b,c,c+b\}.
+\]
+We may take $a,b>0$ by symmetry. Opposite entries add to $2c$. If $c$ were even, reducing the sum of each pair of squares modulo 4 would make all nine roots even, contradicting primitivity. Hence all roots are odd, all entries are $1\bmod 8$, and $8\mid a,b$.
+
+Each progression gives a rational point $P_t=(t,\pm\sqrt{(t-a)t(t+a)})$ on
+\[
+E_a:\quad y^2=x^3-a^2x.
+\]
+Put $r_t=x([m]P_t)$. The candidate replaces each progression by $(r_t-a,r_t,r_t+a)$. This preserves the three square conditions within each progression. Indeed, for a point with $x$-coordinate $u$, the doubling formula gives
+\[
+x(2P)=\frac{(u^2+a^2)^2}{4y^2},\qquad
+x(2P)\pm a=\frac{(u^2\pm 2au-a^2)^2}{4y^2}.
+\]
+For odd $m$ the same conclusion follows from the usual 2-descent criterion: a finite point with $x,x-a,x+a$ nonzero squares is twice a rational point. Thus $[m]P_t$ is also a double. The calculation on page 2 rules out poles at these inputs.
+\subt{2. Why rearranging the output cannot help}
+Let $\mu$ be the mean of the three $r_t$, also the mean of the nine outputs. Any $3\times3$ magic square has opposite entries summing to twice its mean, so the third central moment vanishes. With $d_t=r_t-\mu$ we would have
+\[
+0=\sum_t\big((d_t-a)^3+d_t^3+(d_t+a)^3\big)
+ =3\sum_t d_t^3=9\prod_t d_t,
+\]
+since $\sum_t d_t=0$. One of the three $r_t$ must therefore be the mean of the other two. We will show that all three choices fail.
+
+For example, doubling already fails in the original order. On $t>a$ its output is
+\[
+ r_t=\frac{t}{4}-\frac{a^2}{4t}+\frac{a^2}{2}\left(\frac{1}{t-a}+\frac{1}{t+a}\right).
+\]
+Its second derivative is $a^2((t-a)^{-3}+(t+a)^{-3}-1/(2t^3))>0$, so the two outer terms average to more than the middle one. The next argument covers all multipliers and all orders.
+\vfill
+{\small\textbf{Background.} J. P. Robertson, \href{https://doi.org/10.1080/0025570X.1996.11996457}{\emph{Magic Squares of Squares}}, Mathematics Magazine 69 (1996), 289--293. The multiplier obstruction below is a separate deduction.}
+\newpage
+\heading{An exact obstruction at the prime 2}
+Write $\ord$ for the exponent of 2 in a nonzero rational number. Use $\Z_2$ for the 2-adic integers. For $G_m(t)=m^2x([m]P_t)$ we prove
+\[
+\boxed{\ \ord\big(G_m(c-b)+G_m(c+b)-2G_m(c)\big)
+=1+2\ord(a)+2\ord(b)+\ord(m^4-1).\ }
+\]
+\subt{3. Coefficients from commuting with doubling}
+Put $z=a^2/t^2$. There is a rational function $A_m(z)$ regular at $0$ such that
+\[
+G_m(t)=tA_m(z),\quad A_m(0)=1,\qquad B(z):=A_2(z)=\frac{(1+z)^2}{1-z}.
+\]
+Indeed, scaling $x=au$, $y=a^{3/2}v$ over an algebraic closure reduces to $E_1$. The $x$-coordinate of multiplication by $m$ on $E_1$ is rational in $u$ by invariance under negation. It is odd in $u$ because $(u,v)\mapsto(-u,iv)$ commutes with multiplication. Its leading term at infinity is $u/m^2$, since in the local parameter $s=-u/v$ we have $u\sim s^{-2}$ and $[m]^*s=ms+O(s^2)$. Dividing by $u$ therefore gives a rational function of $u^{-2}$ as asserted.
+
+Write $A=A_m=1+\sum_{k\ge1}h_k z^k$ and $B=1+\sum_{k\ge1}b_kz^k$. Commuting $[2]$ and $[m]$ gives
+\[
+B(z)A\!\left(\frac{16z}{B(z)^2}\right)=A(z)B\!\left(\frac{m^4z}{A(z)^2}\right).
+\]
+At degree $k\ge1$ this reads $(16^k-1)h_k=b_k(m^{4k}-1)+R_k$. Every term of $R_k$ contains a lower $h_j$ with $1\le j<k$ and has integral coefficients, by expanding the powers $B^{1-2j}$ and $A^{1-2j}$. Since $16^k-1$ is odd and $b_1=3$, induction gives
+\[
+h_1=(m^4-1)/5,\qquad h_k\in(m^4-1)\Z_2\quad(k\ge1).
+\]
+Thus the series converges at our $z$ because $a$ is even and $t$ odd. It equals the rational function there: multiplying through by its reduced denominator gives an identity of convergent series, so a zero of that denominator would also be a zero of its coprime numerator.
+\subt{4. The forced middle term and its nonzero error}
+In $G_m(t)=t+\sum_{k\ge1} h_k a^{2k}t^{1-2k}$, each negative power takes odd inputs $t,u$ to values whose difference is divisible by $t-u$ in $\Z_2$. Hence $G_m(t)-G_m(u)$ is $(t-u)$ times an odd unit. Only the two endpoints have difference of valuation $\ord(b)+1$, so only $G_m(c)$ could be the middle of a progression.
+
+For $\Delta f=f(c-b)+f(c+b)-2f(c)$, we have $\Delta t=0$ and
+\[
+\Delta(t^{-1})=\frac{2b^2}{c(c^2-b^2)},\qquad
+\Delta(t^{1-2k})\in 2b^2\Z_2\quad(k\ge1).
+\]
+The inclusion follows by binomial expansion in $\pm b/c$, whose odd powers cancel. The $k=1$ term has exactly the boxed valuation. Every later term has strictly higher valuation from its extra factor $a^2$. Thus $\Delta G_m\ne0$. Common scaling preserves progressions, so the $r_t$ fail the necessary condition on page 1. \hfill$\square$
+
+\boxnote{\textbf{Scope.} This excludes simultaneous multiplication on the same curve. It leaves the existence of the starting square open and requires no conjectural finiteness theorem.}
+\end{document}
