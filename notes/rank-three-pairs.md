@@ -9,7 +9,7 @@ There are also **exclusions at every height** when the equal pairs group the cor
 
 For the **mixed** $3:4$ placements, both columns of weight four must have a nonextreme entry somewhere. In particular all $3:4$ placements are impossible when the center root has only one prime with exponent above one.
 
-When all nonextreme entries lie in one column, Section 7 makes the finiteness conclusion **effective for every fixed ratio**.
+When all nonextreme entries lie in one column, Section 7 makes the finiteness conclusion **effective for every fixed ratio**. In this same case the [varying-weight proof](rank-three-gap-extension.md) gives effective finiteness on every range $N/M\ge1+\epsilon$ for fixed rational $\epsilon>0$, ordering the weights as $M<N$. The [finite calculation](rank-three-one-direction.md#3-a-finite-calculation-valid-at-all-center-heights) imposes $N\ge23$.
 
 The [checker](../code/check_rank_pairs.py) verifies the determinant identities and the small elliptic descent below. The finiteness result is per ratio. It gives no uniform bound on the coefficients or the heights.
 

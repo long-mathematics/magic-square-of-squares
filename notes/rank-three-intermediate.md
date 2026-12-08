@@ -12,7 +12,7 @@ for distinct primes $p,q,r$. In particular **a rank-three example must have at l
 
 **Theorem 2.** Each of the 16 matrices in the table below is impossible even with the three individual primes replaced by three nonempty disjoint groups. More precisely, take pairwise coprime integers $P,Q,R>1$ supported on split primes and put $e=P^2QR$. Each prime of $P$ must carry the displayed first row multiplied by its exponent in $P$, and similarly for the other groups. Independent row and column signs and the physical exchanges described below are allowed. This extension applies to the **16 matrices themselves**. The reduction from 134 to 16 uses individual primes.
 
-**Other exclusions.** Combining the [two-pair curve argument](rank-three-pairs.md) with a [uniform denominator estimate](rank-three-gap.md) shows that if the relation magnitudes are $M,M,N,N$ with $M<N$ and all nonextreme entries are confined to one column, then $N/M<4/3$. The [zero-coefficient argument](rank-three-zero.md) excludes infinite families with magnitudes $0,a,a,c$. The [local tests](rank-three-local.md) constrain arbitrary relations and include a separate signed quartic obstruction even without the rank hypothesis.
+**Other exclusions.** Combining the [two-pair curve argument](rank-three-pairs.md) with [denominator estimates](rank-three-gap-extension.md) and a [finite calculation](rank-three-one-direction.md) shows that if the relation magnitudes are $M,M,N,N$ with $M<N$ and all nonextreme entries are confined to one column, then $N/M<6/5$ and $N\ge23$. The [zero-coefficient argument](rank-three-zero.md) excludes infinite families with magnitudes $0,a,a,c$. The [local tests](rank-three-local.md) constrain arbitrary relations and include a separate signed quartic obstruction even without the rank hypothesis.
 
 ## 1. Reduction to the table
 
@@ -100,7 +100,7 @@ In the last row the checker computes the roots in $\mathbb Q(i)$ exactly. None h
 
 ## 6. Reproduction and limits
 
-Use Python 3 for the elementary checks, PARI/GP for the additional local tests and a SageMath-enabled Python for the last command. Assertions must be enabled.
+Use Python 3 for the elementary checks, PARI/GP for the additional local tests and a SageMath-enabled Python for the last two commands. Assertions must be enabled.
 
 ~~~sh
 python3 code/audit_schwarz_p2qr.py
@@ -108,7 +108,10 @@ python3 code/check_rank_characters.py
 python3 code/check_rank_zero.py
 python3 code/check_rank_pairs.py
 python3 code/check_rank_gap.py
+python3 code/check_rank_gap_extension.py
+python3 code/check_rank_two_triples.py
 gp -fq code/check_rank_local.gp
+python code/check_rank_runge.py
 python code/check_rank_intermediate.py
 ~~~
 
