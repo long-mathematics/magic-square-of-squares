@@ -77,7 +77,7 @@ Suppose $h<k$. Write $D'_j=\operatorname{Im}((w'_j)^2)$. Modulo $\bar\pi$, the c
 
 ## 4. Two rotation classes also fail
 
-Here is a broader obstruction with a precise convention for comparing signs. Normalize $d_j=D_j/e^2$ and write $U_j=z_j^2/e^2=R_j+i d_j$. These are rational unit vectors. We have $8\mid D_j$, and $R_j$ is odd in the 2-adic integers. Replacing $z_j$ by $i\bar z_j$ permits the unique choice $R_j\equiv1\bmod4$ while keeping $d_j$. Do the same for a proposed second square, comparing its signed labels in the same order. For each label form the ratio $\rho_j=U'_j/U_j$. Count a ratio and its inverse as one class.
+Here is a broader obstruction with a precise convention for comparing signs. Normalize $d_j=D_j/e^2$ and write $U_j=z_j^2/e^2=R_j+i d_j$. These are rational unit vectors. We have $8\mid D_j$, and $R_j$ is odd in the 2-adic integers. Replacing $z_j$ by $i\bar z_j$ permits the unique choice $R_j\equiv1\bmod4$ while keeping $d_j$. Normalize a proposed second square to primitive roots as well, comparing its signed labels in the same order. For each label form the ratio $\rho_j=U'_j/U_j$. Count a ratio and its inverse as one class.
 
 **Claim.** If at most two classes occur, the two normalized signed offset lists coincide.
 
