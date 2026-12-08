@@ -4,6 +4,20 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 **Status · 8 December 2026.** Open. This repository records AI-assisted mathematical research, exact checks and attempts to disprove the existence of a solution. The notes have not been peer reviewed. An obstruction to a proposed transformation leaves the possible existence of an isolated square open.
 
+## Rank three
+
+**[Main result and proof map](notes/rank-three-finiteness.md).** We obtain a finiteness result for primitive rank-three squares when every exponent at $p^k\parallel e$ is $0$ or $\pm k$. This includes every squarefree center root $e$. The argument remains unrefereed. Seven of the eight possible relation types are eliminated. In the last type, the two coefficients of magnitude one must occur at a corner and an edge. Two explicit curves of genera two and three account for what remains. Faltings' theorem gives finiteness and leaves the possibility of isolated solutions.
+
+| Part of the argument | Scope |
+|---|---|
+| [Short multiplicative relations](notes/rank-three-characters.md) | Elliptic descent excludes the patterns 0111, 0112 and 1111 even with intermediate exponents. The digits give the sorted absolute coefficients of a primitive relation. |
+| [Row classification and prime sieve](notes/rank-three-primes.md) | Enumerates 2,024 triples of directions, eliminates 1112 and most of 1123 under the row hypothesis, and derives a positive-density restriction on primes. |
+| [Aligned groups of primes](notes/rank-three-blocks.md) | Eliminates the last placement of 1123, all of 1223 and the balanced-corner placements of 1234. The [last 1234 case](notes/rank-three-finiteness.md#the-last-placement-of-1234) falls by a separate denominator argument. |
+| [Restrictions on the surviving 1122 curves](notes/rank-three-mixed.md) | An exact search gives $PQ>10^{11}$, where $PQ$ is the product of the prime powers with a zero exponent in one pair. It is independent of the size of the other prime factors. |
+| [Geometry for general relations](notes/rank-three-geometry.md) | Includes intermediate exponents. Every fixed ratio of two proportional columns allows only finitely many squares. The corner ratio 2 to 1 and edge ratio 3 to 1 are impossible. |
+
+**Open cases.** We need the rational points that actually lift from the two curves and a way to handle general rank-three relations with $0<|n_{pj}|<k$. Rank four remains a separate problem.
+
 ## Three routes toward nonexistence
 
 | Direction | What the current argument establishes | What remains |
@@ -48,6 +62,12 @@ python3 code/check_valuations.py
 python3 code/check_multipliers.py
 python3 code/check_mixed_descent.py
 python3 code/check_rank.py
+python3 code/check_rank_characters.py
+python3 code/check_rank_primes.py
+python3 code/check_rank_blocks.py
+python3 code/check_rank_finiteness.py
+python3 code/check_rank_geometry.py
+python3 code/search_rank_mixed.py 100000000000
 python3 code/check_quartic.py
 python3 code/check_brauer.py
 python3 code/check_dyadic.py
@@ -55,7 +75,7 @@ python3 code/audit_btva.py
 python3 code/audit_edge_ratios.py
 ~~~
 
-The first checks 307 Gaussian pair/prime combinations and 2,100 local root configurations. The second checks the elliptic multiplication identity on 1,360 synthetic inputs. The five newer checks cover 355 candidate output centers, 31,104 combinations of exponent rows, quartic character tables and dyadic bounds, four Frobenius polynomials, and 63 levels of the finite-depth construction. No test uses or supplies a global solution. The written proofs give the general arguments.
+The first checks 307 Gaussian pair/prime combinations and 2,100 local root configurations. The second checks the elliptic multiplication identity on 1,360 synthetic inputs. Other checks cover 355 candidate output centers, 31,104 combinations of exponent rows, quartic character tables and dyadic bounds, four Frobenius polynomials, and 63 levels of the finite-depth construction. No test uses or supplies a global solution. The written proofs give the general arguments.
 
 The [matrix audit](audits/auel-singer.md#reproduction) uses NumPy and a hash-checked copy of the published matrix. The [curve audit](audits/carlson-curves.md#reproduction) uses NumPy, python-flint and a hash-checked tensor file. Both notes link to pinned upstream data and give commands. The [run record](audits/verification.md) summarizes what we executed.
 
