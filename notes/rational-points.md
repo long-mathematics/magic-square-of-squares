@@ -50,6 +50,8 @@ The first four rows exhaust **all points with $x$ integral at two**, equivalentl
 
 The two unresolved classes are $t\equiv-2\pmod{16}$ and $v_2(t)=-1$. The last two rows exhibit points in them. A [bounded search](../code/curve_search.gp) through naive height $10^6$ in $x$ (the maximum of the absolute numerator and the positive denominator in lowest terms) finds exactly the 14 points displayed. It also checks the genus-three curve in $u$ and its quotient in $u^2$ to the same height. Search alone gives no upper bound on heights.
 
+Combining the cubic fields gives [elliptic covers over a degree-nine field](genus-two-mixed.md). The [full 2-descent](genus-two-full.md) bounds their ranks by six at $t_0=-2$ and five at $t_0=1/2$. Both bounds are below nine. In both cases localization at two has a kernel on the candidate space, so a further argument is needed to determine the global logarithm space.
+
 ## Reproduction
 
 Run from the repository root with PARI/GP, Python 3 and a SageMath-enabled interpreter for the last command. Check the GP output for errors as well as the printed success messages.
@@ -60,6 +62,8 @@ gp -fq code/genus_two_unit.gp
 python3 code/genus_three_covers.py
 gp -fq -s 128M code/genus_two_one.gp
 gp -fq code/genus_two_zero.gp
+gp -fq -s 128M code/genus_two_mixed.gp
+gp -fq -s 256M code/genus_two_full.gp
 gp -fq code/curve_search.gp
 python code/genus_three.py
 ~~~
