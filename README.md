@@ -13,8 +13,10 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 | [Short multiplicative relations](notes/rank-three-characters.md) | Elliptic descent excludes the patterns 0111, 0112 and 1111 even with intermediate exponents. The digits give the sorted absolute coefficients of a primitive relation. |
 | [Row classification and prime sieve](notes/rank-three-primes.md) | Enumerates 2,024 triples of directions, eliminates 1112 and most of 1123 under the row hypothesis, and derives a positive-density restriction on primes. |
 | [Aligned groups of primes](notes/rank-three-blocks.md) | Eliminates the last placement of 1123, all of 1223 and the balanced-corner placements of 1234. The [last 1234 case](notes/rank-three-finiteness.md#the-last-placement-of-1234) falls by a separate denominator argument. |
-| [Restrictions on the surviving 1122 curves](notes/rank-three-mixed.md) | An exact search gives $PQ>10^{11}$, where $PQ$ is the product of the prime powers with a zero exponent in one pair. It is independent of the size of the other prime factors. |
+| [Earlier restrictions on the 1122 curves](notes/rank-three-mixed.md) | An exact search gives $PQ>10^{11}$, where $PQ$ is the product of the prime powers with a zero exponent in one pair. It is independent of the size of the other prime factors. |
 | [Geometry for general relations](notes/rank-three-geometry.md) | Includes intermediate exponents. Every fixed ratio of two proportional columns allows only finitely many squares. The corner ratio 2 to 1 and edge ratio 3 to 1 are impossible. |
+
+**[Rational points on the two curves](notes/rational-points.md).** The genus-three curve has exactly four rational points. For the genus-two curve we have 14 points, a proof that they exhaust all cases needed for the theorem, and a [sieve and reconstruction proof](notes/genus-two-height.md) that any additional point must have $x$ of height greater than $2\cdot10^{15}$.
 
 **Open cases.** A rank-three solution would require a prime power with an intermediate exponent $0<|n_{pj}|<k$. Rank four remains a separate problem. The [rational-point record](notes/rational-points.md) distinguishes the complete genus-three computation from the more general question of enumerating every genus-two point.
 
@@ -55,7 +57,7 @@ Each audit identifies the paper version, checked statements, new deductions and 
 
 ## Reproduce the checks
 
-Run from the repository root with Python 3.10 or later, with assertions enabled. The scripts in the following block use only the standard library. The [curve computations](notes/rational-points.md#reproduction) additionally use PARI/GP and SageMath.
+Run from the repository root with Python 3.10 or later, with assertions enabled. The scripts in the following block use only the standard library. The [curve computations](notes/rational-points.md#reproduction) additionally use PARI/GP and SageMath, with C++17 and GMP for the height certificate.
 
 ~~~sh
 python3 code/check_valuations.py

@@ -97,7 +97,7 @@ $$
 \frac{q(t)}{2b(t)a'(t)}(1,t)=(11,9)\pmod{23}.
 $$
 
-In particular $D$ has nonzero logarithm. Write $\log(21D)/23=(v_0,v_1)$. The exact differential $v_1\omega_0-v_0\omega_1$ kills the logarithms of $J(\mathbb Q)$, since $D$ spans the free part over $\mathbb Q$ and torsion maps to zero. Its reduction is $(9-11t)\,dt/(2z)$. It is nonvanishing at $(0,0)$ because $z$ is a parameter there and $(tf)'(0)=1$. At infinity $\omega_0$ has order two and $\omega_1$ has order zero, so it is nonvanishing there as well.
+In particular $D$ has nonzero logarithm. Write $\log(21D)/23=(v_0,v_1)$. The regular differential $v_1\omega_0-v_0\omega_1$ kills the logarithms of $J(\mathbb Q)$, since $D$ spans the free part over $\mathbb Q$ and torsion maps to zero. Its reduction is $(9-11t)\,dt/(2z)$. It is nonvanishing at $(0,0)$ because $z$ is a parameter there and $(tf)'(0)=1$. At infinity $\omega_0$ has order two and $\omega_1$ has order zero, so it is nonvanishing there as well.
 
 In either disc, a local parameter centered at the known point has value $s\in23\mathbb Z_{23}$. The integral of the annihilating differential has linear coefficient a unit. For $s\ne0$ all higher terms have strictly larger valuation than $s$, by the same denominator estimate. The integral therefore vanishes only at $s=0$. This proves the theorem.
 

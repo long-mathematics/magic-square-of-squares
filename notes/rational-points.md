@@ -34,7 +34,7 @@ $$
 
 The Jacobian has [rank three](genus-two-descent.md), so the classical rank-below-genus criterion does not apply to $C_2$ directly. We use $t=1-2x$ and [five squareclasses over a second cubic field](genus-two-second-field.md). The equation becomes $v^2=(t^3-t+1)(2t^3-3t^2-2t+4)$. There are no rational points at infinity since the original leading coefficient is 128.
 
-The following 14 points are known. Only the first two rows are needed for the exclusion theorem, and [elliptic Chabauty over the first cubic field](genus-two-unit.md) proves that those two rows exhaust the 2-adic unit class of $x$.
+The following 14 points are known. The [joint sieve and rational reconstruction](genus-two-height.md) prove completeness for $x$ of naive height at most $2\cdot10^{15}$. Only the first two rows are needed for the exclusion theorem, and [elliptic Chabauty over the first cubic field](genus-two-unit.md) proves that those two rows exhaust the 2-adic unit class of $x$.
 
 | $x$ | $v$ | $t$ |
 |---:|---:|---:|
@@ -48,7 +48,7 @@ The following 14 points are known. Only the first two rows are needed for the ex
 
 The first four rows exhaust **all points with $x$ integral at two**, equivalently all odd $t$. The fifth exhausts the separate class $t\equiv0\pmod{16}$. For $t\equiv1\pmod4$ the [rank-two elliptic cover](genus-two-one.md) gives $t=1,5$. For $t\equiv0\pmod{16}$ the [rank-one cover](genus-two-zero.md) gives $t=0$.
 
-The two unresolved classes are $t\equiv-2\pmod{16}$ and $v_2(t)=-1$. The last two rows exhibit points in them. A [bounded search](../code/curve_search.gp) through naive height $10^6$ in $x$ (the maximum of the absolute numerator and the positive denominator in lowest terms) finds exactly the 14 points displayed. It also checks the genus-three curve in $u$ and its quotient in $u^2$ to the same height. Search alone gives no upper bound on heights.
+The [simultaneous Mordell–Weil sieve](genus-two-joint-sieve.md) reduces the two unresolved classes to $t\equiv-2\pmod{16}$ and $2t\equiv1\pmod{16}$. The last two rows exhibit points in them. Any additional point must have $x$ of height **greater than two quadrillion**. A [bounded search](../code/curve_search.gp) through naive height $10^6$ in $x$ (the maximum of the absolute numerator and the positive denominator in lowest terms) finds exactly the 14 points displayed. It also checks the genus-three curve in $u$ and its quotient in $u^2$ to the same height. Search alone gives no upper bound on heights.
 
 Combining the cubic fields gives [elliptic covers over a degree-nine field](genus-two-mixed.md). The [full 2-descent](genus-two-full.md) bounds their ranks by six at $t_0=-2$ and five at $t_0=1/2$. Both bounds are below nine. In both cases localization at two has a kernel on the candidate space, so a further argument is needed to determine the global logarithm space.
 
@@ -64,8 +64,9 @@ gp -fq -s 128M code/genus_two_one.gp
 gp -fq code/genus_two_zero.gp
 gp -fq -s 128M code/genus_two_mixed.gp
 gp -fq -s 256M code/genus_two_full.gp
+gp -fq -s 128M code/genus_two_joint_sieve.gp
 gp -fq code/curve_search.gp
 python code/genus_three.py
 ~~~
 
-The checkers verify arithmetic used in the proofs. The rank bounds, lifting arguments and implications for the original problem also require the mathematical arguments linked above.
+The [height certificate](genus-two-height.md#3-reproduction) additionally uses a C++17 compiler and GMP. The checkers verify arithmetic used in the proofs. The rank bounds, lifting arguments and implications for the original problem also require the mathematical arguments linked above.
