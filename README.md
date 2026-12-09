@@ -4,6 +4,14 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 **Status · 9 December 2026.** Open. This repository records AI-assisted mathematical research, exact checks and attempts to disprove the existence of a solution. The notes have not been peer reviewed. An obstruction to a proposed transformation leaves the possible existence of an isolated square open.
 
+## A polynomial irreducibility criterion
+
+**[A single quadratic gives an exact nonexistence target](notes/polynomial-obstruction.md).** Two independent rational parameters make the center and four axial entries squares. For the four remaining corners, primitive normalization gives a computable gcd condition under which their product is a square exactly when each corner is a square. The question becomes whether the resulting quadratic is irreducible at every admissible specialization passing that condition.
+
+For every fixed axial step there are only finitely many rational axial partners passing the corner-product test. They lie on a genus-seven curve. A nonzero partner forces positive rank on all three elliptic factors and rank at least two on a genus-two factor. At $a=9240/48841$ the genus-seven Jacobian already has rank at least eight. As both parameters vary, the fraction of admissible pairs passing the product test tends to zero. [Finiteness, rank obstruction and density bound](notes/corner-product-fibers.md)
+
+The stronger corner-product test excludes [the entire normalized step $a=24/25$ by an elliptic curve](notes/polynomial-specialization.md) and [the step $a=840/1369$ by genus-two descent](notes/corner-product-genus-two.md). We also checked all 2,807,360,843 admissible pairs with both canonical conic-parameter denominators at most 1,100. The uniform irreducibility assertion remains open.
+
 ## Elliptic curves and 2-adic rank obstructions
 
 **[The uniform rank obstruction is verified through slope height 317](notes/uniform-rank.md).** For every one of the 30,718 admissible reduced ratios $0<u<v\le317$, an elliptic quotient has rational rank zero or a genus-two quotient has Jacobian rank at most one. This excludes those ratios at every center size. At $237:317$ all 126 four-entry elliptic quotients have positive rank. An elliptic quotient of a six-entry curve gives the rank-zero obstruction there. [Earlier range through 100](notes/slope-ranks.md)
