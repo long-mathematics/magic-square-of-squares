@@ -4,6 +4,8 @@
 
 This is the untwisted unramified degree-eight cover of the [genus-seven corner-product curve](corner-product-fibers.md). The descent below also determines all eight rational points on that genus-seven curve.
 
+The 64-point conclusion extends to [every admissible step in the squareclass of 2310](rank-one-step-families.md), including an explicit infinite sequence starting at this step. The separate [local lifting criterion](cover-step-examples.md) applies to the eight-point conclusion downstairs.
+
 ## An elliptic quotient on the cover
 
 Write $D=48841=221^2$, $A=9240$, $D-A=199^2$ and $U=D+A=58081=241^2$. Set $x=Db$. Multiplying the six required entries $1\pm b,\ 1-a\pm b,\ 1+a\pm b$ by the square $D$ gives the six radicands

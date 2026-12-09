@@ -6,6 +6,10 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 ## A polynomial irreducibility criterion
 
+**[An infinite family through $a=9240/48841$ is excluded at every height](notes/rank-one-step-families.md).** For every admissible $a$ equal to $2310$ times a rational square, the degree-eight cover has precisely 64 rational points, all over $b=0$. Iterating $a\mapsto4a(1-a^2)/(1+a^2)^2$ gives infinitely many distinct examples starting at $9240/48841$. The proof applies Heard’s rank-one obstruction to the fixed congruent-number curve for the step.
+
+At $a=240/289$ the exclusion and positive rank on all three original elliptic factors are unconditional. A [local descent criterion](notes/cover-step-examples.md) also determines all eight genus-seven rational points at this and three other steps. Infinitely many simultaneous positive-rank specializations have yet to be established. [Rank-jump calculation](notes/fixed-squareclass-rank-jumps.md)
+
 **[A single quadratic gives an exact nonexistence target](notes/polynomial-obstruction.md).** Two independent rational parameters make the center and four axial entries squares. For the four remaining corners, primitive normalization gives a computable gcd condition under which their product is a square exactly when each corner is a square. The question becomes whether the resulting quadratic is irreducible at every admissible specialization passing that condition.
 
 For every fixed axial step there are only finitely many rational axial partners passing the corner-product test. They lie on a genus-seven curve. A nonzero partner forces positive rank on all three elliptic factors and rank at least two on a genus-two factor. At $a=9240/48841$ the genus-seven Jacobian already has rank at least nine. As both parameters vary, the fraction of admissible pairs passing the product test tends to zero. [Finiteness, rank obstruction and density bound](notes/corner-product-fibers.md)
