@@ -2,7 +2,13 @@
 
 Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same sum in every row, column and main diagonal?
 
-**Status · 8 December 2026.** Open. This repository records AI-assisted mathematical research, exact checks and attempts to disprove the existence of a solution. The notes have not been peer reviewed. An obstruction to a proposed transformation leaves the possible existence of an isolated square open.
+**Status · 9 December 2026.** Open. This repository records AI-assisted mathematical research, exact checks and attempts to disprove the existence of a solution. The notes have not been peer reviewed. An obstruction to a proposed transformation leaves the possible existence of an isolated square open.
+
+## Elliptic curves and 2-adic rank obstructions
+
+**[All 3,042 reduced offset ratios of height at most 100 are excluded](notes/slope-ranks.md).** Write the two steps between entries in the ratio $u:v$, with $0<u<v$ coprime after exchanging signs and order. Elliptic rank bounds exclude 3,030 ratios. Genus-two Jacobian descent excludes the other twelve. Both tests apply at every center size and every Gaussian valuation rank.
+
+A square on any fixed nondegenerate slope would produce [312 independent rational divisor classes](notes/slope-jacobian.md) on a Jacobian of dimension 321. The proof uses 2-adic logarithms of points forced by the same square. A separate [conditional height bound](notes/conditional-height.md) combines Alpöge’s announced special-set statement with Carlson’s curve classification to give a finite upper limit on the largest primitive root. Its size leaves the global existence question open.
 
 ## Rank three
 
