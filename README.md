@@ -6,7 +6,9 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 ## Elliptic curves and 2-adic rank obstructions
 
-**[All 3,042 reduced offset ratios of height at most 100 are excluded](notes/slope-ranks.md).** Write the two steps between entries in the ratio $u:v$, with $0<u<v$ coprime after exchanging signs and order. Elliptic rank bounds exclude 3,030 ratios. Genus-two Jacobian descent excludes the other twelve. Both tests apply at every center size and every Gaussian valuation rank.
+**[The uniform rank obstruction is verified through slope height 317](notes/uniform-rank.md).** For every one of the 30,718 admissible reduced ratios $0<u<v\le317$, an elliptic quotient has rational rank zero or a genus-two quotient has Jacobian rank at most one. This excludes those ratios at every center size. At $237:317$ all 126 four-entry elliptic quotients have positive rank. An elliptic quotient of a six-entry curve gives the rank-zero obstruction there. [Earlier range through 100](notes/slope-ranks.md)
+
+Of the 126 four-entry families, [only 22 can give rank zero for $v>16$](notes/generic-slope-ranks.md). Four six-entry Jacobians have [generic rank exactly one](notes/generic-genus-two-ranks.md), but [all four simultaneously gain rank at infinitely many rational slopes](notes/simultaneous-rank-jumps.md). Whether suitable quotients cover every rational slope remains open.
 
 A square on any fixed nondegenerate slope would produce [312 independent rational divisor classes](notes/slope-jacobian.md) on a Jacobian of dimension 321. The proof uses 2-adic logarithms of points forced by the same square. A separate [conditional height bound](notes/conditional-height.md) combines Alpöge’s announced special-set statement with Carlson’s curve classification to give a finite upper limit on the largest primitive root. Its size leaves the global existence question open.
 
