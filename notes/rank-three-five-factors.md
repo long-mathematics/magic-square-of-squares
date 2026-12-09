@@ -45,6 +45,8 @@ If the sum of the divided widths is exactly six, the additional [width-four proj
 
 Six distinct primes would give only endpoint rows. Moreover, in each displayed case **at least two nonfull row directions** are necessary, with directions considered up to sign after division by the row maximum. Indeed, for a single nonfull direction the [paired-weight theorem](rank-three-one-direction.md) gives coprime weights $N>M>0$ with $N\ge23$, and fractional exceptional magnitude $(2M-N)/N$. Its reduced denominator, which equals $d_p$ at such a prime, is $N/\gcd(N,2)\ge12$. The full rows must span two dimensions, so in this one-direction case the total of the divided widths is at least 14.
 
+A [uniform interval argument](three-prime-small-intermediate.md) gives an additional restriction for three prime divisors at arbitrary width. If one prime carries a genuinely intermediate entry of magnitude $m$ at exponent $k$ and both other rows have endpoint entries, then $m/k>1/3$.
+
 ## Counting the directions when all kernel coefficients are nonzero
 
 There is a separate finite bound on the number of *distinct* directions for any fixed full-support kernel vector $h$ in rank three. If $E$ distinct directions have a nonfull row and $F$ distinct directions have a full row, both counted up to sign, then
@@ -56,14 +58,17 @@ To prove this, change column signs to make every coefficient of $h$ positive. Di
 
 An interior point on an edge from a vertex with $j$ positive signs lies on $j!(3-j)!\ge2$ paths. A vertex with $j$ positive signs lies on $j!(4-j)!\ge4$ paths. Distinct points on the hyperplane use disjoint sets of paths. Count each selected point and its antipode to get $4E+8F\le24$. Thus when the kernel has full support all center primes can be collected into at most six groups with proportional valuation rows, regardless of the size of the center. The height comparisons used above may still require individual primes. A zero kernel coefficient is outside this counting argument because the form can be constant on an edge.
 
+One further restriction follows when a kernel coefficient is at least the sum of the other three magnitudes. All nonfull rows then have their exception in the column of that coefficient. Indeed, if that entry were extreme while another were strictly smaller, the other three terms could not cancel it. If the largest magnitude is strictly greater than the sum of the other three, all four eligible directions come from edges varying that coordinate. If equality holds, the two edges at the extreme sign assignments meet the hyperplane at antipodal vertices, leaving three nonfull directions and one full direction.
+
 ## Verification
 
-From the repository root, run the following commands with Python assertions enabled. The first three use ordinary Python. The last three use SageMath-enabled Python.
+From the repository root, run the following commands with Python assertions enabled. The first four use ordinary Python. The last three use SageMath-enabled Python.
 
 ~~~sh
 python3 code/audit_schwarz_p2qr.py
 python3 code/check_p3qr.py
 python3 code/check_p2q2r.py
+python3 code/check_small_intermediate.py
 sage -python code/check_projected_phases.py
 sage -python code/check_p2q2r_laurent.py
 sage -python code/check_rank_p2qrs.py

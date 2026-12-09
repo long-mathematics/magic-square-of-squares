@@ -10,6 +10,8 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 **[Intermediate-exponent result](notes/rank-three-intermediate.md).** We propose a proof excluding every center root $e=p^2qr$ for distinct primes. This was the three-prime input to the six-factor bound above. The [independent audit](audits/schwarz-p2qr.md) reduces 134 weighted patterns to 16. Laurent polynomial identities, local congruences and elliptic descent exclude all 16, even for disjoint composite groups with those same row directions.
 
+**[A restriction for arbitrary exponents](notes/three-prime-small-intermediate.md).** For $e=p^kqr$ with three distinct primes, an intermediate Gaussian exponent of magnitude $m$ must satisfy $m>k/3$. The same proof treats powers of the other two primes when their rows contain only endpoint entries.
+
 **[One nonfull row direction](notes/rank-three-one-direction.md).** If all Gaussian rows with an exceptional entry coincide after normalization up to sign, rank three forces **every exceptional prime to occur to exponent at least 12** in $e$. The exceptional magnitude must exceed two thirds of the full exponent. The proof combines a two-group obstruction, the geometry of paired weights and a finite denominator calculation.
 
 * [Equal pairs of weights](notes/rank-three-pairs.md) give finiteness for each fixed ratio. If all nonextreme entries occur in one column, the larger weight divided by the smaller is strictly below $6/5$, and there are [effectively finitely many possibilities away from ratio one](notes/rank-three-gap-extension.md), even with both weights varying.
