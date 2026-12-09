@@ -91,6 +91,8 @@ This use of fixed curves translates the cuboid approach one slice at a time. The
 
 There is also a fixed-step result valid for **every** $0<a<1$. After the substitution $b=\delta(t)$ the product equation is a double cover of the $t$-line branched at sixteen points. It has genus seven, so each $a$ admits at most finitely many rational axial partners. When $a$ is also axial, a nonzero partner forces all three elliptic factors of this Jacobian to have positive rank and a genus-two factor to have rank at least two. As both parameters vary, the number of square-product pairs with denominators at most $H$ is $O(H^{11/3}\log H)$ among $\asymp H^4$ admissible pairs. [Fixed-step quotient curves and density proof](corner-product-fibers.md)
 
+At $a=9240/48841$ local squareclasses at $3,5,7$ show that a square corner product forces all four corners to be squares. A separate rank-zero quotient of the resulting degree-eight cover then excludes every nonzero rational axial partner. [Complete descent and list of rational points](cover-9240.md)
+
 ## The surface of reducible specializations
 
 Imposing the four axial square conditions on $z^2=p(a,b)$ gives a surface of general type. In fact its smooth minimal model has $K^2=72$. This identifies a smaller surface on which to study all the exceptional parameters at once. A rational point on it gives a magic square precisely when it is admissible and passes the gcd test.
@@ -103,7 +105,7 @@ K=\pi^*\big((-3+9/2)H\big)=\pi^*(3H/2)
 $$
 in rational divisor class, with $H$ a line. Its pullback to the resolution is big and nef, with square $32(3/2)^2=72$.
 
-This surface retains the product of the four remaining roots, so it receives a generically degree-eight map from the full magic-square surface. General type by itself gives no test excluding isolated rational points. One concrete question is whether all rational points on the smaller surface satisfying the positivity, distinctness and gcd conditions can be excluded by descent on its fibrations. The two examples above establish such exclusions on individual fibers.
+This surface retains the product of the four remaining roots, so it receives a generically degree-eight map from the full magic-square surface. General type by itself gives no test excluding isolated rational points. One concrete question is whether all rational points on the smaller surface satisfying the positivity, distinctness and gcd conditions can be excluded by descent on its fibrations. The fixed-step arguments above establish such exclusions on individual fibers.
 
 ## Finite check and comparison with the cuboid
 

@@ -10,7 +10,9 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 For every fixed axial step there are only finitely many rational axial partners passing the corner-product test. They lie on a genus-seven curve. A nonzero partner forces positive rank on all three elliptic factors and rank at least two on a genus-two factor. At $a=9240/48841$ the genus-seven Jacobian already has rank at least nine. As both parameters vary, the fraction of admissible pairs passing the product test tends to zero. [Finiteness, rank obstruction and density bound](notes/corner-product-fibers.md)
 
-The stronger corner-product test excludes [the entire normalized step $a=24/25$ by an elliptic curve](notes/polynomial-specialization.md) and [the step $a=840/1369$ by genus-two descent](notes/corner-product-genus-two.md). We also checked all 2,807,360,843 admissible pairs with both canonical conic-parameter denominators at most 1,100. The uniform irreducibility assertion remains open.
+**[The step $a=9240/48841$ is excluded at every height](notes/cover-9240.md).** Descent at the primes 3, 5 and 7 shows that every rational point on the genus-seven curve lifts to its degree-eight cover. A rank-zero elliptic quotient of that cover leaves only $b=0$. There are eight rational points downstairs and 64 upstairs. The separate [Selmer calculation for the remaining elliptic factor](notes/step-9240-rank.md) gives Mordell–Weil rank one under the announced pointwise 2-converse. The step exclusion is unconditional.
+
+The corner-product test also excludes [the entire normalized step $a=24/25$ by an elliptic curve](notes/polynomial-specialization.md) and [the step $a=840/1369$ by genus-two descent](notes/corner-product-genus-two.md). We also checked all 2,807,360,843 admissible pairs with both canonical conic-parameter denominators at most 1,100. The uniform irreducibility assertion remains open.
 
 ## Elliptic curves and 2-adic rank obstructions
 
