@@ -104,6 +104,10 @@ This proves the theorem when the deficient logarithms are at three. Here the coe
 
 ## What remains for 767
 
-The directions of the *global* logarithms carry arithmetic information here. For any admissible slope and any nonzero $X\in\mathbf Z_2$, the eight numbers $1+8cX$ have local square roots. At $z=X^2$ the displayed two-row matrix on every genus-three factor has a one-dimensional kernel. These locally constructed lines simultaneously admit the prescribed scale, including all the additive identities among the coefficients. For example, the rational choice $t=24$ supplies local roots at both two and three at once. It fails real positivity, but the same construction works with $t=24/N$ for sufficiently large $N$ prime to six, when all entries are positive and distinct.
+The directions of the *global* logarithms carry arithmetic information here. For any admissible slope and any nonzero $X\in\mathbf Z_2$, the eight numbers $1+8cX$ have local square roots. At $z=X^2$ the displayed two-row matrix on every genus-three factor has a one-dimensional kernel. These locally constructed lines simultaneously admit the prescribed scale, including all the additive identities among the coefficients. More generally, at any admissible slope, infinitely many positive rational scales satisfy the square conditions over the reals and at every prime in any prescribed finite set $P$. Indeed, put
+$$
+M=8\prod_{\substack{\ell\in P\\ \ell\text{ odd}}}\ell,\qquad t_k=\frac{M}{1+kM}\quad(k=1,2,\ldots).
+$$
+At two each $1+ct_k$ belongs to $1+8\mathbf Z_2$. At each odd $\ell\in P$ it belongs to $1+\ell\mathbf Z_\ell$. These groups consist of local squares. For large $k$ the entries are all positive, and the nine distinct coefficients give distinct entries. Consequently testing only the square conditions at a fixed finite set of primes always leaves infinitely many candidate scales. Mordell–Weil or Selmer restrictions can impose further conditions on those candidates.
 
 A proof of $767$ could use an incompatibility among the actual global annihilators, or an additional higher-level Selmer equation. The isometry and the dimensions alone leave one possible nonzero orbit. We have established neither a uniform deficiency of the logarithm space nor such an incompatibility at every slope.
