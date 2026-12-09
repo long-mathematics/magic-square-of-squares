@@ -43,7 +43,7 @@ On $E_2$ take $P=(-b^2,y)$ and $Q=(0,c)$. Choose the sign of $y$ so that $y\equi
 
 Thus even one elliptic quotient of rank zero, or $\operatorname{rank}J_a(\mathbf Q)\le1$, excludes the entire fixed step. When $\operatorname{rank}\operatorname{Jac}(D_a)(\mathbf Q)<7$ the rank obstruction already excludes a nonzero partner, without having to compute a Chabauty bound for the number of points. A uniform argument would need to cover every admissible $a$, including any with larger ranks.
 
-## An axial step where the genus-seven rank is at least eight
+## An axial step where the genus-seven rank is at least nine
 
 Take $a=\delta(1/21)=9240/48841$. At this step the unconditional lower bound
 $$
@@ -59,6 +59,17 @@ $$
 -20517420,\quad -1778700,\quad 94799320,\quad 123027116905/841 .
 $$
 All four ordinates squared are rational squares. Even the first Kummer coordinate $x-r_1$ gives six independent vectors on taking valuation parities at $2,3,5,7,193,277$. This certifies rank at least four because the rational two-torsion has dimension two. The [standard-library verifier](../code/check_corner_product_rank_jump.py) checks the model changes, rational points and both binary matrix ranks. All these certificates use rational points on individual factors. The existence of a common nonzero step remains a separate condition.
+
+An independent analytic calculation gives $\operatorname{rank}E_0(\mathbf Q)=1$, raising the certified genus-seven lower bound to **nine**. Here $E_0$ has conductor $24483549090$ and root number $-1$, so $L(E_0,1)=0$. Using the central-derivative series, SageMath 10.9 returns $84.5527257353994749$ with absolute error less than $0.293$. Thus $L'(E_0,1)>84$, giving analytic rank one. The Gross–Zagier–Kolyvagin theorem then gives algebraic rank one. At this parameter only the rank of $E_1$ remains undecided among the four tests for a rank-zero elliptic or rank-at-most-one genus-two quotient. [SageMath central-derivative method](https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/lseries_ell.html#sage.schemes.elliptic_curves.lseries_ell.Lseries_ell.deriv_at1) · [Rubin on Kolyvagin's theorem](https://wstein.org/edu/Fall2003/252/references/rubin-kolyvagin/)
+
+~~~sage
+a = QQ(9240)/48841
+L, M = (1-a)^2, (1+a)^2
+E = EllipticCurve([0, -1/L-1/M, 0, 1/(L*M), 0]).global_minimal_model()
+assert E.conductor() == 24483549090 and E.root_number() == -1
+value, error = E.lseries().deriv_at1(300000, prec=64)
+assert value - error > 84
+~~~
 
 ## Density as both step parameters vary
 
