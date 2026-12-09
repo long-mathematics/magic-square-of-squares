@@ -1,4 +1,4 @@
-"""Verify the elliptic and genus-two rank witnesses through denominator 317."""
+"""Verify the elliptic and genus-two rank witnesses through denominator 330."""
 import argparse
 from ast import literal_eval
 from collections import Counter
@@ -13,7 +13,7 @@ import subprocess
 from check_slope_descent import rank_bound
 
 HERE = Path(__file__).resolve().parent
-BOUND = 317
+BOUND = 330
 
 
 def gp(*, script=None, command=None, environment=None):
@@ -98,6 +98,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=1, help="parallel PARI processes")
     jobs = parser.parse_args().jobs
     rows = json.loads((HERE / "slope-witnesses-317.json").read_text())
+    rows.extend(json.loads((HERE / "slope-witnesses-318-330.json").read_text()))
     witnesses = {(u, v): data for u, v, data in rows}
     assert len(witnesses) == len(rows)
     blocks = [(lo, min(lo + 9, BOUND)) for lo in range(1, BOUND + 1, 10)]
@@ -106,11 +107,11 @@ def main():
         for count, survivors in pool.map(primary_screen, blocks):
             total += count
             remaining.update(survivors)
-    assert remaining == set(witnesses) and total == 30718
+    assert remaining == set(witnesses) and total == 33104
     for (u, v), data in witnesses.items():
         check_witness(u, v, data)
     kinds = Counter(data[0] for data in witnesses.values())
-    assert total - len(witnesses) == 30406 and kinds[4] == 274 and kinds[6] == 1
+    assert total - len(witnesses) == 32760 and kinds[4] == 303 and kinds[6] == 1
     print(f"{total} admissible slopes excluded. Primary elliptic {total-len(witnesses)}, "
           f"additional elliptic descent {kinds[1]+kinds[2]+kinds[3]}, "
           f"genus-two descent {kinds[4]}, analytic elliptic {kinds[6]}.")

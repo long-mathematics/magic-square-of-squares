@@ -9,6 +9,8 @@ Here a quotient must come with an argument showing that a square forces sufficie
 
 ## How the range was proved
 
+The [extension through denominator 330](slope-bound-330.md) adds 2,386 slopes to the original range below. The range checker verifies both sets of certificates together.
+
 Let $C=\{0,\pm u,\pm v,\pm(u+v),\pm(v-u)\}$. A primitive square gives nine rational squares $1+ct$ for $c\in C$ and $0\ne t\in8\mathbf Z_2$. The parity argument uses the identity that opposite entries sum to twice the center.
 
 | Witness used first | Number of ratios |
