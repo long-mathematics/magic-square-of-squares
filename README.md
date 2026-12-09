@@ -6,6 +6,8 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 ## Rank three
 
+**Centers with five prime factors.** We propose an exclusion of every center root $e=p^3qr$ and an exclusion of rank three for $e=p^2qrs$, with distinct primes in each shape. The first proof reduces to ten matrices and eliminates one common phase in each. The second covers all 446 rank-three matrices, including four different prime directions. [Three-prime census](notes/p3qr.md) · [Two-variable certificates](notes/projected-phases.md) · [Four-prime proof](notes/rank-three-p2qrs.md)
+
 **[Intermediate-exponent result](notes/rank-three-intermediate.md).** We propose a proof excluding every center root $e=p^2qr$ for distinct primes. A rank-three example would need **at least five prime factors counted with multiplicity**. The [independent audit](audits/schwarz-p2qr.md) reduces 134 weighted patterns to 16. Laurent polynomial identities, local congruences and elliptic descent exclude all 16, even for disjoint composite groups with those same row directions.
 
 **[One nonfull row direction](notes/rank-three-one-direction.md).** If all Gaussian rows with an exceptional entry coincide after normalization up to sign, rank three forces **every exceptional prime to occur to exponent at least 12** in $e$. The exceptional magnitude must exceed two thirds of the full exponent. The proof combines a two-group obstruction, the geometry of paired weights and a finite denominator calculation.
@@ -26,7 +28,7 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 **[Rational points on the two curves](notes/rational-points.md).** The genus-three curve has exactly four rational points. For the genus-two curve we have 14 points, a proof that they exhaust all cases needed for the theorem, and a [sieve and reconstruction proof](notes/genus-two-height.md) that any additional point must have $x$ of height greater than $2\cdot10^{15}$.
 
-**Open cases.** A rank-three solution would require a prime power with an intermediate exponent $0<|n_{pj}|<k$. The general cases $p^3qr$, $p^2q^2r$ and $p^2qrs$ still need work. Rank four remains a separate problem. The [rational-point record](notes/rational-points.md) distinguishes the complete genus-three computation from the more general question of enumerating every genus-two point.
+**Open cases.** A rank-three solution would require a prime power with an intermediate exponent $0<|n_{pj}|<k$. Among center roots with five prime factors counted with multiplicity, the outstanding rank-three shape is $p^2q^2r$. Rank four remains a separate problem. The [rational-point record](notes/rational-points.md) distinguishes the complete genus-three computation from the more general question of enumerating every genus-two point.
 
 ## Three routes toward nonexistence
 

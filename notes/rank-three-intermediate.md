@@ -115,4 +115,4 @@ python code/check_rank_runge.py
 python code/check_rank_intermediate.py
 ~~~
 
-These proofs leave, for example, the general center shapes $p^3qr$, $p^2q^2r$ and rank-three $p^2qrs$ open. Excluding a particular list of matrices does not establish the same exclusion for all matrices with the same kernel magnitudes. A fourth independent prime group may produce poles that none of the six representatives controls.
+Subsequent calculations treat [all $p^3qr$ centers](p3qr.md) and [rank three for $p^2qrs$](rank-three-p2qrs.md). Excluding a particular list of matrices does not establish the same exclusion for all matrices with the same kernel magnitudes. A fourth independent prime group may produce poles that none of the six representatives controls.
