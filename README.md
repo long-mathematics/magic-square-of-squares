@@ -4,9 +4,15 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 **Status · 9 December 2026.** Open. This repository records AI-assisted mathematical research, exact checks and attempts to disprove the existence of a solution. The notes have not been peer reviewed. An obstruction to a proposed transformation leaves the possible existence of an isolated square open.
 
-## What the general conjectures give
+## Rational points and the general conjectures
 
-**One square would force at least 768 rational points on its fixed-slope curve.** Every such genus-321 curve has 256 known points at zero. A nonzero solution adds 512 points by signs and reflection. The symmetries among the Jacobian factors also put quadratic Chabauty within reach at ranks above the genus. The announced higher-level Chabauty–Kim dimension inequality gives a finite local set at each slope. A uniform upper bound of 767 on that set would prove nonexistence. [Exact count, rank criterion and limits of genus-only uniformity](notes/nonabelian-slope-descent.md)
+**Infinitely many admissible slopes have exactly 256 rational points, unconditionally.** Among reduced slopes $0<u<v\le B$, the number excluded is $\gg B^2/(\log B)^4$ at every center height. The additive relations give a rank-zero elliptic quotient on two explicit families. For example, one takes $u=p$, $v=12q$ and requires $p,q,12q-p,12q+p$ to be primes in the specified congruence classes. Green and Tao's theorem on linear equations in primes supplies the count. [Isogeny descent and quantitative theorem](notes/prime-slope-families.md) · [A disjoint family with both coefficients odd](notes/odd-prime-pattern.md)
+
+**One square would force at least 768 rational points on its fixed-slope curve.** Every such genus-321 curve has 256 known points at zero. A nonzero solution adds 512 points by signs and reflection. The symmetries among the Jacobian factors also put quadratic Chabauty within reach at ranks above the genus. The announced higher-level Chabauty–Kim dimension inequality, if correct, gives a finite local set at each slope. A uniform upper bound of 767 on that set would prove nonexistence. [Exact count, rank criterion and limits of genus-only uniformity](notes/nonabelian-slope-descent.md)
+
+**Under the classical Chabauty rank condition the count is either 256 or 768.** An annihilating differential on any deficient genus-three factor determines at most one positive scale. The test works at both 2 and 3. Coefficients from different factors must give the same squared scale, which provides an additional exclusion test. [One-scale theorem and coefficient tests](notes/one-scale-chabauty.md)
+
+A separate $3$-adic argument uses the difference $v-u$ to construct a rational point on a genus-two quotient. It gives **exactly 256 rational points on each of 112 slopes** in a computed conic family. The largest denominator in those 112 certificates is 15,108. [Diagonal identity, proof and rank certificates](notes/ternary-scale.md)
 
 **The slopes $299:489$ and $1499:2289$ are excluded at every height.** In each case a genus-two quotient has Jacobian of rank exactly one. A $2$-adic integral shows that a known rational point on the quotient accounts for the only possible value of the squared scale in the relevant disk. Its valuation rules out every magic square. The argument applies to an explicit conic family whenever this Jacobian has rank one. [The 2-adic criterion and exact rank checks](notes/two-adic-scale.md)
 
@@ -36,7 +42,9 @@ The corner-product test also excludes [the entire normalized step $a=24/25$ by a
 
 ## Elliptic curves and 2-adic rank obstructions
 
-**[The uniform rank obstruction is verified through slope height 317](notes/uniform-rank.md).** For every one of the 30,718 admissible reduced ratios $0<u<v\le317$, an elliptic quotient has rational rank zero or a genus-two quotient has Jacobian rank at most one. This excludes those ratios at every center size. At $237:317$ all 126 four-entry elliptic quotients have positive rank. An elliptic quotient of a six-entry curve gives the rank-zero obstruction there. [Earlier range through 100](notes/slope-ranks.md)
+**All 33,104 admissible reduced slopes $0<u<v\le330$ have exactly 256 rational points.** At each slope an elliptic quotient has rational rank zero or a six-entry genus-two quotient has Jacobian rank at most one. This excludes those slopes at every center size. At $237:317$ all 126 four-entry elliptic quotients have positive rank. An elliptic quotient of a six-entry curve gives the rank-zero obstruction there. [Verified extension through 330](notes/slope-bound-330.md) · [Proofs of the quotient tests](notes/uniform-rank.md)
+
+The generic slope Jacobian has no constant abelian factor, even after finite base change. Beyond the verified range the genus-three quotient curves also have only the isomorphisms induced by identity and reflection on their branch labels, up to the hyperelliptic involution. [Frobenius certificate for the 219 factors](notes/no-constant-slope-factor.md) · [Branch-set symmetries and low-degree sections](notes/generic-octic-witnesses.md)
 
 Of the 126 four-entry families, [only 22 can give rank zero for $v>16$](notes/generic-slope-ranks.md). Four six-entry Jacobians have [generic rank exactly one](notes/generic-genus-two-ranks.md), but [all four simultaneously gain rank at infinitely many rational slopes](notes/simultaneous-rank-jumps.md). Whether suitable quotients cover every rational slope remains open.
 

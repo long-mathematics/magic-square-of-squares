@@ -101,7 +101,7 @@ For comparison the same descent excludes $5:318$ by rank zero. At $1:318$ it pro
 | $5:318$ | 52 | 48 | 0 |
 | $1:318$ | 48 | 43 | 1 |
 
-The following Python calculation reproduces the table from the repository root.
+The [subsequent range certificate](slope-bound-330.md) excludes $1:318$ as well, using a different quotient. The following Python calculation reproduces the table from the repository root.
 
 ~~~python
 import sys
