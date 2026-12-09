@@ -1,7 +1,7 @@
 """Check two-variable Laurent certificates for rows with a full prime group.
 
-Run with SageMath-enabled Python. See notes/projected-phases.md. Modes p3qr
-and p2q2r restrict the calculation to the indicated center shape.
+Run with SageMath-enabled Python. See notes/projected-phases.md. Modes p3qr,
+p2q2r and p4qr restrict the calculation to the indicated center shape.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -155,20 +155,28 @@ def records(mode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", nargs="?", choices=("p3qr", "p2q2r"))
+    parser.add_argument("mode", nargs="?", choices=("p3qr", "p2q2r", "p4qr"))
     args = parser.parse_args()
-    for mode in ((args.mode,) if args.mode else ("p3qr", "p2q2r")):
+    for mode in ((args.mode,) if args.mode else ("p3qr", "p2q2r", "p4qr")):
         cases = records(mode)
         signs = {(1,) + tail for tail in product((-1, 1), repeat=3)}
         by_matrix = Counter(rows for rows, sign in cases)
         require(all({s for rows, s in cases if rows == m} == signs for m in by_matrix),
                 "incomplete sign coverage")
-        if mode == "p3qr":
+        if mode in ("p3qr", "p4qr"):
             from check_p3qr import weighted_signatures, unsigned_bounds
             from audit_schwarz_p2qr import impossible
-            expected = {m for magnitude in (1, 2) for m in weighted_signatures(magnitude)
-                        if any(0 in row for row in m[1:]) and not impossible(unsigned_bounds(m))}
-            require(set(by_matrix) == expected and len(expected) == 10, "p3qr coverage")
+
+            width, magnitudes, counts = ((3, (1, 2), (5, 13)) if mode == "p3qr"
+                                         else (4, (1, 3), (4, 19)))
+            expected = set()
+            for magnitude, expected_count in zip(magnitudes, counts):
+                initial = weighted_signatures(magnitude, width)
+                require(len(initial) == 134, "unexpected unsigned census")
+                kept = {m for m in initial if not impossible(unsigned_bounds(m, (width, 1, 1)))}
+                require(len(kept) == expected_count, "unexpected unsigned reduction")
+                expected.update(m for m in kept if any(0 in row for row in m[1:]))
+            require(set(by_matrix) == expected, f"{mode} coverage")
         total = max_degree = 0
         for (rows, sign), terms in cases.items():
             count, degree = verify(rows, sign, terms)

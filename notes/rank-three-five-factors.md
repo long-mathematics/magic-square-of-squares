@@ -35,11 +35,11 @@ For example, in $e=p^6q^5r^7$, an exceptional $p$ entry of magnitude two or four
 
 ## The remaining cases at equality
 
-If the sum of the divided widths is exactly six, the remaining lists to consider have the following forms. This is a list of necessary candidates.
+If the sum of the divided widths is exactly six, the additional [width-four projection](projected-phases.md#the-next-three-prime-shape) rules out $(4,1,1)$ at every height. The remaining lists to consider have the following forms. This is a list of necessary candidates.
 
 | Number of distinct center primes | Widths |
 |---:|---|
-| 3 | $(4,1,1)$, $(3,2,1)$, $(2,2,2)$ |
+| 3 | $(3,2,1)$, $(2,2,2)$ |
 | 4 | $(3,1,1,1)$, $(2,2,1,1)$ |
 | 5 | $(2,1,1,1,1)$ |
 

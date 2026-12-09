@@ -6,7 +6,7 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 ## Rank three
 
-**[Rank three requires at least six prime factors in the center root](notes/rank-three-five-factors.md).** For distinct primes, we propose proofs excluding $e=p^3qr$ and $e=p^2q^2r$ altogether, and forcing rank four for $e=p^2qrs$. The stronger bound obtained by dividing each Gaussian valuation row by its gcd covers infinitely many larger center roots. [Three-prime cubic case](notes/p3qr.md) · [Two repeated primes](notes/p2q2r.md) · [Four prime divisors](notes/rank-three-p2qrs.md) · [Projected phase certificates](notes/projected-phases.md)
+**[Rank three requires at least six prime factors in the center root](notes/rank-three-five-factors.md).** For distinct primes, we propose proofs excluding $e=p^3qr$ and $e=p^2q^2r$ altogether, and forcing rank four for $e=p^2qrs$. The stronger bound obtained by dividing each Gaussian valuation row by its gcd covers infinitely many larger center roots. The same phase calculation also excludes every $e=p^4qr$. [Three-prime cubic case](notes/p3qr.md) · [Two repeated primes](notes/p2q2r.md) · [Four prime divisors](notes/rank-three-p2qrs.md) · [Projected phase certificates](notes/projected-phases.md)
 
 **[Intermediate-exponent result](notes/rank-three-intermediate.md).** We propose a proof excluding every center root $e=p^2qr$ for distinct primes. This was the three-prime input to the six-factor bound above. The [independent audit](audits/schwarz-p2qr.md) reduces 134 weighted patterns to 16. Laurent polynomial identities, local congruences and elliptic descent exclude all 16, even for disjoint composite groups with those same row directions.
 
@@ -28,7 +28,7 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 **[Rational points on the two curves](notes/rational-points.md).** The genus-three curve has exactly four rational points. For the genus-two curve we have 14 points, a proof that they exhaust all cases needed for the theorem, and a [sieve and reconstruction proof](notes/genus-two-height.md) that any additional point must have $x$ of height greater than $2\cdot10^{15}$.
 
-**Open cases.** A rank-three solution would require a prime power with an intermediate exponent $0<|n_{pj}|<k$. The first remaining lists of normalized widths sum to six, including $(4,1,1)$, $(3,2,1)$ and $(2,2,2)$ on three primes. Rank four remains a separate problem. The [rational-point record](notes/rational-points.md) distinguishes the complete genus-three computation from the more general question of enumerating every genus-two point.
+**Open cases.** A rank-three solution would require a prime power with an intermediate exponent $0<|n_{pj}|<k$. The first remaining lists of normalized widths sum to six, including $(3,2,1)$ and $(2,2,2)$ on three primes. Rank four remains a separate problem. The [rational-point record](notes/rational-points.md) distinguishes the complete genus-three computation from the more general question of enumerating every genus-two point.
 
 ## Three routes toward nonexistence
 

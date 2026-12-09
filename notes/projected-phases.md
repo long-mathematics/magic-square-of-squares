@@ -1,13 +1,22 @@
 # Eliminating a full Gaussian phase
 
-**Proposed result · 8 December 2026.** The bivariate calculation below excludes all ten matrices left by the unsigned reduction for a center root $e=p^3qr$. It also excludes thirteen matrices for $e=p^2q^2r$ with both repeated primes carrying an intermediate entry. All primes in each shape are distinct. The proof works at every center height. The matrices in this note remain impossible if each of the three phases is supported on a nonempty disjoint group of split primes with the specified row direction. The census reducing a center shape to these matrices has its own hypotheses.
+**Proposed result · 8 December 2026.** The bivariate calculation below excludes all ten matrices left by the unsigned reduction for a center root $e=p^3qr$. It also excludes every center root $e=p^4qr$ and thirteen matrices for $e=p^2q^2r$ with both repeated primes carrying an intermediate entry. All primes in each shape are distinct. The proof works at every center height. The matrices in this note remain impossible if each of the three phases is supported on a nonempty disjoint group of split primes with the specified row direction. The census reducing a center shape to these matrices has its own hypotheses.
 
 | Input | Matrices | Signed systems | Resultants | Maximum resultant degree |
 |---|---:|---:|---:|---:|
 | $p^3qr$, after unsigned inequalities and the single-direction theorem | 10 | 80 | 82 | 74 |
 | $p^2q^2r$, selected matrices with a full row | 13 | 104 | 111 | 116 |
+| $p^4qr$, after unsigned inequalities and the single-direction theorem | 15 | 120 | 133 | 98 |
 
 The ten matrices in the first line comprise one with exceptional magnitude one and nine with magnitude two. The computation treats all eight offset signatures for each of them. See the [weighted census and its extension to three prime powers](p3qr.md).
+
+## The next three-prime shape
+
+For $e=p^4qr$, the two simple rows again have endpoint entries. If the $p$ row also has only endpoint entries, rank three is excluded by the endpoint theorem. An entry of magnitude two gives width two after dividing that row by two and using $p^2$ as base, so the [scaled $(2,1,1)$ theorem](p2q2r.md#reduction-when-at-most-one-repeated-prime-has-an-intermediate-entry) applies. This leaves exceptional magnitudes one and three.
+
+For each of those two magnitudes the same switches give 134 matrices. Apply the [unsigned bounds](p3qr.md#1-weights-and-the-first-inequalities) with widths $(4,1,1)$. Their pole orders use the actual width $k$ and gap $k-|n|$ throughout. Four matrices survive at magnitude one and nineteen at magnitude three. Four in each list have both remaining rows full. This would give a single nonfull direction of reduced width four, whereas the [single-direction relation](rank-three-five-factors.md#the-remaining-cases-at-equality) requires that width to be at least twelve. At magnitude one there are no further matrices. At magnitude three, each of the fifteen other survivors has a full row. The 120 sign certificates in the third line of the table finish the exclusion.
+
+The same argument gives the $(4,1,1)$ exclusion for three single-prime-power bases with these scaled rows. The argument for the height inequalities uses the same prime-power divisibility as in the $(3,1,1)$ case. The projected equations below only use the disjoint support of the two remaining phases.
 
 ## Removing one variable
 
@@ -50,4 +59,4 @@ python3 code/check_p3qr.py
 sage -python code/check_projected_phases.py
 ~~~
 
-The first census compares the ten unsigned survivors to their expected counts. The projected-phase checker independently matches the full list of ten matrices to the computation before evaluating their sign certificates.
+For widths three and four the projected-phase checker rebuilds the unsigned census, checks its counts and matches the surviving matrices to the complete sign records. The [two-repeated-prime census](../code/check_p2q2r.py) checks the thirteen projected matrices for its branch.

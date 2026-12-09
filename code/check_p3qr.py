@@ -14,9 +14,9 @@ WIDTHS = (3, 1, 1)
 SIGNS = [(1,) + tail for tail in product((-1, 1), repeat=3)]
 
 
-def weighted_signatures(m):
+def weighted_signatures(m, width=3):
     """Replace the distinguished and extreme magnitudes in a normalized row."""
-    return {canonical((tuple(-m if x == -1 else -3 for x in p), q, r))
+    return {canonical((tuple(-m if x == -1 else -width for x in p), q, r))
             for p, q, r in signatures()}
 
 
@@ -24,14 +24,14 @@ def row_vector(plus, power, minus, degree):
     return tuple(power if i == plus else -degree if i == minus else 0 for i in range(3))
 
 
-def unsigned_bounds(matrix):
+def unsigned_bounds(matrix, widths=WIDTHS):
     bounds = set()
     floors = [5] * 3
 
     def add(vector, rhs=1):
         bounds.add((tuple(vector), Fraction(rhs), True))
 
-    for i, k in enumerate(WIDTHS):
+    for i, k in enumerate(widths):
         exceptional = [j for j, x in enumerate(matrix[i]) if abs(x) < k]
         if not exceptional:
             continue
@@ -39,7 +39,7 @@ def unsigned_bounds(matrix):
         h = k - abs(matrix[i][o])
         if o < 2:
             add([2 * (k + 2*h) if s == i else -2 * width
-                 for s, width in enumerate(WIDTHS)], 2)
+                 for s, width in enumerate(widths)], 2)
         else:
             floors[i] = 17
             sign = 1 if matrix[i][0] == matrix[i][1] else -1
@@ -52,9 +52,9 @@ def unsigned_bounds(matrix):
             rows = [[row[j] * s for j, s in zip(cols, (1, u, v))] for row in matrix]
             add([2*max(min(row), -max(row)) for row in rows], 2 if omitted < 2 else 3)
             for i, j, k in permutations(range(3)):
-                if abs(rows[i][0]) != WIDTHS[i] or len(set(rows[i])) != 1:
+                if abs(rows[i][0]) != widths[i] or len(set(rows[i])) != 1:
                     continue
-                pair = [l for l, n in enumerate(rows[j]) if abs(n) == WIDTHS[j]]
+                pair = [l for l, n in enumerate(rows[j]) if abs(n) == widths[j]]
                 if len(pair) != 2:
                     continue
                 left, right = pair
@@ -63,7 +63,7 @@ def unsigned_bounds(matrix):
                 level = 2*abs(rows[k][left] - rows[k][right])
                 if not level:
                     continue
-                h = WIDTHS[j] - abs(rows[j][3-left-right])
+                h = widths[j] - abs(rows[j][3-left-right])
                 if omitted < 2 and 1-omitted in (cols[left], cols[right]):
                     floors[j] = max(floors[j], 73 if level % 4 == 0 else 17)
                     add(row_vector(j, 2*h, k, level), Fraction(9, 73))
