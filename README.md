@@ -4,6 +4,22 @@ Can nine **distinct positive integer squares** fill a 3 × 3 grid with the same 
 
 **Status · 9 December 2026.** Open. This repository records AI-assisted mathematical research, exact checks and attempts to disprove the existence of a solution. The notes have not been peer reviewed. An obstruction to a proposed transformation leaves the possible existence of an isolated square open.
 
+## What the general conjectures give
+
+**One square would force at least 768 rational points on its fixed-slope curve.** Every such genus-321 curve has 256 known points at zero. A nonzero solution adds 512 points by signs and reflection. The symmetries among the Jacobian factors also put quadratic Chabauty within reach at ranks above the genus. The announced higher-level Chabauty–Kim dimension inequality gives a finite local set at each slope. A uniform upper bound of 767 on that set would prove nonexistence. [Exact count, rank criterion and limits of genus-only uniformity](notes/nonabelian-slope-descent.md)
+
+**The slopes $299:489$ and $1499:2289$ are excluded at every height.** In each case a genus-two quotient has Jacobian of rank exactly one. A $2$-adic integral shows that a known rational point on the quotient accounts for the only possible value of the squared scale in the relevant disk. Its valuation rules out every magic square. The argument applies to an explicit conic family whenever this Jacobian has rank one. [The 2-adic criterion and exact rank checks](notes/two-adic-scale.md)
+
+The nine linear forms defining the entries give a second application. Their even orders at primes make primitive squares Darmon points on a surface with big orbifold canonical divisor. Truncated Vojta and Carlson's curve classification imply finiteness over $\mathbf Q$. Over varying totally real fields of degree at most eight we obtain a Zariski-dense set of positive nondegenerate squares. [Nine-line orbifold and bounded-degree construction](notes/orbifold-and-bounded-degree.md)
+
+BSD gives a simultaneous nonvanishing target for the elliptic and genus-two quotients at a given slope. Exact examples show why checking only the ranks of the two steps and their sum and difference leaves a common-center condition. [BSD and the two steps](notes/bsd-and-the-two-steps.md)
+
+## Counting possible solutions
+
+* Averaged over positive squarefree step classes $d\le X$, the number of normalized completions per class tends to zero, even with both center and partner heights unrestricted. This follows from Smith's rank estimates, the rank-one obstruction and uniform Mordell–Lang. [Proof and the announced Goldfeld specialization](notes/heuristic-and-rank-statistics.md)
+* The number of primitive squares with center root at most $B$ is $O(\sqrt B)$ by the determinant method. Carlson's exclusion of rational quartics improves the bound to $O_\epsilon(B^{3/8+\epsilon})$. [Center-height proof](notes/center-height-determinant.md)
+* At a good prime the four corner tests pass with conditional probability $1/16+O(p^{-1/2})$. For first conic-parameter denominator at most $H$, at most $O(H^2(\log H)^K)$ ordered axial pairs pass even the corner-product test, with unrestricted second denominator and an absolute $K$. [Local sign counts, larger sieve and genus-two descent](notes/local-independence-sieve.md)
+
 ## A polynomial irreducibility criterion
 
 **[An infinite family through $a=9240/48841$ is excluded at every height](notes/rank-one-step-families.md).** For every admissible $a$ equal to $2310$ times a rational square, the degree-eight cover has precisely 64 rational points, all over $b=0$. Iterating $a\mapsto4a(1-a^2)/(1+a^2)^2$ gives infinitely many distinct examples starting at $9240/48841$. The proof applies Heard’s rank-one obstruction to the fixed congruent-number curve for the step.

@@ -125,7 +125,11 @@ def local_basis(roots, p, width):
 
 
 def rank_bound(branches):
-    roots = quintic_roots(branches)
+    return rank_bound_for_roots(quintic_roots(branches))
+
+
+def rank_bound_for_roots(roots):
+    """Bound the rank for the split monic quintic with these five roots."""
     support = {-1, 2}
     for a, b in combinations(roots, 2):
         support.update(prime_divisors(b - a))
