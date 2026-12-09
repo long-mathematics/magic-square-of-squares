@@ -115,4 +115,4 @@ python code/check_rank_runge.py
 python code/check_rank_intermediate.py
 ~~~
 
-Subsequent calculations treat [all $p^3qr$ centers](p3qr.md) and [rank three for $p^2qrs$](rank-three-p2qrs.md). Excluding a particular list of matrices does not establish the same exclusion for all matrices with the same kernel magnitudes. A fourth independent prime group may produce poles that none of the six representatives controls.
+Subsequent calculations treat [both three-prime shapes and rank three for $p^2qrs$](rank-three-five-factors.md), giving a lower bound of six on the sum of the normalized widths. Excluding a particular list of matrices does not establish the same exclusion for all matrices with the same kernel magnitudes. A fourth independent prime group may produce poles that none of the six representatives controls.

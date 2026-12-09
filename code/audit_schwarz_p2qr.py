@@ -87,19 +87,20 @@ def impossible(bounds):
     return False
 
 
-def excluded(matrix):
+def bounds_for(matrix, widths=K):
+    """Weighted inequalities for exception gaps of one in three prime rows."""
     bounds = set()
     floors = [5] * 3
 
     def add(v, b=1):
         bounds.add((tuple(v), Fraction(b), True))
 
-    for i, k in enumerate(K):
+    for i, k in enumerate(widths):
         if all(abs(x) == k for x in matrix[i]):
             continue
         o = next(j for j, x in enumerate(matrix[i]) if abs(x) != k)
         if o < 2:
-            add([2 * (k + 2) if s == i else -2 * a for s, a in enumerate(K)], 2)
+            add([2 * (k + 2) if s == i else -2 * a for s, a in enumerate(widths)], 2)
         else:
             floors[i] = 17
             sign = 1 if matrix[i][0] == matrix[i][1] else -1
@@ -112,9 +113,9 @@ def excluded(matrix):
             rows = [[row[j] * s for j, s in zip(cols, [1, u, v])] for row in matrix]
             add([2 * max(min(row), -max(row)) for row in rows], 2 if o < 2 else 3)
             for i, j, k in permutations(range(3)):  # aligned, divisor, remaining
-                if abs(rows[i][0]) != K[i] or len(set(rows[i])) != 1:
+                if abs(rows[i][0]) != widths[i] or len(set(rows[i])) != 1:
                     continue
-                pair = [h for h in range(3) if abs(rows[j][h]) == K[j]]
+                pair = [h for h in range(3) if abs(rows[j][h]) == widths[j]]
                 if len(pair) != 2:
                     continue
                 left, right = pair
@@ -133,7 +134,11 @@ def excluded(matrix):
 
     for i, b in enumerate(floors):
         bounds.add((tuple(-int(t == i) for t in range(3)), Fraction(1, b), False))
-    return impossible(bounds)
+    return bounds
+
+
+def excluded(matrix):
+    return impossible(bounds_for(matrix))
 
 
 def parse(line):
