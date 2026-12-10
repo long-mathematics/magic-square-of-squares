@@ -4,7 +4,7 @@ Two conclusions use different fields of definition. Over $\mathbf Q$, truncated 
 
 ## Even contact on the resolved line arrangement
 
-Write $\ell_{ij}=E+iA+jB$ for $i,j\in\{-1,0,1\}$ on $\mathbf P^2$. The projective surface $V$ of the nine roots is the finite cover of this plane given by taking square roots of the eight ratios to the center form. It is geometrically integral. The nine lines have eight triple intersections, twelve double intersections and no higher concurrence. Blow up the eight triple points to obtain $Y$, write $L$ for the pullback of a line, $F_t$ for the eight exceptional curves and $D_{ij}$ for the strict transforms. The reduced divisor $D=\sum_{ij}D_{ij}+\sum_tF_t$ has simple normal crossings. With $\Delta=D/2$,
+Write $\ell_{ij}=E+iA+jB$ for $`i,j\in\{-1,0,1\}`$ on $\mathbf P^2$. The projective surface $V$ of the nine roots is the finite cover of this plane given by taking square roots of the eight ratios to the center form. It is geometrically integral. The nine lines have eight triple intersections, twelve double intersections and no higher concurrence. Blow up the eight triple points to obtain $Y$, write $L$ for the pullback of a line, $F_t$ for the eight exceptional curves and $D_{ij}$ for the strict transforms. The reduced divisor $D=\sum_{ij}D_{ij}+\sum_tF_t$ has simple normal crossings. With $\Delta=D/2$,
 
 $$
 K_Y=-3L+\sum_tF_t,\qquad

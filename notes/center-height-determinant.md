@@ -50,7 +50,7 @@ $$
 (f+ig)(f-ig)=2h^2.
 $$
 
-Choose a rational coordinate $z$ on $\mathbf P^1_{\mathbf C}$ with a simple zero and pole at these two roots. The zeros of the quadratic $f+ig$ are supported on the two roots. Hence $(f+ig)/h=kz^j$ with $k\ne0$ and $j\in\{-1,0,1\}$. The normalized signed offset $D=f^2/h^2-1$ is constant when $j=0$. Otherwise it has the form $uz^2+vz^{-2}$ with $uv=1/4$, by adding $kz^j$ and $2/(kz^j)$ to recover $2f/h$.
+Choose a rational coordinate $z$ on $\mathbf P^1_{\mathbf C}$ with a simple zero and pole at these two roots. The zeros of the quadratic $f+ig$ are supported on the two roots. Hence $(f+ig)/h=kz^j$ with $k\ne0$ and $`j\in\{-1,0,1\}`$. The normalized signed offset $D=f^2/h^2-1$ is constant when $j=0$. Otherwise it has the form $uz^2+vz^{-2}$ with $uv=1/4$, by adding $kz^j$ and $2/(kz^j)$ to recover $2f/h$.
 
 The four normalized signed offsets of a square can be chosen as $A,B,A+B,A-B$. All four are nonzero as functions when the conic meets $U$. If both $A,B$ are constant then every projective coordinate ratio to $h$ is constant. Exactly one constant would add a nonzero constant term to a nonconstant offset, which is impossible. Thus $A,B$ are both nonconstant, and neither $A+B$ nor $A-B$ can be constant because they have no constant term and are nonzero. Write the two coefficient pairs of $A,B$ as $(u,v),(s,t)$. The product requirements on $A+B$ and $A-B$ add to
 

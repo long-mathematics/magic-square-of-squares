@@ -7,9 +7,9 @@
 ## 1. The surface and its 256 nodes
 
 Work over the complex numbers unless a field is specified. The entries of an ordinary magic square of order three, in a suitable fixed order, are the nine forms
-$$
+```math
 \ell_{ij}=E+iA+jB,\qquad i,j\in\{-1,0,1\}.
-$$
+```
 Indeed, adding the four lines through the center and subtracting the three rows gives the magic sum $3E$. Opposite entries therefore sum to $2E$, and two adjacent corner offsets determine the rest. Equating the three row sums, the first two column sums and the two diagonal sums suffices, since the third column follows by subtraction. This verifies the survey's six independent equations.
 
 Coordinatewise squaring on $\mathbf P^8$ pulls the plane of entries back to a surface $X$ of square roots, cut out by six quadrics. The map to the plane is finite of generic degree $2^8$. The eight ratios of the other forms to a fixed one are independent modulo squares in the function field, by their valuations on the eight corresponding lines. Hence the generic cover is irreducible. The finite flat squaring map and the local description below give a reduced irreducible complete intersection.
@@ -20,36 +20,36 @@ Write $\tau:Y\to X$ for the minimal resolution and $H$ for the hyperplane class 
 
 ## 2. The global estimate needs a hypothesis
 
-[BTVA, Theorem 1.4, p. 5](https://arxiv.org/pdf/1912.08908v3#page=5) states (1.1) beyond the positivity assumptions used in Lemmas 2.2–2.3. Taken literally it fails for $X=Y=\mathbf P^2$ and $m=3$. The Euler sequence embeds $\operatorname{Sym}^3\Omega^1$ in a sum of copies of $\mathcal O(-3)$, so it has no sections. Formula (A.5) gives Euler characteristic 10. The asserted inequality would read $0\ge10$. The same issue does not affect the extension-defect bound (1.2).
+[BTVA, Theorem 1.4, p. 5](https://arxiv.org/pdf/1912.08908v3#page=5) states (1.1) beyond the positivity assumptions used in Lemmas 2.2–2.3. Taken literally it fails for $X=Y=\mathbf P^2$ and $m=3$. The Euler sequence embeds $`\mathop{\mathrm{Sym}}\nolimits^3\Omega^1`$ in a sum of copies of $\mathcal O(-3)$, so it has no sections. Formula (A.5) gives Euler characteristic 10. The asserted inequality would read $0\ge10$. The same issue does not affect the extension-defect bound (1.2).
 
 Here is a version sufficient for the surface and for twists. Put
-$$
-F_{m,t}=\operatorname{Sym}^m\Omega_Y^1\otimes\mathcal O_Y(-tH),
+```math
+F_{m,t}=\mathop{\mathrm{Sym}}\nolimits^m\Omega_Y^1\otimes\mathcal O_Y(-tH),
 \qquad t\ge0,\quad 2t<3(m-2).
-$$
+```
 The sheaf $\tau_*F_{m,t}$ and its reflexive hull have the same second cohomology, since their quotient has finite support. By Serre duality on the Gorenstein surface $X$, the dual of that cohomology is the space of sections of
-$$
-(\operatorname{Sym}^m T_X)^{**}\otimes\mathcal O_X((3+t)H).
-$$
+```math
+(\mathop{\mathrm{Sym}}\nolimits^m T_X)^{**}\otimes\mathcal O_X((3+t)H).
+```
 This identification holds on the smooth locus and extends by reflexivity. The tangent sheaf is semistable by [Guenancia, Theorem A](https://arxiv.org/pdf/1502.03711#page=3) with empty boundary. Reflexive symmetric powers preserve semistability by [Greb, Kebekus and Peternell, §4](https://arxiv.org/pdf/1408.4308#page=12), applicable since nodes are quotient singularities and $X$ is $\mathbf Q$-factorial. The displayed sheaf has slope $(3+t-3m/2)H^2<0$ with respect to $H$, hence no nonzero sections.
 
 The resolution has fibers of dimension at most one, so $R^2\tau_*F_{m,t}=0$. This dimension argument supplies the justification missing from the spectral-sequence discussion on p. 8. Leray and the projection formula now give
-$$
+```math
 h^0(Y,F_{m,t})=\chi(Y,F_{m,t})+256\,\chi^1_m+h^1(X,\tau_*F_{m,t}),
-$$
+```
 where $\chi^1_m$ is the local first-cohomology contribution of one node. The twist pulled from the base is locally trivial at the node. Dropping the final nonnegative term proves the needed inequality.
 
 ## 3. Local repairs and a check of the node contribution
 
-In the notation of [BTVA, pp. 10–14](https://arxiv.org/pdf/1912.08908v3#page=10), the resolved affine node is the total space of $\mathcal O_{\mathbf P^1}(-2)$, with projection $q$ and zero section $D$. Put $B_h=\operatorname{Sym}^m(\Omega^1(\log D))(-hD)$.
+In the notation of [BTVA, pp. 10–14](https://arxiv.org/pdf/1912.08908v3#page=10), the resolved affine node is the total space of $\mathcal O_{\mathbf P^1}(-2)$, with projection $q$ and zero section $D$. Put $`B_h=\mathop{\mathrm{Sym}}\nolimits^m(\Omega^1(\log D))(-hD)`$.
 
-The logarithmic cotangent bundle is pulled back from $\mathcal O(-1)^{\oplus2}$. Indeed the changes of basis for $dt/t,du$ under $(s,v)=(tu^2,1/u)$ depend only on the base. The bundle on the base is an extension of $\mathcal O$ by $\mathcal O(-2)$, with off-diagonal term $2\,du/u$ up to sign. This is a nonzero class in $H^1(\mathbf P^1,\Omega^1)$, so the extension has splitting type $(-1,-1)$. This also fixes the order of the arguments of $\operatorname{Ext}^1$ on p. 13.
+The logarithmic cotangent bundle is pulled back from $\mathcal O(-1)^{\oplus2}$. Indeed the changes of basis for $dt/t,du$ under $(s,v)=(tu^2,1/u)$ depend only on the base. The bundle on the base is an extension of $\mathcal O$ by $\mathcal O(-2)$, with off-diagonal term $`2\,du/u`$ up to sign. This is a nonzero class in $H^1(\mathbf P^1,\Omega^1)$, so the extension has splitting type $(-1,-1)$. This also fixes the order of the arguments of $`\mathop{\mathrm{Ext}}\nolimits^1`$ on p. 13.
 
 The affine pushforward along $q$ has summands $\mathcal O(2r-m)^{\oplus(m+1)}$ for $r\ge h$, by fiber degree. Removing $D$ allows all integer degrees. Thus
-$$
-\chi^0(B_h)=(m+1)\sum_{r<h}\max(2r-m+1,0),\qquad
+```math
+\chi^0(B_h)=(m+1)\sum_{r\lt h}\max(2r-m+1,0),\qquad
 \chi^1(B_h)=(m+1)\sum_{r\ge h}\max(m-2r-1,0).
-$$
+```
 Only finitely many nonzero summands enter either calculation. This computation on the affine cone measures the local defects because the contraction is an isomorphism away from its vertex and the base of the contraction is affine.
 
 Three corrections follow.
@@ -57,32 +57,32 @@ Three corrections follow.
 1. Lemma 3.2 should give $h\le\lceil m/2\rceil$ for vanishing of $\chi^0$. Lemma 3.5 gives $h\ge\lfloor m/2\rfloor$ for vanishing of $\chi^1$. Both vanish for **either** rounded half when $m$ is odd, contrary to the uniqueness in Corollary 3.6. The choice of the ceiling used in Proposition 3.7 still works.
 2. In Lemma 3.5 the thickening sequence goes from the larger neighborhood to the smaller one. It is $0\to\mathcal O_D(-nD)\to\mathcal O_{(n+1)D}\to\mathcal O_{nD}\to0$. The pushforward computation above bypasses this reversal.
 3. Substitution in (A.4) gives the following correction to [equation (A.6), p. 28](https://arxiv.org/pdf/1912.08908v3#page=28), where $B_h$ is formed on a projective resolution at a single exceptional curve. The mixed term has positive sign after expansion.
-$$
-\chi(Y,B_h)-\chi(Y,\operatorname{Sym}^m\Omega_Y^1)
+```math
+\chi(Y,B_h)-\chi(Y,\mathop{\mathrm{Sym}}\nolimits^m\Omega_Y^1)
 =(m+1)\bigl(h(m-h)+m/2\bigr).
-$$
+```
 Indeed the logarithmic bundle has Chern classes $K_Y+D,c_2(Y)-2$, and $K_YD=0$, $D^2=-2$. The right side is invariant under $h\mapsto m-h$.
 
-For $h=\lceil m/2\rceil$ this difference equals the total local defect of the ordinary symmetric power, since both sheaves have the same reflexive pushforward and $B_h$ has zero defect. To subtract the extension defect, pull back through $\mathbf A^2/\{\pm1\}$. At coefficient degree $n<m$ of the same parity as $m$, put $j=(m-n)/2$. In the chart $z_1=\sqrt t,z_2=u\sqrt t$ the initial order is $-j$. The leading coefficient vanishes precisely when the bihomogeneous polynomial is divisible by $z_1\,dz_2-z_2\,dz_1$, the equation for proportional vectors. That factor pulls back to $t\,du$. Repetition gives the dimension of the extending subspace as $(m-j+1)\max(n-j+1,0)$. Subtracting this from $(m+1)(n+1)$ and summing gives Proposition 3.3. Subtraction from the total yields
-$$
+For $h=\lceil m/2\rceil$ this difference equals the total local defect of the ordinary symmetric power, since both sheaves have the same reflexive pushforward and $B_h$ has zero defect. To subtract the extension defect, pull back through $`\mathbf A^2/\{\pm1\}`$. At coefficient degree $n<m$ of the same parity as $m$, put $j=(m-n)/2$. In the chart $z_1=\sqrt t,z_2=u\sqrt t$ the initial order is $-j$. The leading coefficient vanishes precisely when the bihomogeneous polynomial is divisible by $`z_1\,dz_2-z_2\,dz_1`$, the equation for proportional vectors. That factor pulls back to $`t\,du`$. Repetition gives the dimension of the extending subspace as $(m-j+1)\max(n-j+1,0)$. Subtracting this from $(m+1)(n+1)$ and summing gives Proposition 3.3. Subtraction from the total yields
+```math
 27\chi^1_m=4m^3+12m^2+
 \begin{cases}
-9m & m\equiv0\pmod3,\\
-9m+2 & m\equiv1\pmod3,\\
+9m & m\equiv0\pmod3,\\[0pt]
+9m+2 & m\equiv1\pmod3,\\[0pt]
 3m-5 & m\equiv2\pmod3.
 \end{cases}
-$$
+```
 This agrees with (3.8). The local errors above do not change the final contribution.
 
 ## 4. A quantitative extension to vanishing differentials
 
 Riemann–Roch (A.5) gives $\chi(Y,F_{m,0})=-32m^3-384m^2-240m+112$. The constant inside the parentheses on [p. 21, §7](https://arxiv.org/pdf/1912.08908v3#page=21) should read $3n^2-27n+66$. The same page drops the symmetric exponent 47 from the dimension claim. The intended reading appears on p. 7.
 
-Twisting contributes $(m+1)(32t^2-96(m-1)t)$ by Riemann–Roch, using $c_1(\operatorname{Sym}^m\Omega_Y^1)=m(m+1)K_Y/2$. Thus under the slope condition of §2 we have
-$$
+Twisting contributes $(m+1)(32t^2-96(m-1)t)$ by Riemann–Roch, using $`c_1(\mathop{\mathrm{Sym}}\nolimits^m\Omega_Y^1)=m(m+1)K_Y/2`$. Thus under the slope condition of §2 we have
+```math
 h^0(Y,F_{m,t})\ge -32m^3-384m^2-240m+112
 +256\chi^1_m+(m+1)(32t^2-96(m-1)t).
-$$
+```
 
 | $m$ | $t$ | Lower bound | Consequence |
 |---:|---:|---:|---|

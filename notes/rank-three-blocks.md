@@ -14,7 +14,7 @@ Use the [Gaussian valuation matrix](valuation-rank.md), with columns in the sign
 | $Q$ | 1 | 1 | 0 | −1 |
 | $R$ | 1 | −1 | 1 | 0 |
 
-The letters denote products of the prime powers in the groups. They are pairwise coprime odd integers greater than one and the center root is $e=PQR$. The kernel vector is $(1,2,1,3)$, explaining the sorted label 1123. The corners have coefficients 1 and 2. Equivalently, in the order of the coefficients $(1,1,2,3)$, the three rows are $(0,1,1,-1),(1,0,1,-1),(1,1,-1,0)$. These are the only such rows up to sign with entries in $\{-1,0,1\}$ and at most one zero, as one sees by taking the signed sums. Rank three requires all three types. Exchanging corners or reversing a corner sign allows any equivalent placement.
+The letters denote products of the prime powers in the groups. They are pairwise coprime odd integers greater than one and the center root is $e=PQR$. The kernel vector is $(1,2,1,3)$, explaining the sorted label 1123. The corners have coefficients 1 and 2. Equivalently, in the order of the coefficients $(1,1,2,3)$, the three rows are $(0,1,1,-1),(1,0,1,-1),(1,1,-1,0)$. These are the only such rows up to sign with entries in $`\{-1,0,1\}`$ and at most one zero, as one sees by taking the signed sums. Rank three requires all three types. Exchanging corners or reversing a corner sign allows any equivalent placement.
 
 **Claim.** This pattern is impossible.
 
@@ -36,10 +36,10 @@ $$
 
 for signs $s_j$. Simultaneously negate all offsets if needed, multiplying them by $s_a s_c s_d$. Put $x=s_a s_b x_0$, $y=s_b s_c y_0$, $z=s_b s_d z_0$. The two magic equations are now exactly
 
-$$
-\operatorname{Im}(yz+xy/z-xz)=0,\qquad
-\operatorname{Im}(yz-xy/z+xy)=0. \tag{1}
-$$
+```math
+\mathop{\mathrm{Im}}\nolimits(yz+xy/z-xz)=0,\qquad
+\mathop{\mathrm{Im}}\nolimits(yz-xy/z+xy)=0. \tag{1}
+```
 
 The numbers $x,y,z$ are multiplicatively independent even modulo roots of unity, by their disjoint nonempty prime supports. Each is a square of a rational unit vector because $-1=i^2$. In particular
 
@@ -52,7 +52,7 @@ Here $uv\ne0$, and $Y,Z$ are Gaussian integers with odd real parts and even imag
 
 ## 3. Two local tests force a global equality
 
-For a unit complex number $t$ write $[t]=t-t^{-1}=2i\operatorname{Im}t$. At each $p^k\parallel P$, use the Gaussian prime at which $x$ has valuation $-2k$. Both $y$ and $z$ are units there. Divide (1), written with brackets, by $x$ and reduce modulo this Gaussian prime to exponent $2k$. The terms independent of $x$ drop out and the two equations give
+For a unit complex number $t$ write $`[t]=t-t^{-1}=2i\mathop{\mathrm{Im}}\nolimits t`$. At each $p^k\parallel P$, use the Gaussian prime at which $x$ has valuation $-2k$. Both $y$ and $z$ are units there. Divide (1), written with brackets, by $x$ and reduce modulo this Gaussian prime to exponent $2k$. The terms independent of $x$ drop out and the two equations give
 
 $$
 y/z-z=0,\qquad -y/z+y=0.
@@ -68,18 +68,18 @@ $$
 
 All congruences use denominators prime to the indicated modulus. A norm-one number $t$ satisfying $t^2\equiv-1$ has $t+\bar t\equiv0$. Apply this with $t=(\xi/P)\bar z$ and $t=(\xi/P)y$ respectively. This produces two integers
 
-$$
-U=\frac{\operatorname{Re}(\xi\bar Z)}{Q^2},\qquad
-V=\frac{\operatorname{Re}(\xi Y)}{R^2}.
-$$
+```math
+U=\frac{\mathop{\mathrm{Re}}\nolimits(\xi\bar Z)}{Q^2},\qquad
+V=\frac{\mathop{\mathrm{Re}}\nolimits(\xi Y)}{R^2}.
+```
 
 Modulo $P^2$ the numerator of $U$ is $uR^2$ and that of $V$ is $uQ^2$. Consequently $UV\equiv u^2\pmod{P^2}$. Also $U\equiv V\equiv u\pmod2$ by the parity of $Y,Z$. Since $|UV|\le P^2$ and $0<u^2<P^2$, the difference $UV-u^2$ is a multiple of $2P^2$ of absolute value strictly below $2P^2$. We conclude that **$UV=u^2$**.
 
 Expand twice the product of the real parts and divide by $P^2$. We obtain the extra equation
 
-$$
-\operatorname{Re}(yz+xy/z)=1+\operatorname{Re}x. \tag{2}
-$$
+```math
+\mathop{\mathrm{Re}}\nolimits(yz+xy/z)=1+\mathop{\mathrm{Re}}\nolimits x. \tag{2}
+```
 
 ## 4. Elimination
 
@@ -118,7 +118,7 @@ The proof uses whole prime-power blocks with zero or extreme exponents. A prime 
 
 ## 5. A triple bound eliminates 1223 and restricts 1234
 
-Continue to assume normalized valuation entries in $\{-1,0,1\}$. For each kernel below label its columns $A,B,C,D$ in order of increasing absolute coefficient. These letters are positions, independent of their assignment to corners or edges. There are precisely three row directions up to sign in each case, by [the row enumeration](rank-three-primes.md#1-what-an-endpoint-row-means). All must occur. Orient the columns so the full row is positive. We obtain
+Continue to assume normalized valuation entries in $`\{-1,0,1\}`$. For each kernel below label its columns $A,B,C,D$ in order of increasing absolute coefficient. These letters are positions, independent of their assignment to corners or edges. There are precisely three row directions up to sign in each case, by [the row enumeration](rank-three-primes.md#1-what-an-endpoint-row-means). All must occur. Orient the columns so the full row is positive. We obtain
 
 | Type | $P$ | $Q$ | $R$ |
 |---|---|---|---|
@@ -148,13 +148,13 @@ Consequently
 
 $$R^6<2P^2Q^2<2P^4R<32R^5.$$
 
-It follows that $R<32$. All prime divisors are $1\bmod4$, so $R$ is a single prime power (the two smallest distinct such primes have product 65). The [corner inequality for a single prime power](prime-bounds.md) now gives $R^5<\sqrt8\,e$, since $R^2\mid d$. Hence $R^8<8P^2Q^2<128R^5$, so $R^3<128$ and $R=5$. But $P<2R=10$ cannot be a nontrivial product of primes $1\bmod4$ coprime to 5.
+It follows that $R<32$. All prime divisors are $1\bmod4$, so $R$ is a single prime power (the two smallest distinct such primes have product 65). The [corner inequality for a single prime power](prime-bounds.md) now gives $`R^5<\sqrt8\,e`$, since $R^2\mid d$. Hence $R^8<8P^2Q^2<128R^5$, so $R^3<128$ and $R=5$. But $P<2R=10$ cannot be a nontrivial product of primes $1\bmod4$ coprime to 5.
 
 This leaves only **corners $A,C$ and edges $B,D$** for 1234 under the stated normalized-row hypothesis. In particular both balanced groups are edge groups. The $R$-comparison of $A,C$ still requires $R<Q$.
 
 ## 6. The last 1234 placement requires at least five center primes
 
-For corners $A,C$ the omitted-$A$ triple has coefficient magnitudes $2,1,1$. All real parts of squared encodings are odd, so the real sum is even. The odd divisor $P^4Q^2$ therefore gives the sharper bound $P^2<2R^2$.
+For corners $A,C$ the omitted-$`A`$ triple has coefficient magnitudes $2,1,1$. All real parts of squared encodings are odd, so the real sum is even. The odd divisor $P^4Q^2$ therefore gives the sharper bound $P^2<2R^2$.
 
 In the $P,Q,R$ phase notation the oriented columns are $xyz,x/z,xz/y,x/y$ up to signs. Comparing the corners for the $R$-group uses their quotient $y^2$. For the $Q$-group they have opposite exponents, so use their product $(xz)^2$. As in the two-column comparison this gives
 
@@ -164,7 +164,7 @@ In the $P,Q,R$ phase notation the oriented columns are $xyz,x/z,xz/y,x/y$ up to 
 In each case the base $u+iv$ is primitive, since it uses only one prime above each rational prime. Its norm $M$ is odd and greater than one. Both coordinates of the fourth power are nonzero. We record two facts for a coordinate divisible by $L^2$, with $L$ odd.
 
 1. If $L$ is a prime power then $L^2\le\sqrt2 M$. Indeed the coordinates factor as $4uv(u-v)(u+v)$ and $(u^2-v^2-2uv)(u^2-v^2+2uv)$. In either product no odd prime divides two factors by coprimality. Each linear factor has magnitude at most $\sqrt{2M}$ and each quadratic factor at most $\sqrt2 M$ by Cauchy–Schwarz.
-2. The absolute quotient is at least four. This follows for the imaginary coordinate from divisibility by four. The real coordinate is $1\bmod8$, so a smaller absolute quotient could only be 1. Its complementary coordinate would then have square $M^4-L^4$. This is impossible by Fermat’s right-triangle theorem, since the triangle with legs $2M^2L^2,M^4-L^4$ and hypotenuse $M^4+L^4$ would have positive square area. Equivalently, rescale to area one and use [the rank-zero curve $E_1$](rank-three-characters.md#elliptic-certificates), via the usual map from legs $a,b$ and hypotenuse $c$ to $((a+c)/b,2(a+c)/b^2)$.
+2. The absolute quotient is at least four. This follows for the imaginary coordinate from divisibility by four. The real coordinate is $`1\bmod8`$, so a smaller absolute quotient could only be 1. Its complementary coordinate would then have square $`M^4-L^4`$. This is impossible by Fermat’s right-triangle theorem, since the triangle with legs $`2M^2L^2,M^4-L^4`$ and hypotenuse $`M^4+L^4`$ would have positive square area. Equivalently, rescale to area one and use [the rank-zero curve <i>E</i><sub>1</sub>](rank-three-characters.md#elliptic-certificates), via the usual map from legs $`a,b`$ and hypotenuse $`c`$ to $`((a+c)/b,2(a+c)/b^2)`$.
 
 If $R$ is a prime power, $R^4\le2Q^2$. The second quotient is at most $P^2R^2/Q^2<2R^4/Q^2\le4$, a contradiction. If $Q$ is a prime power, $Q^2\le\sqrt2 PR<2R^2$. The first quotient is then at most $Q^2/R^2<2$, another contradiction. Thus both groups contain at least two distinct primes, in addition to those of $P$.
 

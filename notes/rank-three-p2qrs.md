@@ -21,18 +21,18 @@ For the first test, a signed triple covers every prime row in which that triple 
 
 ## 2. Height inequalities at the four individual primes
 
-For every triple, omit column $o$ and choose orientations $t_j\in\{1,-1\}$ on the retained columns. The signs of the Gaussian integers $W_j=\pm e^2U_j^{t_j}$, where $U_j=\prod V_v^{n_{vj}}$, can make their imaginary parts equal the desired signed offsets. The magic relation makes the corresponding integral combination $T$ real. It is nonzero by the [equal-length argument](gaussian-descent.md#3-obstruction-to-deleting-a-common-layer). Its coefficient one-norm is three for an omitted edge, four for an omitted corner. For a corner divide by two, since all real coordinates are odd. Consequently $0<|T|<K_o e^2$ with $K_o=3$ for an edge and $K_o=2$ for a corner, using $T$ for the halved integer in the latter case.
+For every triple, omit column $o$ and choose orientations $`t_j\in\{1,-1\}`$ on the retained columns. The signs of the Gaussian integers $W_j=\pm e^2U_j^{t_j}$, where $U_j=\prod V_v^{n_{vj}}$, can make their imaginary parts equal the desired signed offsets. The magic relation makes the corresponding integral combination $T$ real. It is nonzero by the [equal-length argument](gaussian-descent.md#3-obstruction-to-deleting-a-common-layer). Its coefficient one-norm is three for an omitted edge, four for an omitted corner. For a corner divide by two, since all real coordinates are odd. Consequently $0<|T|<K_o e^2$ with $K_o=3$ for an edge and $K_o=2$ for a corner, using $T$ for the halved integer in the latter case.
 
 Put $m_j=t_j n_{vj}$ on the retained columns. At the two primes over $v^k\parallel e$ the valuations of each $W_j$ are $2k\pm2m_j$. Rationality of $T$ gives a lower bound at both primes by taking the larger of the two minima. Hence
-$$
-\prod_{v\mid e} v^{b_v}<K_o,\qquad b_v=2\max(\min_j m_j,-\max_j m_j).
-$$
+```math
+\prod_{v\mid e} v^{b_v}\lt K_o,\qquad b_v=2\max(\min_j m_j,-\max_j m_j).
+```
 There is one improvement. If $o$ is an exceptional corner in this row, $\ell=k-|n_{vo}|>0$, and the three $m_j$ are equal extremes, add $4\ell$ to $b_v$. Indeed the retained signed offsets can be put in arithmetic progression with differences $\pm D_o$, divisible by $v^{2\ell}$. Use signs on $W_j$ to match this progression and write $\Delta W=W_-+W_+-2W_0=2T$. At the Gaussian prime where all three $W_j$ are units, their conjugates vanish to order $4k$. Since $\Delta W$ is real, it vanishes to that same order. Since $W_j-\bar W_j$ is twice $i$ times the offset, the three units agree modulo the prime to order $2\ell$. Expanding the inverse of each about $W_0$ gives $\Delta(1/W)\equiv-\Delta W/W_0^2\equiv0$ to order $4\ell$. Finally $\Delta\bar W=e^4\Delta(1/W)=2T$, giving order at least $4k+4\ell$. This also handles $n_{vo}=0$.
 
 For a second bound at an exceptional column $o$, select any two ordinary columns $i,j$. With $\sigma=n_{vi}/n_{vj}=\pm1$, put
-$$
+```math
 M=\prod_{w\ne v}w^{|n_{wi}-\sigma n_{wj}|}.
-$$
+```
 At $v$ both ordinary phases can be oriented to make $W_i,W_j$ units at the same Gaussian prime, where the conjugates vanish to order $4k$. Their ratio modulo the prime to order $2\ell$ therefore agrees with the ratio of their signed imaginary parts up to sign. In the following table the entries are the multipliers of a common unit offset modulo $v^{2\ell}$. The signs can be absorbed.
 
 | $o$ | $a$ | $b$ | $a+b$ | $a-b$ |
@@ -53,25 +53,25 @@ For 274 matrices the [certificate file](../code/p2qrs_certificates.json) specifi
 Forty-seven of the remaining matrices have three distinct directions. Merge the two equal simple rows by multiplying their phases. This leaves three norm-one squares $X,Y,Z$ supported on disjoint, nonempty groups. The 47 matrices merge to 28 distinct canonical signatures. Ten signatures cover 20 matrices by the [grouped three-prime theorem](rank-three-intermediate.md). The remaining 18 cover 27 matrices.
 
 For the other four matrices, let $R_1,R_2,R_3$ be the three simple rows. They are independent. The unique vector $\alpha$ with $R_p=\sum\alpha_j R_j$ is integral in all four cases. The checker calculates it exactly. For example, the rows
-$$
+```math
 (-2,-2,-2,-1),\quad(-1,-1,0,-1),\quad(-1,1,-1,0),\quad(-1,1,1,-1)
-$$
+```
 give $\alpha=(2,1,-1)$. With the simple primes in row order $v_1,v_2,v_3$, set $X_j=V_{v_j} V_p^{\alpha_j}$. All the column phases are now monomials in the $X_j$, with exponent vectors supplied by the columns of the simple-row matrix. The individual primes $v_j$ still prove multiplicative independence. There is one additional pole direction from $p$.
 
 More precisely, if $S$ is an integral Laurent polynomial and, modulo the magic equations, admits representatives on both closed half-spaces perpendicular to each of
-$$
+```math
 (1,0,0),\quad(0,1,0),\quad(0,0,1),\quad\alpha,
-$$
+```
 then $S(X_1,X_2,X_3)$ is a Gaussian integer. Coefficients in $\mathbb Z[1/2]$ suffice for the representatives. At each center prime choose the half-space giving nonnegative valuations at the chosen Gaussian prime. All other primes see unit variables, including the prime above 2, where the original integral polynomial applies. For the three-group case only the three coordinate directions are needed. This formulation avoids any assumptions on how two primes in a merged group divide the offsets.
 
 Use the two signed magic equations and their sum and difference as in the [three-group calculation](rank-three-intermediate.md#3-finding-additional-gaussian-integers). For each of eight relative sign choices the data give up to four polynomials $S$, each with $S(1,1,1)=0$. The checker forms every allowed monomial translate of these equations in a symmetric box. For three groups the first three widths are $(4,3,3)$. For four directions the widths in the four displayed directions are $(4,4,4,9)$. A linear solve verifies that subtracting a rational combination of the translates with power-of-two denominator removes every monomial on the forbidden side. All required rewrites are checked.
 
-The bound $|S|\le\sum |c_m|$, the congruences $\operatorname{Re}S\equiv0\pmod{32}$ and $\operatorname{Im}S\equiv0\pmod{24}$ and the finite-field sieve from [the earlier computation](rank-three-intermediate.md#4-bounding-and-sieving-the-integer-values) apply unchanged. Products and inverses of norm-one square phases preserve these congruences and the square condition at the inert auxiliary primes. Thus correlations between the four prime directions can only reduce the list of possible values.
+The bound $|S|\le\sum |c_m|$, the congruences $`\mathop{\mathrm{Re}}\nolimits S\equiv0\pmod{32}`$ and $`\mathop{\mathrm{Im}}\nolimits S\equiv0\pmod{24}`$ and the finite-field sieve from [the earlier computation](rank-three-intermediate.md#4-bounding-and-sieving-the-integer-values) apply unchanged. Products and inverses of norm-one square phases preserve these congruences and the square condition at the inert auxiliary primes. Thus correlations between the four prime directions can only reduce the list of possible values.
 
 For example, take the three rows $(-2,-2,-2,-1),(-1,-1,0,-1),(-1,1,-1,1)$ and all positive offset signs. The first two certificates, writing $X=X_1,Y=X_2$, are
-$$
+```math
 S_1=(1-X)((2X+1)Y-X-1),\qquad S_2=X(2X+1)Y-X^2-X-1.
-$$
+```
 Both have coefficient one-norm six, so integrality and the congruences give $S_1=S_2=0$. If $X\ne1$, the first equation gives $(2X+1)Y=X+1$ and substitution into the second gives $S_2=-1$. This sign choice is therefore impossible.
 
 The 18 merged signatures give 144 sign choices and 150 systems of possible values. The four remaining signatures give 32 sign choices and 58 systems. In 207 of the 208 systems a Gröbner basis forces $X_1^2=1$. In the remaining system the eliminant is $(X_1-1)^2(X_1+1)^2$. Thus every system requires $X_1=\pm1$, contradicting the valuation of $X_1$ at its own simple prime or nonempty group. This completes the rank-three exclusion.

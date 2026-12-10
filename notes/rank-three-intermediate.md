@@ -5,9 +5,9 @@
 ## Results
 
 **Theorem 1.** A primitive magic square of nine distinct positive squares cannot have center $e^2$ with
-$$
+```math
 e=p^2qr
-$$
+```
 for distinct primes $p,q,r$. In particular **a rank-three example must have at least five prime factors of $e$ counted with multiplicity**. Indeed the [rank bound](valuation-rank.md) requires at least three distinct primes. The [endpoint theorem](rational-points.md) rules out squarefree $e$ in rank three. For at most four factors with multiplicity the sole remaining case is the displayed one.
 
 **Theorem 2.** Each of the 16 matrices in the table below is impossible even with the three individual primes replaced by three nonempty disjoint groups. More precisely, take pairwise coprime integers $P,Q,R>1$ supported on split primes and put $e=P^2QR$. Each prime of $P$ must carry the displayed first row multiplied by its exponent in $P$, and similarly for the other groups. Independent row and column signs and the physical exchanges described below are allowed. This extension applies to the **16 matrices themselves**. The reduction from 134 to 16 uses individual primes.
@@ -44,18 +44,18 @@ The indices below are zero-based in the order of the surviving rows of the [pinn
 ## 2. Three phases with disjoint supports
 
 For each prime choose the Gaussian prime over it to align its row as in the table. Put
-$$
+```math
 X=\prod_{p\mid P}(\pi_p/\bar\pi_p)^{2v_p(P)}
-$$
+```
 and define $Y,Z$ similarly for $Q,R$. These are rational points on the unit circle, themselves squares on that circle. Each has nonzero valuations precisely above the primes in its own group. In particular no nonconstant monomial in them is a root of unity.
 
-For column $j$ with exponent vector $(u_j,v_j,w_j)$ put $M_j=X^{u_j}Y^{v_j}Z^{w_j}$. The normalized offsets are $s_j\operatorname{Im}M_j$ for signs $s_j$. This includes inversion of an individual column and the Gaussian units in its encoding. Exchanging corners negates one edge and exchanging edges can be realized by negating the second corner. Thus allowing arbitrary signs handles both exchanges. Negate all four signs together to arrange $s_a=1$. This leaves eight choices.
+For column $j$ with exponent vector $(u_j,v_j,w_j)$ put $M_j=X^{u_j}Y^{v_j}Z^{w_j}$. The normalized offsets are $`s_j\mathop{\mathrm{Im}}\nolimits M_j`$ for signs $s_j$. This includes inversion of an individual column and the Gaussian units in its encoding. Exchanging corners negates one edge and exchanging edges can be realized by negating the second corner. Thus allowing arbitrary signs handles both exchanges. Negate all four signs together to arrange $s_a=1$. This leaves eight choices.
 
 Write $[M]=M-M^{-1}$. The two magic equations are
-$$
+```math
 F=s_a[M_a]+s_b[M_b]-s_c[M_c]=0,\qquad
 G=s_a[M_a]-s_b[M_b]-s_d[M_d]=0.
-$$
+```
 The proof uses these equations both locally and globally.
 
 ## 3. Finding additional Gaussian integers
@@ -65,9 +65,9 @@ Let $S$ be a Laurent polynomial over $\mathbb Z$ in $X,Y,Z$. For each variable s
 Then **$S(X,Y,Z)\in\mathbb Z[i]$**. At any Gaussian prime at most one of the three variables has a nonzero valuation. Use the representative whose powers of that variable have nonnegative valuation. Every summand is integral there. This proves integrality at all finite primes. It is the step that would fail for overlapping supports.
 
 For example at index 2 with all signs positive, one certificate is
-$$
+```math
 S=(2Y^{-1}+Y)(X^{-1}-Z).
-$$
+```
 It vanishes at $(1,1,1)$ and is bounded by 6 on the unit torus. Integrality and the congruences below force $S=0$. But $2Y^{-1}+Y$ cannot vanish by absolute values, and $XZ=1$ contradicts disjoint support.
 
 Here is the exact finite verification of the six representations in the general case. Use a symmetric exponent box of radii $(4,3,3)$, enlarged to $(5,4,4)$ for indices 0 and 8. Form the integer coefficient rows of all monomial translates of $F,G,F+G,F-G$ fitting in the box. For a chosen variable restrict the rows to its strictly positive exponents. Express that part of each $S$ as an integer combination of those restricted rows. Subtract the **unrestricted** combination to remove all positive powers. Repeat with the other sign and other variables. The [checker](../code/check_rank_intermediate.py) verifies both the matrix equality and denominator one for every rewrite.
@@ -77,9 +77,9 @@ For discovery, intersect the six rational row conditions, restrict to small mono
 ## 4. Bounding and sieving the integer values
 
 For each supplied $S$, write $S(X,Y,Z)=a+ib$ and let $B$ be its coefficient one-norm. Then $a^2+b^2\le B^2$. Also
-$$
+```math
 32\mid a,\qquad 24\mid b.
-$$
+```
 Indeed for a Gaussian prime $u+iv$ of odd norm $p$, the real part of $(u+iv)^4/p^2$ is $1-8u^2v^2/p^2$, congruent to 1 modulo 32 since one coordinate is even. The imaginary part is divisible by 8. These properties persist under multiplication and inversion, and $S(1,1,1)=0$. At 3 the norm-one group has order four, so each of its squares is real. Thus $3\mid b$ as well.
 
 For each auxiliary prime $7,11,19,23,31,43$ the three phases reduce into the squares of the norm-one group in $\mathbb F_{p^2}$. These primes are inert, so there is no collision with the denominators. Enumerate every triple in that subgroup satisfying $F=G=0$. Discard a candidate integer value of $S$ only when its reduction is absent from the corresponding list. Each polynomial can be tested independently, which can only enlarge the surviving set.
@@ -115,4 +115,4 @@ python code/check_rank_runge.py
 python code/check_rank_intermediate.py
 ~~~
 
-Subsequent calculations treat [both three-prime shapes and rank three for $p^2qrs$](rank-three-five-factors.md), giving a lower bound of six on the sum of the normalized widths. Excluding a particular list of matrices does not establish the same exclusion for all matrices with the same kernel magnitudes. A fourth independent prime group may produce poles that none of the six representatives controls.
+Subsequent calculations treat [both three-prime shapes and rank three for <i>p</i><sup>2</sup><i>qrs</i>](rank-three-five-factors.md), giving a lower bound of six on the sum of the normalized widths. Excluding a particular list of matrices does not establish the same exclusion for all matrices with the same kernel magnitudes. A fourth independent prime group may produce poles that none of the six representatives controls.

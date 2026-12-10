@@ -4,41 +4,41 @@
 
 ## A rational family supplying two points on each curve
 
-Write $a=u+v$ and $b=v-u$. For $c\in\{u,-u,v,-v\}$ let
-$$
+Write $a=u+v$ and $b=v-u$. For $`c\in\{u,-u,v,-v\}`$ let
+```math
 D_c:\quad W^2=f_c(x)=x(x-c)(x^2-a^2)(x^2-b^2).
-$$
+```
 Changing $x$ to $-x$ identifies the curves for $c$ and $-c$. Every sextic is monic, so its smooth model has two rational points above infinity. Fix the point $P_\infty$ with $W/x^3\to1$.
 
 For $D_u$ take $x_u=3u+v$. For $D_v$ take $x_v=u+3v$. Direct substitution gives
-$$
+```math
 f_u(x_u)=[4u(2u+v)]^2\,2(u+v)(3u+v),\qquad
 f_v(x_v)=[4v(u+2v)]^2\,2(u+v)(u+3v).
-$$
+```
 The two remaining square conditions are satisfied if
-$$
+```math
 X^2=\frac{2(3u+v)}{u+v},\qquad Y^2=\frac{2(u+3v)}{u+v}.
-$$
+```
 Their sum is eight. Parametrize the conic and recover the slope by
-$$
- X=\frac{2(1-2m-m^2)}{1+m^2},\qquad
+```math
+X=\frac{2(1-2m-m^2)}{1+m^2},\qquad
  Y=\frac{2(1+2m-m^2)}{1+m^2},\qquad
  w=\frac{X^2}{2}-2,\qquad
  \frac uv=\frac{1+w}{1-w}.
-$$
+```
 This gives sections $P_u,P_v$ at $x_u,x_v$ with ordinates $4u(2u+v)(u+v)X$ and $4v(u+2v)(u+v)Y$. The independence of the infinity and affine classes requires a separate check.
 
 ## A six-dimensional squareclass certificate
 
 At $m_0=1/9$ we have $(X,Y)=(62/41,98/41)$. Scale the steps to $(u,v)=(241,3121)$. The two affine points are
-$$
+```math
 P_u=(3844,17658216528),\qquad P_v=(9604,650383791792).
-$$
+```
 
 For each of the two sextics order the roots $r_0<r_1<\dots<r_5$, and use the rational branch point $O=(r_0,0)$ as base point. Put
-$$
+```math
 d_i=r_0-r_i,\qquad D=\prod_{i=1}^5d_i,\qquad b_i=-D/d_i .
-$$
+```
 The change $z=D/(x-r_0)$, $h=D^2W/(x-r_0)^3$ gives $h^2=\prod_{i=1}^5(z-b_i)$ and sends $O$ to the unique point at infinity. For an affine point on this odd-degree model, its class relative to $O$ has Kummer coordinates $z-b_i$ modulo squares. At $z=b_j$ replace the zero coordinate by $\prod_{i\ne j}(b_j-b_i)$. Four coordinates suffice since the product of the five is a square. The original $P_\infty$ has $z=0$. [Schaefer, *2-descent on the Jacobians of hyperelliptic curves*](https://doi.org/10.1006/jnth.1995.1044)
 
 Use only the real and 17-adic squareclass of each of the first four coordinates. For a nonzero rational $h$, encode it by the three bits $s+2e+4l$. Here $s$ detects a negative real value, $e=v_{17}(h)\bmod2$, and $l$ detects a nonsquare residue of $17^{-v_{17}(h)}h$ modulo 17. Pack coordinate $i$ in bit positions $3i-3$ through $3i-1$. The rows in each line of the following table are hexadecimal integers. They represent, in order, the branch points at $b_1,\ldots,b_4$, then $P_\infty$, then $P_c$, each relative to $O$.
@@ -53,18 +53,18 @@ The six images are independent for both models. The first four classes are 2-tor
 ## Persistence on an explicit 17-adic disk
 
 Use polynomial representatives for the steps as $m$ varies. With $F=1-2m-m^2$ and $G=1+m^2$, take
-$$
+```math
 u(m)=\frac{6561}{4}(2F^2-G^2),\qquad
 v(m)=\frac{6561}{4}(3G^2-2F^2).
-$$
+```
 They give $(241,3121)$ at $m_0$ and recover $(1+w):(1-w)$. Their coefficients are 17-adically integral. On the disk $m-m_0\in17^2\mathbf Z_{17}$ all six roots and the extra abscissa stay congruent to their base values modulo $17^2$.
 
 For edge $u$ the residues modulo 17 of the six roots are the distinct values $0,3,4,7,10,13$, and $x_u\equiv2$. For edge $v$ these residues are $0,4,7,10,10,13$, and $x_v\equiv16$. The only colliding pair differs at the base point by $6001=17\cdot353$. Hence every difference $r_i-r_j$ and $x_c-r_i$ has 17-adic valuation zero or one at the base point and keeps its squareclass throughout the disk.
 
 This controls every entry of the certificate. The differences $b_i-b_j$ are products or quotients of $D$, the $d_i$ and branch differences, up to sign. At the affine point the coordinate is
-$$
- z-b_i=\frac{D(x_c-r_i)}{d_i(x_c-r_0)}.
-$$
+```math
+z-b_i=\frac{D(x_c-r_i)}{d_i(x_c-r_0)}.
+```
 At $P_\infty$ it is $D/d_i$. The replacement coordinate at a branch point is a product of the other differences. Real signs are fixed throughout a sufficiently small real interval about $m_0$, since the quantities are nonzero there. Both local binary ranks therefore remain six throughout the intersection of this interval with the 17-adic disk.
 
 For an explicit sequence take $m_n=1/9+289/(1+289n)$ for positive integers $n$. All its terms belong to the disk and it converges to $1/9$ over the reals. For all sufficiently large $n$ the slopes satisfy the required inequalities and give both pairs of independent classes. The slope is a nonconstant rational function of $m$, so these terms give infinitely many distinct slopes. Clearing a common denominator from $u,v$ preserves the isomorphism class because scaling all roots and $x$ by a factor scales $W$ by its cube.

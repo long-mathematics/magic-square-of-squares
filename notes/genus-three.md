@@ -11,14 +11,14 @@ We work with smooth projective models. The following is an unconditional calcula
 
 **Theorem.** The rational points are
 
-$$
+```math
 C(\mathbb Q)=\{(0,0),\infty\},\qquad
 B(\mathbb Q)=\{(0,1),(0,-1),\infty_+,\infty_-\}.
-$$
+```
 
 Indeed the second statement follows from the first by $(u,w)\mapsto(u^2,uw)$. At infinity on $B$ the coordinate $w/u^4$ tends to $1$ or $-1$. The other degree-two quotient $(u,w)\mapsto(u^2,w)$ is elliptic. The proof uses only $C$.
 
-In the [mixed placement of the relation with magnitudes $1,1,2,2$](rank-three-characters.md#what-happens-for-mixed-placements), the branch $\sigma=-1$ requires a point of $B$ giving $x=(u^2-1)/(u^2+1)$ with $x\ne\pm1$. The theorem excludes that branch. This argument makes no assertion about $\sigma=1$ or other coefficient patterns.
+In the [mixed placement of the relation with magnitudes 1,1,2,2](rank-three-characters.md#what-happens-for-mixed-placements), the branch $`\sigma=-1`$ requires a point of $`B`$ giving $`x=(u^2-1)/(u^2+1)`$ with $`x\ne\pm1`$. The theorem excludes that branch. This argument makes no assertion about $`\sigma=1`$ or other coefficient patterns.
 
 ## 1. A two-dimensional descent image
 
@@ -61,15 +61,15 @@ We have proved $\dim J(\mathbb Q)/2J(\mathbb Q)\le2$. The local calculation at t
 
 Write $j(P)=[P-\infty]$. At the good prime $23$ the point counts on $C$ over $\mathbb F_{23}$ and $\mathbb F_{23^2}$ are 29 and 549. Therefore
 
-$$
+```math
 \#J(\mathbb F_{23})=\frac{29^2+549}{2}-23=672=32\cdot21.
-$$
+```
 
 This also follows by counting effective degree-two divisors and subtracting 23 for the exceptional linear system over the identity. Direct computation gives $21\bar D=0$. Since $21J(\mathbb F_{23})$ is a 2-group and the index above is odd, every rational point satisfies
 
-$$
+```math
 21j(\bar P)\in\{0,\bar T\}.
-$$
+```
 
 Indeed an odd multiple of $j(P)$ belongs to $\langle D,T\rangle$, and multiplication by an odd integer is invertible on that 2-group. Enumerating the 28 affine points leaves only $(0,0)$, and $\infty$ passes as well.
 
@@ -77,9 +77,9 @@ Indeed an odd multiple of $j(P)$ belongs to $\langle D,T\rangle$, and multiplica
 
 We give the local calculation to first order so that no numerical integration or precision estimate is needed. Use coordinates on the Jacobian logarithm dual to
 
-$$
+```math
 \omega_0=\frac{dt}{2z},\qquad \omega_1=\frac{t\,dt}{2z}.
-$$
+```
 
 We use the usual [Chabauty–Coleman argument](https://arxiv.org/abs/math/0603557) that the abelian logarithm on differences of points in the same disc is computed by integrating the regular differentials in a local parameter. For a displacement divisible by 23, all terms after the linear term vanish modulo $23^2$, since $n-v_{23}(n)\ge2$ for $n\ge2$.
 
@@ -91,13 +91,13 @@ $$
 
 The roots of $a$ modulo 23 are 2 and 12, both simple, with nonzero ordinates. The first polynomial for $22D$ differs from $a$ by $23q$ modulo $23^2$, where $q=4t+3$. Its roots move by $-23q(t)/a'(t)$ modulo $23^2$, and the second polynomial chooses the same ordinate branches as $D$ modulo 23. Pairing each lifted point with the corresponding point of $D$ gives
 
-$$
+```math
 \frac{\log(21D)}{23}\equiv
 -\sum_{t\in\{2,12\}}
 \frac{q(t)}{2b(t)a'(t)}(1,t)=(11,9)\pmod{23}.
-$$
+```
 
-In particular $D$ has nonzero logarithm. Write $\log(21D)/23=(v_0,v_1)$. The regular differential $v_1\omega_0-v_0\omega_1$ kills the logarithms of $J(\mathbb Q)$, since $D$ spans the free part over $\mathbb Q$ and torsion maps to zero. Its reduction is $(9-11t)\,dt/(2z)$. It is nonvanishing at $(0,0)$ because $z$ is a parameter there and $(tf)'(0)=1$. At infinity $\omega_0$ has order two and $\omega_1$ has order zero, so it is nonvanishing there as well.
+In particular $D$ has nonzero logarithm. Write $\log(21D)/23=(v_0,v_1)$. The regular differential $v_1\omega_0-v_0\omega_1$ kills the logarithms of $J(\mathbb Q)$, since $D$ spans the free part over $\mathbb Q$ and torsion maps to zero. Its reduction is $`(9-11t)\,dt/(2z)`$. It is nonvanishing at $(0,0)$ because $z$ is a parameter there and $(tf)'(0)=1$. At infinity $\omega_0$ has order two and $\omega_1$ has order zero, so it is nonvanishing there as well.
 
 In either disc, a local parameter centered at the known point has value $s\in23\mathbb Z_{23}$. The integral of the annihilating differential has linear coefficient a unit. For $s\ne0$ all higher terms have strictly larger valuation than $s$, by the same denominator estimate. The integral therefore vanishes only at $s=0$. This proves the theorem.
 

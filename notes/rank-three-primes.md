@@ -1,6 +1,6 @@
 # A prime sieve for rank-three dependence
 
-**Research note · 8 December 2026.** A finite test on a prime eliminates it from every fully extreme row of three relation types. The set of excluded primes has positive density. If the center root is squarefree and all its prime factors fail this test, then **any solution must have valuation rank four**. The same conclusion applies to arbitrary exponents when every normalized row has entries in $\{0,1,-1\}$. This leaves the existence problem open.
+**Research note · 8 December 2026.** A finite test on a prime eliminates it from every fully extreme row of three relation types. The set of excluded primes has positive density. If the center root is squarefree and all its prime factors fail this test, then **any solution must have valuation rank four**. The same conclusion applies to arbitrary exponents when every normalized row has entries in $`\{0,1,-1\}`$. This leaves the existence problem open.
 
 We also exclude the relation types 1112 and 1123 in that setting, using a short comparison of two columns and, for one placement, a [separate elimination](rank-three-blocks.md). The tests use no conjectures on rational points.
 
@@ -31,10 +31,10 @@ Group primes with the same normalized row up to sign. Use $P$ for the product of
 
 Take any permitted pair $j,l$. Orient the two columns so their exponents in the $P$-row are both $+1$ after normalization. Use primes $\pi_p$ over $p$ and write
 
-$$
+```math
 U_j=\prod_{p\mid e}(\pi_p/\bar\pi_p)^{2n_{pj}},
-\qquad e^2\operatorname{Im} U_j=\pm D_j .
-$$
+\qquad e^2\mathop{\mathrm{Im}}\nolimits U_j=\pm D_j .
+```
 
 At $\bar\pi_p$ for $p^k\parallel P$, the conjugate term $e^2\bar U_j$ has valuation $4k$, and $e^2U_j$ is a unit. Reducing twice the imaginary part times $i$ therefore gives $U_j/U_l\equiv\pm1\pmod{\bar\pi_p^{2k}}$, with the same sign everywhere in $P$.
 
@@ -44,11 +44,11 @@ $$
 M=\prod_{q\nmid P,\ q\mid e} q^{|n_{qj}-n_{ql}|}.
 $$
 
-Thus either $P^2\mid\operatorname{Re}\rho^2$ or $P^2\mid\operatorname{Im}\rho^2$. Indeed $\rho^2\mp\bar\rho^2$ is a rational integer times $2$ or $2i$ up to sign, and $P$ is odd. Both coordinates of $\rho^2$ are nonzero, since a zero would give $U_j/U_l=\pm1$ and repeated absolute offsets. We obtain
+Thus either $`P^2\mid\mathop{\mathrm{Re}}\nolimits\rho^2`$ or $`P^2\mid\mathop{\mathrm{Im}}\nolimits\rho^2`$. Indeed $\rho^2\mp\bar\rho^2$ is a rational integer times $2$ or $2i$ up to sign, and $P$ is odd. Both coordinates of $\rho^2$ are nonzero, since a zero would give $U_j/U_l=\pm1$ and repeated absolute offsets. We obtain
 
-$$
-\boxed{P^2<M.}
-$$
+```math
+\boxed{P^2\lt M.}
+```
 
 This comparison avoids making independent square-root sign choices at different primes and treating them as a single global choice.
 
@@ -65,7 +65,7 @@ For 1112, every group admits a comparison with exponent differences at most one 
 
 For 1123 the zero positions for $P,Q,R$ are $1,2,4$, respectively.
 
-- If position 3 is an edge, the corners are two of $1,2,4$. For each group compare the two positions in $\{1,2,4\}$ other than its zero. They are permitted whether the zero is a corner or an edge, and all differences are at most one. The same product contradiction follows.
+- If position 3 is an edge, the corners are two of $1,2,4$. For each group compare the two positions in $`\{1,2,4\}`$ other than its zero. They are permitted whether the zero is a corner or an edge, and all differences are at most one. The same product contradiction follows.
 - If the corners are $3,4$, compare $3,4$ for $P$ and $Q$, and compare $1,2$ for $R$. This gives $P^2<R$, $Q^2<R$, $R^2<PQ$, again impossible.
 - If the corners are $1,3$ or $2,3$, exchange positions 1 and 2 if necessary. This is exactly the [mixed 1123 case](rank-three-blocks.md), where the two edge congruences and an integral bound yield the additional equation used in the elimination.
 
@@ -73,7 +73,7 @@ These arguments allow arbitrary numbers of primes per group. Intermediate nonzer
 
 ## 3. The odd-prime test
 
-This step holds for any integer relation $Nh=0$ and any **full** prime $p^k\parallel e$, regardless of intermediate exponents at other primes. Write $\sigma_j=n_{pj}/k\in\{1,-1\}$. The phases above satisfy $\prod U_j^{h_j}=1$ exactly. Put $v_j=\sigma_j h_j$, so $\sum v_j=0$. The phases $U_j^{\sigma_j}$ all have valuation $-2k$ at $\bar\pi_p$. Each $e^2U_j^{\sigma_j}$ reduces to $\pm2iD_j$ modulo $\bar\pi_p^{4k}$, and all $D_j$ are units at $p$. Multiplying with exponents $v_j$ cancels both common factors. Thus
+This step holds for any integer relation $Nh=0$ and any **full** prime $p^k\parallel e$, regardless of intermediate exponents at other primes. Write $`\sigma_j=n_{pj}/k\in\{1,-1\}`$. The phases above satisfy $\prod U_j^{h_j}=1$ exactly. Put $v_j=\sigma_j h_j$, so $\sum v_j=0$. The phases $U_j^{\sigma_j}$ all have valuation $-2k$ at $\bar\pi_p$. Each $e^2U_j^{\sigma_j}$ reduces to $\pm2iD_j$ modulo $\bar\pi_p^{4k}$, and all $D_j$ are units at $p$. Multiplying with exponents $v_j$ cancels both common factors. Thus
 
 $$
 \prod_j D_j^{v_j}\equiv\pm1\pmod{p^{4k}} .

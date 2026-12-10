@@ -6,16 +6,16 @@ These calculations identify families with no nontorsion section even after exten
 
 ## The elliptic surface
 
-Let $M=\{-1,0,1\}^2$. For each four-element subset $B=\{p_1,p_2,p_3,p_4\}$ of $M$, put $a_i=p_i\cdot(u,v)$ on the slope line $(u:v)$. On the chart $u=1$ write $s=v/u$. A degree-three or degree-four hyperelliptic quotient in the $T$-coordinate has branch labels $B$. In the cubic case include the zero label. Substituting $z=1/T$ and multiplying its ordinate by $z^2$ gives the monic quartic $w^2=\prod_i(z+a_i)$. Reflecting $z$ if necessary lets us write the quartic as $w^2=\prod_i(z-a_i)$.
+Let $`M=\{-1,0,1\}^2`$. For each four-element subset $`B=\{p_1,p_2,p_3,p_4\}`$ of $M$, put $a_i=p_i\cdot(u,v)$ on the slope line $(u:v)$. On the chart $u=1$ write $s=v/u$. A degree-three or degree-four hyperelliptic quotient in the $T$-coordinate has branch labels $B$. In the cubic case include the zero label. Substituting $z=1/T$ and multiplying its ordinate by $z^2$ gives the monic quartic $w^2=\prod_i(z+a_i)$. Reflecting $z$ if necessary lets us write the quartic as $w^2=\prod_i(z-a_i)$.
 
 This quartic has a rational branch point. Put $d_i=a_1-a_i$ for $2\le i\le4$, $D=d_2d_3d_4$, $X=D/(z-a_1)$ and $Y=Dw/(z-a_1)^2$. Its elliptic model is
-$$
+```math
 Y^2=\prod_{i=2}^4(X+D/d_i).
-$$
+```
 Translating one cubic root to zero puts it in the form $Y^2=X(X-A)(X-B')$. The three differences $A,B',A-B'$ are, up to signs and permutation, the three products $(a_i-a_j)(a_k-a_l)$ associated to the three pairings of the four labels. In particular each is homogeneous of degree two in $(u,v)$. This gives a global Weierstrass equation with fundamental line bundle $\mathcal O_{\mathbf P^1}(1)$. The invariants are
-$$
+```math
 \Delta=16A^2(B')^2(A-B')^2,\qquad c_4=16(A^2-AB'+(B')^2).
-$$
+```
 All six pair differences are genuine homogeneous linear forms. Their zeros include the base point $u=0$ whenever it is a collision direction. Local orders there are computed in the chart $v=1$, just as at every other point.
 
 A direction is recorded once for each parallelism class among the six segments joining two labels. Its orthogonal parameter on the slope line makes the endpoints of those segments project to the same value. The grid contains no four collinear points, and a line contains at most three. All possibilities are as follows.
@@ -33,10 +33,10 @@ For completeness, consider the cross-ratio $(a_1-a_3)(a_2-a_4)/((a_1-a_4)(a_2-a_
 ## Rank and enumeration
 
 Write $n_1,n_2,n_3$ for the numbers of single-pair, disjoint-pair and triple directions respectively. Counting the six segments gives $n_1+2n_2+3n_3=6$. The minimal discriminant has degree 12, so the elliptic surface over $\mathbf P^1$ has $\chi(\mathcal O)=1$ and is rational. Over $\overline{\mathbf Q}$ its Picard number is 10. Shioda–Tate now gives
-$$
-\operatorname{rank}E(\overline{\mathbf Q}(s))
+```math
+\mathop{\mathrm{rank}}\nolimits E(\overline{\mathbf Q}(s))
 =10-2-n_1-3n_2-4n_3=2-n_2-n_3 .
-$$
+```
 [Schütt and Shioda, Corollary 6.13](https://arxiv.org/pdf/0907.0298#page=29) · [Sections 8.2–8.6 on rational elliptic surfaces](https://arxiv.org/pdf/0907.0298#page=38)
 
 | $n_1$ | $n_2$ | $n_3$ | Four-label subsets | Generic geometric rank |
@@ -46,10 +46,10 @@ $$
 | 3 | 0 | 1 | 48 | 1 |
 | 2 | 2 | 0 | 22 | 0 |
 
-Here is a finite count independent of any elliptic-curve computation. There are $\binom94=126$ quartets. The grid's eight collinear triples each extend to six quartets, giving the 48 with $n_3=1$. Such a quartet has $n_2=0$. A quartet with two disjoint-pair directions is a parallelogram, because the pairs in the two directions form its opposite sides. Its two diagonals have the same midpoint; conversely two different unordered pairs with the same midpoint determine a parallelogram. There are no degeneracies because four grid points cannot be collinear. For $q=(a,b)\in\{-2,-1,0,1,2\}^2$, the number of unordered distinct pairs with sum $q$ is
-$$
+Here is a finite count independent of any elliptic-curve computation. There are $\binom94=126$ quartets. The grid's eight collinear triples each extend to six quartets, giving the 48 with $n_3=1$. Such a quartet has $n_2=0$. A quartet with two disjoint-pair directions is a parallelogram, because the pairs in the two directions form its opposite sides. Its two diagonals have the same midpoint; conversely two different unordered pairs with the same midpoint determine a parallelogram. There are no degeneracies because four grid points cannot be collinear. For $`q=(a,b)\in\{-2,-1,0,1,2\}^2`$, the number of unordered distinct pairs with sum $q$ is
+```math
 L_q=\frac{(3-|a|)(3-|b|)-\mathbf 1_{2\mid a,\,2\mid b}}{2}.
-$$
+```
 Summing $\binom{L_q}{2}$ gives 22 parallelograms.
 
 To count occurrences of a single disjoint-pair direction across all quartets, group the 36 segments by slope. The two axis directions have nine segments each, the two diagonals have five each, and the other four directions have two each. Among unordered pairs of parallel segments, a pair sharing an endpoint comes from a collinear triple. Every triple accounts for three such pairs. This gives $2\binom92+2\binom52+4\binom22-3\cdot8=72$ pairs of disjoint parallel segments. The parallelograms account for $2\cdot22$ of these, leaving 28 quartets with $n_2=1$. The remaining 28 have six distinct directions. This proves the table.
@@ -74,7 +74,7 @@ For $y\ne0$, duplication gives $x(2R)-x(R)=F_3/(4y^2)$ and $y(2R)=-F_4/(8y^3)$. 
 
 The [polynomial checker](../code/check_slope_torsion.gp) checks the 126 generic identities and finds **all** rational roots for each nonzero polynomial using PARI's exact `nfroots`. The product vanishes identically precisely on the 22 parallelograms. Among the remaining quartets the admissible specializations with $y=0$ are $s=3/2,3,4$. Those with $F_3=0$ occur at $s=5/4,8/7,8/5,16/7,4,5,7,8,16$. There are no admissible roots of $F_4$. A torsion specialization of this particular point permits, but does not prove, rank zero.
 
-For the twelve-model reduction, translate any parallelogram to $\{0,A,B,A+B\}$, where its two edge steps $A,B$ are linear forms in $u,v$. Swapping the steps, negating either one, or multiplying both by the same nonzero rational gives an isomorphic monic quartic. The following pairs exhaust the 22 parallelograms under these identifications.
+For the twelve-model reduction, translate any parallelogram to $`\{0,A,B,A+B\}`$, where its two edge steps $A,B$ are linear forms in $u,v$. Swapping the steps, negating either one, or multiplying both by the same nonzero rational gives an isomorphic monic quartic. The following pairs exhaust the 22 parallelograms under these identifications.
 
 | First edge | Possible second edges |
 |---|---|

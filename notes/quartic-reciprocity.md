@@ -23,7 +23,7 @@ has norm $e^2$ and $2is=z_s^2-\bar z_s^2$. Its coordinate gcd is $g_s$ because t
 
 ## 1. A quartic test relating different primes
 
-For $p\mid e$ with $p\equiv1\bmod8$ let $L_p$ denote the Legendre symbol and $Q_p(s)=s^{(p-1)/4}\bmod p\in\{1,-1\}$ on nonzero squares. Fix $I^2=-1$ modulo $p$. For $p\nmid s$ we have
+For $p\mid e$ with $p\equiv1\bmod8$ let $L_p$ denote the Legendre symbol and $`Q_p(s)=s^{(p-1)/4}\bmod p\in\{1,-1\}`$ on nonzero squares. Fix $I^2=-1$ modulo $p$. For $p\nmid s$ we have
 
 $$
 \boxed{Q_p(s)=Q_p(2I)L_p(g_s).}
@@ -83,11 +83,11 @@ $$
 
 For every nonzero integer $n$,
 
-$$
-v_2(\operatorname{Im}U_q^n)=h(q)+2+v_2(n).
-$$
+```math
+v_2(\mathop{\mathrm{Im}}\nolimits U_q^n)=h(q)+2+v_2(n).
+```
 
-Indeed $\operatorname{Im}U_q=4u_q w_q(u_q^2-w_q^2)/q^2$ and its real part is odd in the 2-adic integers. An odd power preserves the valuation by the binomial expansion, and each squaring adds one by the double-angle identity. Conjugation handles negative exponents. Also $U_q\equiv1\bmod 2^{h(q)+2}$ componentwise since its real part differs from 1 by $-8u_q^2w_q^2/q^2$.
+Indeed $`\mathop{\mathrm{Im}}\nolimits U_q=4u_q w_q(u_q^2-w_q^2)/q^2`$ and its real part is odd in the 2-adic integers. An odd power preserves the valuation by the binomial expansion, and each squaring adds one by the double-angle identity. Conjugation handles negative exponents. Also $U_q\equiv1\bmod 2^{h(q)+2}$ componentwise since its real part differs from 1 by $-8u_q^2w_q^2/q^2$.
 
 **Theorem.** Fix $p^k\parallel e$ with at least one other center prime. Define
 
@@ -97,23 +97,23 @@ $$
 
 If $m>t$, then $p$ divides exactly one corner gcd. Write $\ell$ for its exponent there and put
 
-$$
+```math
 d=\begin{cases}2^m & m\ge t+3,\\2^{t+1}&m=t+1\text{ or }t+2.\end{cases}
-$$
+```
 
 Then $\ell\ge k\bmod d$, where the remainder is between 1 and $d-1$. In particular,
 
-$$
+```math
 p^{k+4(k\bmod d)}<\sqrt8\,e.
-$$
+```
 
-**Proof.** Work modulo $2^H$ with $H=h(p)+m+2$. Other prime factors of the Gaussian product are 1 modulo this power. For each $p$-unit offset, $n_{p,s}=\pm k$, so $s$ is congruent to $\pm S$ with $S=e^2\operatorname{Im}U_p^k$ of valuation $w=h(p)+t+2<H$.
+**Proof.** Work modulo $2^H$ with $H=h(p)+m+2$. Other prime factors of the Gaussian product are 1 modulo this power. For each $p$-unit offset, $n_{p,s}=\pm k$, so $s$ is congruent to $\pm S$ with $`S=e^2\mathop{\mathrm{Im}}\nolimits U_p^k`$ of valuation $w=h(p)+t+2<H$.
 
-Both corners cannot be units at $p$. Otherwise both $a\pm b$ would have valuation at least $w+1$, yet at least one must be a unit at $p$ and have valuation $w$. Interchange the corners if necessary so that $p\mid a$. Then $b,a+b,a-b$ all have valuation $w$, forcing $2^{w+1}\mid a$. If $H\ge w+3$, then $a$ belongs to the intersection of $\{0,-2b\}$ and $\{0,2b\}$ modulo $2^H$. Since $4b$ is nonzero there, $2^H\mid a$.
+Both corners cannot be units at $p$. Otherwise both $a\pm b$ would have valuation at least $w+1$, yet at least one must be a unit at $p$ and have valuation $w$. Interchange the corners if necessary so that $p\mid a$. Then $b,a+b,a-b$ all have valuation $w$, forcing $2^{w+1}\mid a$. If $H\ge w+3$, then $a$ belongs to the intersection of $`\{0,-2b\}`$ and $`\{0,2b\}`$ modulo $2^H$. Since $4b$ is nonzero there, $2^H\mid a$.
 
 The power formula therefore forces $d\mid n_{p,a}$, allowing zero. Thus $|n_{p,a}|\le d\lfloor k/d\rfloor$, as claimed. Finally $v_p(a)\ge2\ell$ because $p^\ell$ divides both roots and $e$. Apply the [corner inequality](prime-bounds.md). $\square$
 
-In particular a power-of-two exponent $k$ with $m>t$ forces $\ell=k$. The same holds for any $k<2^m$ if $m\ge t+3$. In either case $p^{5k}<\sqrt8\,e$.
+In particular a power-of-two exponent $k$ with $m>t$ forces $\ell=k$. The same holds for any $k<2^m$ if $m\ge t+3$. In either case $`p^{5k}<\sqrt8\,e`$.
 
 ## 3. A family excluded at every height
 
@@ -127,9 +127,9 @@ The real parts are odd, the imaginary parts are multiples of 8 and $e^2$ is odd.
 
 Combined with the reciprocity identity, this gives an additional restriction when $e\equiv5\bmod8$. If the quartic product in §1 is negative, both corner gcds contain primes $5\bmod8$ to odd exponent. The counts of these primes in $A,B$ have opposite parity by the bit formula. Thus the two coprime gcds require at least **three distinct** such primes between them.
 
-**Exclusion.** Suppose $e\equiv5\bmod8$ and every $p\equiv5\bmod8$ dividing $e$ satisfies $p^{v_p(e)+4}\ge\sqrt8\,e$. The preceding forced prime contradicts the corner inequality. This is an exclusion of center roots without any assumed bound on their size.
+**Exclusion.** Suppose $e\equiv5\bmod8$ and every $p\equiv5\bmod8$ dividing $e$ satisfies $`p^{v_p(e)+4}\ge\sqrt8\,e`$. The preceding forced prime contradicts the corner inequality. This is an exclusion of center roots without any assumed bound on their size.
 
-For instance take $e=p_1p_2p_3 M$ with the three primes distinct, $5\bmod8$, and all prime factors of $M$ congruent to $1\bmod8$. If $\min(p_i)^5\ge\sqrt8\,e$, the center is impossible. For fixed $M$ and the three primes in $[X,2X]$, it suffices that $X^2\ge8\sqrt8 M$. The [prime number theorem in arithmetic progressions](https://math.mit.edu/classes/18.785/2021fa/ProblemSet9.pdf#page=7) supplies such triples for all sufficiently large $X$.
+For instance take $e=p_1p_2p_3 M$ with the three primes distinct, $5\bmod8$, and all prime factors of $M$ congruent to $1\bmod8$. If $`\min(p_i)^5\ge\sqrt8\,e`$, the center is impossible. For fixed $M$ and the three primes in $[X,2X]$, it suffices that $X^2\ge8\sqrt8 M$. The [prime number theorem in arithmetic progressions](https://math.mit.edu/classes/18.785/2021fa/ProblemSet9.pdf#page=7) supplies such triples for all sufficiently large $X$.
 
 One example is
 
@@ -145,11 +145,11 @@ For every sufficiently large $Y$, the exclusion removes at least a constant time
 
 Take squarefree $M\le Y^{0.01}$ supported on primes $1\bmod8$. Choose primes $p_1,p_2,p_3$ congruent to $5\bmod8$ with
 
-$$
-Y^{0.30}<p_1\le Y^{0.31},\qquad
-Y^{0.32}<p_2\le Y^{0.33},\qquad
-\frac{Y}{2Mp_1p_2}<p_3\le\frac{Y}{Mp_1p_2}.
-$$
+```math
+Y^{0.30}\lt p_1\le Y^{0.31},\qquad
+Y^{0.32}\lt p_2\le Y^{0.33},\qquad
+\frac{Y}{2Mp_1p_2}\lt p_3\le\frac{Y}{Mp_1p_2}.
+```
 
 Then $Y^{0.35}/2<p_3\le Y^{0.38}$. For sufficiently large $Y$ these three ranges are disjoint, so every product is counted once. All three fifth powers exceed $\sqrt8 Y$, while every prime block is at most $Y^{0.38}$. The prime number theorem in arithmetic progressions supplies $\gg Y/(Mp_1p_2\log Y)$ choices of $p_3$, uniformly since the interval’s upper endpoint tends to infinity uniformly. Each of the first two prime intervals contributes a reciprocal sum bounded below by a positive constant, by partial summation. This gives $\gg Y/(M\log Y)$ products for each $M$.
 
