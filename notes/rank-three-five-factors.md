@@ -1,17 +1,17 @@
 # Rank three requires at least six prime factors in the center root
 
 **Proposed theorem · 8 December 2026 · AI-assisted, unrefereed.** Let $e^2$ be the center of a primitive magic square of nine distinct positive squares. If its Gaussian valuation matrix has rank three, then
-$$
+```math
 \Omega(e)\ge 6,
-$$
+```
 where $\Omega$ counts prime factors with multiplicity. In fact the bound holds even after dividing each valuation row by the common divisor of its entries.
 
 ## Proof with normalized rows
 
 For $p^{k_p}\parallel e$ let $n_p$ be its row of four Gaussian exponents, and define
-$$
+```math
 g_p=\gcd_j |n_{pj}|,\qquad d_p=k_p/g_p,\qquad P_p=p^{g_p}.
-$$
+```
 At least three of the entries have magnitude $k_p$, so $g_p$ is positive and divides $k_p$. The integral row $n_p/g_p$ has maximum magnitude $d_p$ and gcd one. Its phase base is $(\pi_p/\bar\pi_p)^{2g_p}$ and $e=\prod_p P_p^{d_p}$. The original and divided matrices have the same rational rank. When $d_p=1$, the row has only endpoint entries, meaning zero or one of the signed extremes.
 
 There must be at least three distinct primes for rank three. If every $d_p=1$, the [endpoint theorem](rational-points.md) excludes rank three. Up to permutation this leaves exactly four possible lists with $\sum_p d_p\le5$.
@@ -26,9 +26,9 @@ There must be at least three distinct primes for rank three. If every $d_p=1$, t
 Each height argument in the table uses bases that are powers of *single distinct primes*. When a divisor power divides a product of factors pairwise coprime at the underlying prime, its full power divides one factor. This is the reason the indicated prime-power transfers apply. The finite calculation for the third row includes the permitted single-prime powers in its bounded range.
 
 Consequently
-$$
+```math
 \boxed{\displaystyle\sum_{p\mid e}\frac{k_p}{\gcd_j|n_{pj}|}\ge6}.
-$$
+```
 Since $d_p\le k_p$, the claimed ordinary bound follows. The two three-prime shapes $p^3qr$ and $p^2q^2r$ are excluded altogether, as their matrices have at most three rows and [ranks below three are impossible](valuation-rank.md). The four-prime shape $p^2qrs$ requires rank four. All these statements hold at arbitrary height.
 
 For example, in $e=p^6q^5r^7$, an exceptional $p$ entry of magnitude two or four gives $d_p=3$. If the other two rows have only endpoint entries, $d_q=d_r=1$. The $(3,1,1)$ exclusion applies although $\Omega(e)=18$.
@@ -50,9 +50,9 @@ A [uniform interval argument](three-prime-small-intermediate.md) gives an additi
 ## Counting the directions when all kernel coefficients are nonzero
 
 There is a separate finite bound on the number of *distinct* directions for any fixed full-support kernel vector $h$ in rank three. If $E$ distinct directions have a nonfull row and $F$ distinct directions have a full row, both counted up to sign, then
-$$
+```math
 E+2F\le6.
-$$
+```
 
 To prove this, change column signs to make every coefficient of $h$ positive. Divide a row by its maximum so that it lies in the cube $[-1,1]^4$. A nonfull row lies in the interior of one edge, since three coordinates are extreme. A full row is a vertex. Consider the 24 paths from $(-1,-1,-1,-1)$ to $(1,1,1,1)$ that switch the four signs in some order. The linear form $h\cdot x$ increases strictly along each path, so the path meets the kernel hyperplane exactly once.
 

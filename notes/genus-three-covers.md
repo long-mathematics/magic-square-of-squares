@@ -67,7 +67,7 @@ D:\quad y^2=h(x)=x^3+x^2-33x-129,
 \qquad (X,Y)=(-3x-15,3s y).
 $$
 
-Indeed an affine anti-invariant point has $X\in\mathbb Q$ and $Y\in s\mathbb Q$, and the substitution is invertible. Sections 3–5 show $D(\mathbb Q)=\{O\}$. Consequently $P=\tau P$ for every $P\in E(K)$. We get $T\in\mathbb Q$ and $sT=u\in\mathbb Q$, contradicting $T\ne0$. The two points over $u=0$ and the two at infinity are immediate, the latter from the chart $(1/u,w/u^4)$.
+Indeed an affine anti-invariant point has $X\in\mathbb Q$ and $Y\in s\mathbb Q$, and the substitution is invertible. Sections 3–5 show $`D(\mathbb Q)=\{O\}`$. Consequently $P=\tau P$ for every $P\in E(K)$. We get $T\in\mathbb Q$ and $sT=u\in\mathbb Q$, contradicting $T\ne0$. The two points over $u=0$ and the two at infinity are immediate, the latter from the chart $(1/u,w/u^4)$.
 
 ## 3. Arithmetic of the cubic field
 
@@ -107,22 +107,22 @@ $$
 
 At any odd prime $p$, at most one prime ideal over $p$ divides $\alpha$, and if it does it has residue degree one. In fact $p\nmid b$ in that case, and $\theta$ has the prescribed residue $a/b^2$ in $\mathbb F_p$. Since the index of $\mathbb Z[\theta]$ is a power of two, this determines the prime ideal even when $p$ ramifies. Thus its exponent is even. The two prime ideals above 2 have degree one, so their exponents have the same parity. By principality,
 
-$$
+```math
 \alpha=\eta\gamma^2,\qquad \gamma\in\mathcal O_L,
 \qquad \eta\in\{1,\epsilon,\delta,\epsilon\delta\},
 \qquad \epsilon=-66+t+26z.
-$$
+```
 
 To justify the unit choice, $N(\epsilon)=1$. By Dirichlet's unit theorem the norm-one units form an infinite cyclic group, since the signature is $(1,1)$ and $-1$ has norm $-1$. The first local test below proves that $\epsilon$ is nonsquare, so it represents the only nontrivial class of these units modulo squares. All units arising in the displayed factorization have norm one.
 
 For each row, compare the following two sets of triples modulo $k$ in our integral basis.
 
-$$
+```math
 \begin{aligned}
-S_k&=\{(a-b^2,2b^2,-2b^2): a,b\bmod k,\ \text{at least one odd}\},\\
-R_{\eta,k}&=\{\operatorname{coords}(\eta(i+jt+\ell z)^2): i,j,\ell\bmod k\}.
+S_k&=\{(a-b^2,2b^2,-2b^2): a,b\bmod k,\ \text{at least one odd}\},\\[0pt]
+R_{\eta,k}&=\{\mathop{\mathrm{coords}}\nolimits(\eta(i+jt+\ell z)^2): i,j,\ell\bmod k\}.
 \end{aligned}
-$$
+```
 
 | $\eta$ | $k$ | Intersection size |
 |---|---|---|
@@ -142,7 +142,7 @@ $$
 
 by expanding $\prod_i(X-x+r_i^2)$. Its intersection with $D$ shows $2(x+U,-y-SU)=(x,y)$ by the chord and tangent law. Hence $D(\mathbb Q)=2D(\mathbb Q)$, so the Mordell–Weil theorem gives rank zero.
 
-The discriminant of $D$ is $-2^{15}\cdot3\cdot37$. At 5 and 7 the point counts including infinity are 6 and 11 respectively. Prime-to-residue-characteristic torsion injects at good reduction. No prime divides both counts, and neither 5 nor 7 divides the count at the other prime. Thus $D(\mathbb Q)=\{O\}$, as required.
+The discriminant of $D$ is $-2^{15}\cdot3\cdot37$. At 5 and 7 the point counts including infinity are 6 and 11 respectively. Prime-to-residue-characteristic torsion injects at good reduction. No prime divides both counts, and neither 5 nor 7 divides the count at the other prime. Thus $`D(\mathbb Q)=\{O\}`$, as required.
 
 ## Corollary for the genus-two quotient
 

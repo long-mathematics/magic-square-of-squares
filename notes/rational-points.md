@@ -4,7 +4,7 @@
 
 ## Theorem for the magic-square problem
 
-Suppose a primitive magic square of nine distinct positive squares has center $e^2$. If for every $p^k\parallel e$ all four [Gaussian exponents](valuation-rank.md) lie in $\{-k,0,k\}$, then **the Gaussian valuation matrix has rank four**.
+Suppose a primitive magic square of nine distinct positive squares has center $e^2$. If for every $p^k\parallel e$ all four [Gaussian exponents](valuation-rank.md) lie in $`\{-k,0,k\}`$, then **the Gaussian valuation matrix has rank four**.
 
 In particular a squarefree center root requires at least four distinct prime divisors, and the valuation columns must be independent. For a general center, any rank-three example must have an intermediate exponent $0<|n_{pj}|<k$ for some $k\ge2$. We have no proof excluding those examples or rank four.
 

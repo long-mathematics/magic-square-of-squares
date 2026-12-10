@@ -1,19 +1,19 @@
 # How often can an elliptic step class contain a square?
 
-Normalize the central entry to one and write the nine entries as $1+ia+jb$, $i,j\in\{-1,0,1\}$. Let $M(d)$ count the ordered positive pairs $(a,b)$ giving nine distinct positive rational squares with $a=dq^2$ for some $q\in\mathbf Q^\times$, where $d$ is positive and squarefree. Center size, partner squareclass and denominators are unrestricted. Clearing root denominators and removing a common factor recovers a primitive integer square. Marking the step and choosing a symmetry changes counts by at most an absolute factor.
+Normalize the central entry to one and write the nine entries as $1+ia+jb$, $`i,j\in\{-1,0,1\}`$. Let $M(d)$ count the ordered positive pairs $(a,b)$ giving nine distinct positive rational squares with $a=dq^2$ for some $q\in\mathbf Q^\times$, where $d$ is positive and squarefree. Center size, partner squareclass and denominators are unrestricted. Clearing root denominators and removing a common factor recovers a primitive integer square. Marking the step and choosing a symmetry changes counts by at most an absolute factor.
 
 **Proposition.** There is a constant $\eta>0$ such that for every fixed real $k>0$ and all sufficiently large $X$,
 
-$$
+```math
 \sum_{\substack{d\le X\\ d\ {\rm squarefree}}}M(d)^k
 \ll_k X\exp\!\left(-\eta\sqrt{\log\log\log X}\right).
-$$
+```
 
 In particular the average number of completions per squarefree class tends to zero. This counts completions with multiplicity. A density estimate for the classes supporting a completion would allow an arbitrarily large number of completions in each exceptional class.
 
 ## Two rank estimates
 
-Let $E_d:y^2=x^3-d^2x$ and $r_d=\operatorname{rank}E_d(\mathbf Q)$. For a completion the points with abscissas $(1+ib)/q^2$, $i=-1,0,1$, are doubles on $E_d$. Indeed each abscissa and its two translates by $\pm d$ are rational squares. The abscissas are positive, distinct and in arithmetic progression. In rank zero there are no such doubles since the rational torsion is killed by two. In rank one Heard's obstruction rules out this progression. Uniform Mordell–Lang on the surface $x(P_-)+x(P_+)=2x(P_0)$ bounds the number of triples of this type on every $E_d$. Thus for an absolute $C\ge 1$,
+Let $E_d:y^2=x^3-d^2x$ and $`r_d=\mathop{\mathrm{rank}}\nolimits E_d(\mathbf Q)`$. For a completion the points with abscissas $(1+ib)/q^2$, $i=-1,0,1$, are doubles on $E_d$. Indeed each abscissa and its two translates by $\pm d$ are rational squares. The abscissas are positive, distinct and in arithmetic progression. In rank zero there are no such doubles since the rational torsion is killed by two. In rank one Heard's obstruction rules out this progression. Uniform Mordell–Lang on the surface $x(P_-)+x(P_+)=2x(P_0)$ bounds the number of triples of this type on every $E_d$. Thus for an absolute $C\ge 1$,
 
 $$
 M(d)=0\ \text{if } r_d<2,\qquad M(d)\le C^{3r_d+1}.
@@ -23,26 +23,26 @@ The triple with positive ordinates determines $(a,b)$. The restrictions on the a
 
 Smith's quantitative density theorem applies to the twists of $E_1$. The base curve has full rational two-torsion and no rational cyclic isogeny of degree four. For the latter check, a generator $Q$ of a rational cyclic subgroup of order four must have rational abscissa since its conjugates are $\pm Q$. If $2Q=(e,0)$ then $(x(Q)-e)^2=(e-e')(e-e'')$, where $e,e',e''$ are the three roots of the cubic. This follows from the duplication formula after translating $e$ to zero. The three right sides for $E_1$ are $2,-1,2$. The rational rank is bounded by the $2^\infty$-Selmer corank unconditionally. Restricting Smith's exceptional-set bound on signed integer twist parameters to positive squarefree $d$ gives
 
-$$
+```math
 R(X)=\#\{d\le X:\ d\ \text{positive squarefree},\ r_d\ge2\}
 \ll X\exp\!\left(-c\sqrt{\log\log\log X}\right).
-$$
+```
 
-Smith also bounds exponential moments of the rank of a fixed abelian variety over cyclic number fields. For $d>1$, $E_d$ is isomorphic to $E_1$ over $\mathbf Q(\sqrt d)$, so $r_d\le\operatorname{rank}E_1(\mathbf Q(\sqrt d))$. Distinct positive squarefree $d>1$ give distinct quadratic fields with discriminant at most $4X$. There are $O(X)$ quadratic fields of absolute discriminant at most $4X$. Taking degree two and any *fixed* $m>0$ in Smith's theorem therefore gives
+Smith also bounds exponential moments of the rank of a fixed abelian variety over cyclic number fields. For $d>1$, $E_d$ is isomorphic to $E_1$ over $\mathbf Q(\sqrt d)$, so $`r_d\le\mathop{\mathrm{rank}}\nolimits E_1(\mathbf Q(\sqrt d))`$. Distinct positive squarefree $d>1$ give distinct quadratic fields with discriminant at most $4X$. There are $O(X)$ quadratic fields of absolute discriminant at most $4X$. Taking degree two and any *fixed* $m>0$ in Smith's theorem therefore gives
 
-$$
+```math
 \sum_{\substack{d\le X\\d\ {\rm squarefree}}}\exp(mr_d)\ll_m X .
-$$
+```
 
 This includes even $d$. The restriction on $m$ in Smith's theorem holds for sufficiently large $X$ once $m$ is fixed. [Smith, Part I, Theorem 1.2 and Remark 1.3](https://arxiv.org/pdf/2207.05674#page=3) · [Smith, Part II, Theorem 1.1](https://arxiv.org/pdf/2207.05143#page=2)
 
 Choose $m>6k\log C$. By Cauchy–Schwarz,
 
-$$
+```math
 \sum_{d\le X} M(d)^k
 \le C^k R(X)^{1/2}
 \left(\sum_{\substack{d\le X\\d\ {\rm squarefree}}}\exp(mr_d)\right)^{1/2}.
-$$
+```
 
 The sum on the left runs over positive squarefree $d$. Substitution proves the proposition with $\eta=c/2$. It uses no assumption on BSD or on the distribution of heights of a first square.
 

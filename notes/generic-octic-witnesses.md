@@ -1,6 +1,6 @@
 # Linear witnesses and changes of coordinate on the genus-three quotients
 
-Write $s=v/u$ and $G=\{-1,0,1\}^2$. For each omitted label $d\in G$ the other eight labels $H=G\setminus\{d\}$ give one genus-three quotient of the fixed-slope curve. In the reciprocal coordinate $x=-1/(uT)$ its equation is
+Write $s=v/u$ and $`G=\{-1,0,1\}^2`$. For each omitted label $d\in G$ the other eight labels $`H=G\setminus\{d\}`$ give one genus-three quotient of the fixed-slope curve. In the reciprocal coordinate $x=-1/(uT)$ its equation is
 
 $$
 Y^2=\prod_{(i,j)\in H}(x-i-js).

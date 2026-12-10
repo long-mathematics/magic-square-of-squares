@@ -41,9 +41,9 @@ Simultaneously replace $(m,n)$ by $(m+n,m-n)$ and $(u,v)$ by $(u+v,u-v)$. Direct
 
 **A construction using just one seed, with no auxiliary large prime.** More generally take any primitive $z=x+iy$ with $x$ odd, $y\equiv4\bmod8$, and nonsquare norm $N$ supported on primes $1\bmod8$. Suppose it passes the projective five-form tests at a finite set $Q$ of odd primes. Set
 
-$$
-H=\operatorname{lcm}\big(\{2\}\cup\{q-(-1/q):q\in Q\}\big),\qquad z_j=z^{1+jH},\quad j=0,1,\ldots,
-$$
+```math
+H=\mathop{\mathrm{lcm}}\nolimits\big(\{2\}\cup\{q-(-1/q):q\in Q\}\big),\qquad z_j=z^{1+jH},\quad j=0,1,\ldots,
+```
 
 where $(-1/q)$ is the Legendre symbol. Then the ratios from $z_j$ and their partners still pass all these tests and are excluded by Carlson's sign law, **conditional on Theorem B**.
 

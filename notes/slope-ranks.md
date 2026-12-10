@@ -6,11 +6,11 @@
 
 Let $|A|=hu$, $|B|=hv$ in primitive integral root coordinates, and put $t=h/E$. The nine normalized entries are $1+ct$ for
 
-$$
+```math
 c\in L=\{0,\pm u,\pm v,\pm(u+v),\pm(v-u)\}.
-$$
+```
 
-Every root is odd. Indeed an even center root would force every root to be even by the opposite-pair identity modulo four. For an odd center root every opposite pair consists of two odd roots. Thus each entry is one modulo eight, so $8\mid h$ and $t\in8\mathbf Z_2\setminus\{0\}$.
+Every root is odd. Indeed an even center root would force every root to be even by the opposite-pair identity modulo four. For an odd center root every opposite pair consists of two odd roots. Thus each entry is one modulo eight, so $8\mid h$ and $`t\in8\mathbf Z_2\setminus\{0\}`$.
 
 ## An elliptic rank test at a common midpoint
 
@@ -46,11 +46,11 @@ $$
 D:\quad W^2=\prod_r(x-r)
 $$
 
-has genus two. The substitution $x=1/T$, $y=T^3W$ gives $y^2=\prod_r(1-rT)$. The factor for $r=0$, if present, is one. A genuine square supplies points over $T=t$ and $T=-t$ with ordinates congruent to one modulo four. On the residue disc of $(0,1)$ the integrals of $dT/y$ and $T\,dT/y$ give a two-by-two matrix whose determinant has valuation $3v_2(t)$. Thus the Jacobian has rational rank at least two. The [proof of the logarithm calculation](slope-jacobian.md) includes bad reduction at two.
+has genus two. The substitution $x=1/T$, $y=T^3W$ gives $y^2=\prod_r(1-rT)$. The factor for $r=0$, if present, is one. A genuine square supplies points over $T=t$ and $T=-t$ with ordinates congruent to one modulo four. On the residue disc of $(0,1)$ the integrals of $dT/y$ and $`T\,dT/y`$ give a two-by-two matrix whose determinant has valuation $3v_2(t)$. Thus the Jacobian has rational rank at least two. The [proof of the logarithm calculation](slope-jacobian.md) includes bad reduction at two.
 
 For each of the twelve slopes, the [split 2-descent checker](../code/check_slope_descent.py) exhibits a choice of six roots for which the Jacobian has rank at most one. It maps one branch point to infinity and computes on a monic quintic with five rational roots. In this model the Kummer map uses the five differences from the roots, with product a square. There are four independent rational 2-torsion classes. Local conditions on the global squareclasses therefore give an upper bound on the rational rank after subtracting four. A bound of one already contradicts the two logarithms. [Stoll, *Implementing 2-descent for Jacobians of hyperelliptic curves*](https://www.impan.pl/shop/publication/transaction/download/product/83397)
 
-For clarity, for six branch values $r_0,\ldots,r_5$ set $d_i=r_0-r_i$ and $D=\prod_{i=1}^5d_i$. The substitutions $Z=D/(x-r_0)$ and $V=D^2W/(x-r_0)^3$ give $V^2=\prod_{i=1}^5(Z+D/d_i)$. Translate the smallest root to zero. Call the resulting roots $b_i$. Global Kummer coordinates can have odd valuation only at 2 and at primes dividing some $b_i-b_j$, by unramifiedness at odd primes of good reduction. Include the real sign as well. At a branch point $b_j$ the $j$th squareclass is $\prod_{i\ne j}(b_j-b_i)$. At other sampled abscissas a square product of the five differences proves local liftability. The full local Kummer image has dimension two over the reals, six at 2 and four at odd primes, since all the 2-torsion is rational and the Jacobian has dimension two. The checker requires a basis of exactly that dimension at every listed place before imposing membership. [Schaefer, *2-descent on the Jacobians of hyperelliptic curves*](https://doi.org/10.1006/jnth.1995.1044)
+For clarity, for six branch values $r_0,\ldots,r_5$ set $d_i=r_0-r_i$ and $D=\prod_{i=1}^5d_i$. The substitutions $Z=D/(x-r_0)$ and $V=D^2W/(x-r_0)^3$ give $V^2=\prod_{i=1}^5(Z+D/d_i)$. Translate the smallest root to zero. Call the resulting roots $b_i$. Global Kummer coordinates can have odd valuation only at 2 and at primes dividing some $b_i-b_j$, by unramifiedness at odd primes of good reduction. Include the real sign as well. At a branch point $b_j$ the $`j`$ th squareclass is $\prod_{i\ne j}(b_j-b_i)$. At other sampled abscissas a square product of the five differences proves local liftability. The full local Kummer image has dimension two over the reals, six at 2 and four at odd primes, since all the 2-torsion is rational and the Jacobian has dimension two. The checker requires a basis of exactly that dimension at every listed place before imposing membership. [Schaefer, *2-descent on the Jacobians of hyperelliptic curves*](https://doi.org/10.1006/jnth.1995.1044)
 
 For $3:86$ one can use $r=-89,-86,-83,0,86,89$. The 36 global squareclass coordinates satisfy 31 independent binary equations. This gives rank at most $36-31-4=1$. Across the twelve certificates, six rank upper bounds are zero and six are one.
 

@@ -1,6 +1,6 @@
 # Infinitely many slopes have exactly 256 rational points
 
-**Theorem.** Among the admissible coprime slopes $0<u<v\le B$, the number satisfying $\#C_{u,v}(\mathbf Q)=256$ is $\gg B^2/(\log B)^4$ for all sufficiently large $B$. This is unconditional and allows any center height. The family comes from an elliptic quotient of rank zero, elementary descent and the theorem on linear equations in primes. It leaves slopes outside the family open.
+**Theorem.** Among the admissible coprime slopes $0<u<v\le B$, the number satisfying $`\#C_{u,v}(\mathbf Q)=256`$ is $\gg B^2/(\log B)^4$ for all sufficiently large $B$. This is unconditional and allows any center height. The family comes from an elliptic quotient of rank zero, elementary descent and the theorem on linear equations in primes. It leaves slopes outside the family open.
 
 Here is a sufficient condition on an individual slope:
 
@@ -27,7 +27,7 @@ $$
 E':\qquad Y^2=X(X+r^2)(X+s^2),
 $$
 
-because $r^2+s^2=2(u^2+v^2)$ and $r^2s^2=(u^2-v^2)^2$. The two descent maps $\alpha,\alpha'$ take a point with nonzero abscissa to its abscissa modulo rational squares. On $y^2=x(x^2+ax+b)$ the identity maps to $1$ and $(0,0)$ maps to $b$ modulo squares. The images are subgroups and the elliptic rank satisfies $2^{\operatorname{rank}E(\mathbf Q)}=|\operatorname{im}\alpha|\,|\operatorname{im}\alpha'|/4$. In our case the denominator follows directly from $E(\mathbf Q)/2E(\mathbf Q)$ having order $4\cdot2^{\operatorname{rank}E}$: the kernels of the two descent maps are the images of the dual isogenies, and the nonidentity point in the kernel of the dual isogeny is already the image of $(u^2,0)\in E[2](\mathbf Q)$. [Silverman, *The Arithmetic of Elliptic Curves*, Chapter X, §4](https://doi.org/10.1007/978-0-387-09494-6)
+because $r^2+s^2=2(u^2+v^2)$ and $r^2s^2=(u^2-v^2)^2$. The two descent maps $\alpha,\alpha'$ take a point with nonzero abscissa to its abscissa modulo rational squares. On $y^2=x(x^2+ax+b)$ the identity maps to $1$ and $(0,0)$ maps to $b$ modulo squares. The images are subgroups and the elliptic rank satisfies $`2^{\mathop{\mathrm{rank}}\nolimits E(\mathbf Q)}=|\mathop{\mathrm{im}}\nolimits\alpha|\,|\mathop{\mathrm{im}}\nolimits\alpha'|/4`$. In our case the denominator follows directly from $E(\mathbf Q)/2E(\mathbf Q)$ having order $`4\cdot2^{\mathop{\mathrm{rank}}\nolimits E}`$: the kernels of the two descent maps are the images of the dual isogenies, and the nonidentity point in the kernel of the dual isogeny is already the image of $(u^2,0)\in E[2](\mathbf Q)$. [Silverman, *The Arithmetic of Elliptic Curves*, Chapter X, §4](https://doi.org/10.1007/978-0-387-09494-6)
 
 **On $E$ the image is trivial.** A real abscissa is nonnegative. At any prime outside $uv$, a positive valuation of $x$ is even since both other factors are units, and a negative valuation is even since $v_\ell(Y^2)=3v_\ell(x)$. The special points have square abscissa class. Now take an odd $\ell\mid uv$; it divides just one of $u,v$. Call that number $w$ and call the other $b_0$. Put $k=v_\ell(w)>0$. For $n=v_\ell(x)<0$ or $n>2k$, the valuation of $Y^2$ is respectively $3n$ or $n+2k$, forcing $n$ even. For $0<n<2k$ the identity
 

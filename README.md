@@ -28,7 +28,7 @@ BSD gives a simultaneous nonvanishing target for the elliptic and genus-two quot
 
 ## A polynomial irreducibility criterion
 
-**[An infinite family through $a=9240/48841$ is excluded at every height](notes/rank-one-step-families.md).** For every admissible $a$ equal to $2310$ times a rational square, the degree-eight cover has precisely 64 rational points, all over $b=0$. Iterating $a\mapsto4a(1-a^2)/(1+a^2)^2$ gives infinitely many distinct examples starting at $9240/48841$. The proof applies Heard’s rank-one obstruction to the fixed congruent-number curve for the step.
+**[An infinite family through <i>a</i>=9240/48841 is excluded at every height](notes/rank-one-step-families.md).** For every admissible $a$ equal to $2310$ times a rational square, the degree-eight cover has precisely 64 rational points, all over $b=0$. Iterating $a\mapsto4a(1-a^2)/(1+a^2)^2$ gives infinitely many distinct examples starting at $9240/48841$. The proof applies Heard’s rank-one obstruction to the fixed congruent-number curve for the step.
 
 At $a=240/289$ the exclusion and positive rank on all three original elliptic factors are unconditional. A [local descent criterion](notes/cover-step-examples.md) also determines all eight genus-seven rational points at this and three other steps. Infinitely many simultaneous positive-rank specializations have yet to be established. [Rank-jump calculation](notes/fixed-squareclass-rank-jumps.md)
 
@@ -36,9 +36,9 @@ At $a=240/289$ the exclusion and positive rank on all three original elliptic fa
 
 For every fixed axial step there are only finitely many rational axial partners passing the corner-product test. They lie on a genus-seven curve. A nonzero partner forces positive rank on all three elliptic factors and rank at least two on a genus-two factor. At $a=9240/48841$ the genus-seven Jacobian already has rank at least nine. As both parameters vary, the fraction of admissible pairs passing the product test tends to zero. [Finiteness, rank obstruction and density bound](notes/corner-product-fibers.md)
 
-**[The step $a=9240/48841$ is excluded at every height](notes/cover-9240.md).** Descent at the primes 3, 5 and 7 shows that every rational point on the genus-seven curve lifts to its degree-eight cover. A rank-zero elliptic quotient of that cover leaves only $b=0$. There are eight rational points downstairs and 64 upstairs. The separate [Selmer calculation for the remaining elliptic factor](notes/step-9240-rank.md) gives Mordell–Weil rank one under the announced pointwise 2-converse. The step exclusion is unconditional.
+**[The step <i>a</i>=9240/48841 is excluded at every height](notes/cover-9240.md).** Descent at the primes 3, 5 and 7 shows that every rational point on the genus-seven curve lifts to its degree-eight cover. A rank-zero elliptic quotient of that cover leaves only $b=0$. There are eight rational points downstairs and 64 upstairs. The separate [Selmer calculation for the remaining elliptic factor](notes/step-9240-rank.md) gives Mordell–Weil rank one under the announced pointwise 2-converse. The step exclusion is unconditional.
 
-The corner-product test also excludes [the entire normalized step $a=24/25$ by an elliptic curve](notes/polynomial-specialization.md) and [the step $a=840/1369$ by genus-two descent](notes/corner-product-genus-two.md). We also checked all 2,807,360,843 admissible pairs with both canonical conic-parameter denominators at most 1,100. The uniform irreducibility assertion remains open.
+The corner-product test also excludes [the entire normalized step <i>a</i>=24/25 by an elliptic curve](notes/polynomial-specialization.md) and [the step <i>a</i>=840/1369 by genus-two descent](notes/corner-product-genus-two.md). We also checked all 2,807,360,843 admissible pairs with both canonical conic-parameter denominators at most 1,100. The uniform irreducibility assertion remains open.
 
 ## Elliptic curves and 2-adic rank obstructions
 
@@ -46,7 +46,7 @@ The corner-product test also excludes [the entire normalized step $a=24/25$ by a
 
 The generic slope Jacobian has no constant abelian factor, even after finite base change. Beyond the verified range the genus-three quotient curves also have only the isomorphisms induced by identity and reflection on their branch labels, up to the hyperelliptic involution. [Frobenius certificate for the 219 factors](notes/no-constant-slope-factor.md) · [Branch-set symmetries and low-degree sections](notes/generic-octic-witnesses.md)
 
-Of the 126 four-entry families, [only 22 can give rank zero for $v>16$](notes/generic-slope-ranks.md). Four six-entry Jacobians have [generic rank exactly one](notes/generic-genus-two-ranks.md), but [all four simultaneously gain rank at infinitely many rational slopes](notes/simultaneous-rank-jumps.md). Whether suitable quotients cover every rational slope remains open.
+Of the 126 four-entry families, [only 22 can give rank zero for <i>v</i>&gt;16](notes/generic-slope-ranks.md). Four six-entry Jacobians have [generic rank exactly one](notes/generic-genus-two-ranks.md), but [all four simultaneously gain rank at infinitely many rational slopes](notes/simultaneous-rank-jumps.md). Whether suitable quotients cover every rational slope remains open.
 
 A square on any fixed nondegenerate slope would produce [312 independent rational divisor classes](notes/slope-jacobian.md) on a Jacobian of dimension 321. The proof uses 2-adic logarithms of points forced by the same square. A separate [conditional height bound](notes/conditional-height.md) combines Alpöge’s announced special-set statement with Carlson’s curve classification to give a finite upper limit on the largest primitive root. Its size leaves the global existence question open.
 
@@ -95,7 +95,7 @@ Write the center as $e^2$. A descent must produce a new valid square with a smal
 | Research note | Result and scope |
 |---|---|
 | [Gaussian descent](notes/gaussian-descent.md) | Removing a common prime layer from three maximal pairs breaks their signed linear relation. A separate argument excludes transformations with at most two rotation classes. |
-| [Bounds from prime valuations](notes/prime-bounds.md) | If $p^k\parallel e$ and a corner offset has $p$-adic valuation $r>0$, then $p^{k+2r}<2\sqrt2\,e$. A first-difference variant applies to edge offsets. |
+| [Bounds from prime valuations](notes/prime-bounds.md) | If $p^k\parallel e$ and a corner offset has $p$-adic valuation $r>0$, then $`p^{k+2r}<2\sqrt2\,e`$. A first-difference variant applies to edge offsets. |
 | [Simultaneous multiplication](notes/multiplication-obstruction.pdf) · [TeX](notes/multiplication-obstruction.tex) | Multiplication by the same integer of magnitude at least two on Robertson's three points fails even after rearrangement. |
 
 The open step is to construct a smaller solution despite these restrictions, or prove that the necessary conditions are jointly inconsistent. Neither follows from a finiteness theorem alone.

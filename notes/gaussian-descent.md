@@ -25,10 +25,10 @@ If the new roots have a common divisor, remove it. Repeated success would contra
 
 Let $x_j^2=e^2+D_j$ and $y_j^2=e^2-D_j$. If $e$ were even, reduction of $x_j^2+y_j^2=2e^2$ modulo 4 would force every root even. Thus $e,x_j,y_j$ are odd. Set
 
-$$
+```math
 z_j=\frac{x_j+y_j}{2}+i\frac{x_j-y_j}{2},\qquad
-N(z_j)=e^2,\qquad \operatorname{Im}(z_j^2)=D_j.
-$$
+N(z_j)=e^2,\qquad \mathop{\mathrm{Im}}\nolimits(z_j^2)=D_j.
+```
 
 Conversely, $z=u+iv$ of norm $e^2$ gives the pair $(u+v)^2,(u-v)^2$. A prime $p\equiv3\bmod4$ dividing $e$ would divide both coordinates of every $z_j$ and hence every root. So each center prime splits as $p=\pi\bar\pi$ in the Gaussian integers.
 
@@ -60,7 +60,7 @@ D_1+D_2-D_3=0,\quad D_1-D_2-D_4=0,\quad
 D_3+D_4-2D_1=0,\quad D_3-D_4-2D_2=0.
 $$
 
-With $H=L((w'_j)^2)$ the old relation says $\operatorname{Im}(\pi^{4h}H)=0$. The proposed new relation says $\operatorname{Im}H=0$. Since $\pi$ and $\bar\pi$ are nonassociate primes, $\pi^{4h}$ is nonreal. Both equalities can hold only if $H=0$.
+With $H=L((w'_j)^2)$ the old relation says $`\mathop{\mathrm{Im}}\nolimits(\pi^{4h}H)=0`$. The proposed new relation says $`\mathop{\mathrm{Im}}\nolimits H=0`$. Since $\pi$ and $\bar\pi$ are nonassociate primes, $\pi^{4h}$ is nonreal. Both equalities can hold only if $H=0$.
 
 This would be a vector relation between three Gaussian integers of the same nonzero length $(e/p^h)^2$.
 
@@ -73,7 +73,7 @@ The same argument applies whenever three aligned representatives are divided by 
 
 ### Partial deletion permits no rescue by exchanging roots within pairs
 
-Suppose $h<k$. Write $D'_j=\operatorname{Im}((w'_j)^2)$. Modulo $\bar\pi$, the conjugate square terms vanish in both the old and the reduced representations, so $D_j\equiv\pi^{4h}D'_j$. All three reduced offsets are units there. If a different choice of signs restored the same relation on those three labels, both sign choices would vanish modulo $\bar\pi$. Up to overall negation, distinct sign patterns differ in one place. Subtraction gives twice a unit times a coefficient of magnitude one or two, impossible at an odd prime. The original sign pattern was already excluded above. This extra argument requires $h<k$.
+Suppose $h<k$. Write $`D'_j=\mathop{\mathrm{Im}}\nolimits((w'_j)^2)`$. Modulo $\bar\pi$, the conjugate square terms vanish in both the old and the reduced representations, so $D_j\equiv\pi^{4h}D'_j$. All three reduced offsets are units there. If a different choice of signs restored the same relation on those three labels, both sign choices would vanish modulo $\bar\pi$. Up to overall negation, distinct sign patterns differ in one place. Subtraction gives twice a unit times a coefficient of magnitude one or two, impossible at an odd prime. The original sign pattern was already excluded above. This extra argument requires $h<k$.
 
 ## 4. Two rotation classes also fail
 

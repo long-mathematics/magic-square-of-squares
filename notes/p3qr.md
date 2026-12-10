@@ -13,7 +13,7 @@
 | $(-1,0,1,1)$ | $(-1,1,-1,1)$ | either | 8 |
 | $(-1,1,-1,0)$ | $(-1,1,1,-1)$ | either | 8 |
 
-Here “sign” means the factor $s_j$ in the identity $D_j/e^2=s_j\operatorname{Im}U_j$ with $U_j$ the exact phase monomial in Section 2. This convention specifies the input to a further elimination using the signed magic equations.
+Here “sign” means the factor $s_j$ in the identity $`D_j/e^2=s_j\mathop{\mathrm{Im}}\nolimits U_j`$ with $U_j$ the exact phase monomial in Section 2. This convention specifies the input to a further elimination using the signed magic equations.
 
 ## 1. Weights and the first inequalities
 
@@ -22,26 +22,26 @@ The Gaussian valuation matrix has rank three by [the lower bound](valuation-rank
 The inequalities from the weighted audit extend to row exponents $(3,1,1)$. As there, nonvanishing of each projected triple sum and strictness in the triangle bound use the distinct absolute offsets. Write $t^k\parallel e$, $M=e/t^k$ and $h=k-|n|$ at an exceptional entry $n$. The exceptional offset is divisible by $t^{2h}$. At a corner, expanding inverses of the three aligned residual squares to first order modulo $\bar\pi^{2h}$ makes their signed second difference divisible by $\pi^{4h}$. The quotient height gives $t^{2k+4h}<2M^2$. At an edge the selected linear factor of the two residual corner roots is divisible by $t^{2h}$, giving $t^{4h}\delta<2M^2$, where $v_s(\delta)=2k_s-|n_{s,a}'-n_{s,b}'|$ in the corner orientations aligned at $t$. An edge-exceptional prime is $1\bmod8$.
 
 For each omitted column take the three remaining indices with any relative choice of column signs. Let $j_i$ denote those three values in row $i$. The rational signed sum of the squared encodings is nonzero. Compare its common Gaussian divisors with its absolute value to get
-$$
-\prod_i p_i^{2\max(\min j_i,-\max j_i)}<K,\qquad
+```math
+\prod_i p_i^{2\max(\min j_i,-\max j_i)}\lt K,\qquad
 K=2\text{ for a corner omission and }3\text{ for an edge omission}.
-$$
+```
 For a coupled divisor comparison align one extreme triple. At another row $t$ its retained pair has equal extreme indices and its third term is exceptional. The common one-sided exponent in the residual sum is $2(k\pm n)$. Rationality of the quotient gives the same divisibility on the other side. Reducing at that other side to order $2h$ makes the exception vanish while the pair are units. After removing the pair's common factors the resulting two terms in the remaining prime $u=\gamma\bar\gamma$ have exponent $d=2|j_l-j_r|$. Their coefficients either have equal magnitudes or magnitudes $2,1$. The bounds in the audit now read
-$$
+```math
 t^{8h}<4u^d\quad\text{or}\quad 73t^{2h}<9u^d,
-$$
-respectively. The second also forces $t\ge17$, and $t\ge73$ if $4\mid d$. For the skew bound let the coordinates of $\gamma^d$ be $A,B$. The norm of the two-term expression is $9A^2+B^2$ or $A^2+9B^2$, divisible by $t^{2h}$ and strictly below $9u^d$. The integer quotient is $1\bmod8$, and is either $1\bmod3$ or of 3-adic valuation two. Indeed $d$ is even, so one coordinate is odd and the other is divisible by four, while $3$ cannot divide both. The only positive integers below 73 that meet both conditions are $1,9,25,49$. A square would give rational squares $1+v^2$ and $1+9v^2$ for a nonzero quotient $v$ of the coordinates. This would give a positive square abscissa $9v^2$ on the [rank-zero curve $E_+$](rank-three-characters.md#elliptic-certificates), whose only positive abscissa is 3. For the prime floor the congruence makes $\pm2$ a $d$-th power modulo $t$. Since $d$ is even and $t\equiv1\pmod4$, this forces $t\equiv1\pmod8$. If $4\mid d$, direct fourth-power tests exclude both signs at 17 and 41.
+```
+respectively. The second also forces $`t\ge17`$, and $`t\ge73`$ if $`4\mid d`$. For the skew bound let the coordinates of $`\gamma^d`$ be $`A,B`$. The norm of the two-term expression is $`9A^2+B^2`$ or $`A^2+9B^2`$, divisible by $`t^{2h}`$ and strictly below $`9u^d`$. The integer quotient is $`1\bmod8`$, and is either $`1\bmod3`$ or of 3-adic valuation two. Indeed $`d`$ is even, so one coordinate is odd and the other is divisible by four, while $`3`$ cannot divide both. The only positive integers below 73 that meet both conditions are $`1,9,25,49`$. A square would give rational squares $`1+v^2`$ and $`1+9v^2`$ for a nonzero quotient $`v`$ of the coordinates. This would give a positive square abscissa $`9v^2`$ on the [rank-zero curve <i>E</i><sub>+</sub>](rank-three-characters.md#elliptic-certificates), whose only positive abscissa is 3. For the prime floor the congruence makes $`\pm2`$ a $`d`$-th power modulo $`t`$. Since $`d`$ is even and $`t\equiv1\pmod4`$, this forces $`t\equiv1\pmod8`$. If $`4\mid d`$, direct fourth-power tests exclude both signs at 17 and 41.
 
 Exact elimination of the three logarithms gives 5 classes for $m=1$ and 13 for $m=2$. Each branch includes four matrices where only the $p$-row is nonfull. The [single nonfull direction theorem](rank-three-one-direction.md) requires the larger primitive kernel magnitude to be at least 23. Direct cofactors give $2,2,3,3$ for $m=1$ and $5,5,6,6$ for $m=2$. This leaves one and nine classes respectively. These ten matrices, with eight signs each, are the entire input needed for the companion bivariate exclusion. The congruences in Sections 2 and 3 give a separate reduction from 80 sign cases to 36.
 
 ## 2. Congruences retaining the signs
 
-For $p_i=\pi_i\bar\pi_i$ write $X_i=\pi_i^4/p_i^2$. Then $U_j=\prod_i X_i^{n_{ij}}$, with the signs $s_j$ defined above. Suppose $p_i=t$ has exception $o$. The three other columns have orientations $\epsilon_j=\operatorname{sgn}(n_{ij})$. Orient all three to have a pole at $\bar\pi_i$. Then
-$$
+For $p_i=\pi_i\bar\pi_i$ write $X_i=\pi_i^4/p_i^2$. Then $U_j=\prod_i X_i^{n_{ij}}$, with the signs $s_j$ defined above. Suppose $p_i=t$ has exception $o$. The three other columns have orientations $`\epsilon_j=\mathop{\mathrm{sgn}}\nolimits(n_{ij})`$. Orient all three to have a pole at $\bar\pi_i$. Then
+```math
 2i\epsilon_j s_jD_j
 =e^2(U_j^{\epsilon_j}-U_j^{-\epsilon_j})
 \equiv e^2 U_j^{\epsilon_j}\pmod{\bar\pi_i^{2h}}.
-$$
+```
 In fact the inverse term has valuation $4k$. The common leading factor from $t$ cancels in every ratio. Modulo $t^{2h}$ the three offsets equal a common unit times the corresponding entries of one row in the following table.
 
 | Exception | $a$ | $b$ | $c$ | $d$ |

@@ -85,7 +85,7 @@ $$
 
 Indeed the line through $-T$ and $Q(t)$ has slope $1/r$ and $X(Q(t)-T)=M/r^2$. The displayed denominator is a unit throughout the disc, including at zero. Thus the formal logarithm composes to a single convergent power series. Its derivative is the pullback of $dX/(2Y)$ by translation invariance, and its constant term is zero.
 
-To bound the integral, put $A(s)=(1-s/\beta)H(s)-1$. Its constant term is zero and all coefficients have valuation at least $-1$. The coefficient of $s^n$ for $n\ge1$ in $(1+A(s))^{-1/2}$ has valuation at least $1-3n$. In fact the $k$th binomial coefficient is $(-1)^k\binom{2k}{k}/4^k$, with even central binomial coefficient for $k\ge1$, and only $k\le n$ contribute. After integration and division by the leading term, each correction has valuation at least
+To bound the integral, put $A(s)=(1-s/\beta)H(s)-1$. Its constant term is zero and all coefficients have valuation at least $-1$. The coefficient of $s^n$ for $n\ge1$ in $(1+A(s))^{-1/2}$ has valuation at least $1-3n$. In fact the $`k`$ th binomial coefficient is $(-1)^k\binom{2k}{k}/4^k$, with even central binomial coefficient for $k\ge1$, and only $k\le n$ contribute. After integration and division by the leading term, each correction has valuation at least
 
 $$
 1-3n+4n-v_2(n+1)=1+n-v_2(n+1)\ge1.

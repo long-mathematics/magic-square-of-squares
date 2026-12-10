@@ -4,7 +4,7 @@
 
 ## Statement
 
-Use projective coordinates $(E:A:B)$ for the plane of entries $E+iA+jB$, with $i,j\in\{-1,0,1\}$. Let $P$ represent a square of nine distinct positive rational squares. On **every** projective line through $P$, each geometric component of the inverse image under coordinatewise squaring has normalization of genus **49, 129 or 321**. In particular, no such line can support infinitely many inequivalent rational solutions.
+Use projective coordinates $(E:A:B)$ for the plane of entries $E+iA+jB$, with $`i,j\in\{-1,0,1\}`$. Let $P$ represent a square of nine distinct positive rational squares. On **every** projective line through $P$, each geometric component of the inverse image under coordinatewise squaring has normalization of genus **49, 129 or 321**. In particular, no such line can support infinitely many inequivalent rational solutions.
 
 ## Proof
 

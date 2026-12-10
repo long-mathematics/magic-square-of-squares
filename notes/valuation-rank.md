@@ -27,14 +27,14 @@ We have $|A|=P^2,\ |B|=Q^2$, and each product is coprime to its conjugate.
 
 For the three nonexceptional labels of $P$, align the squared encodings as $A W_j$ by replacing any encoding $Z=z_j^2$ by $-\bar Z$ as needed, preserving its imaginary part. Then $W_j$ are Gaussian integers of absolute value $Q^2$. With $L$ the signed linear relation on that triple, $A L(W)$ is real. Coprimality implies
 
-$$
+```math
 L(W)=h\bar A,\qquad h\in\mathbb Z\setminus\{0\}.
-$$
+```
 
 Indeed $\bar A\mid L(W)$ and the quotient is real. Nonvanishing follows from the equal-length vector argument in [§3 of Gaussian descent](gaussian-descent.md#3-obstruction-to-deleting-a-common-layer). Thus $P^2\le4Q^2$, and symmetrically $Q^2\le4P^2$. In particular **either** quotient has absolute value at most 16.
 
 Suppose a group's exception is a corner. Name that group $P$ for this paragraph, regardless of size, with exception $a$. Its three other signed offsets can be taken as $b-a,b,b+a$ by changing an encoding's sign where needed. The relation is now the second difference $\Delta W=W_-+W_+-2W_0=h\bar A$. Choose $p\mid P$ and abbreviate $\pi=\pi_p$. We have $p^2\mid a$ by the root gcd. Reducing
-$2i\operatorname{Im}(A W_j)=A W_j-\bar A\bar W_j$
+$`2i\mathop{\mathrm{Im}}\nolimits(A W_j)=A W_j-\bar A\bar W_j`$
 modulo $\bar\pi^2$ shows that $W_\pm\equiv W_0\bmod\bar\pi^2$. These are units there. Expanding their inverses to first order gives
 
 $$
@@ -61,7 +61,7 @@ C_Q=B+\epsilon\bar B+\delta\bar A,\qquad
 C_P=A+\epsilon\bar A+\nu\bar B.
 $$
 
-Both quotients are nonzero, with $|\delta|P^2<3Q^2$ and $|\nu|Q^2<3P^2$. Equality in either triangle bound would identify absolute offsets. Both quotients are odd by reduction modulo two. Thus $|\delta|=1$ and $|\nu|<9$. Modulo 16 the second relation gives $\nu\equiv\pm1$ or $\pm3$, hence $|\nu|\in\{1,3\}$.
+Both quotients are nonzero, with $|\delta|P^2<3Q^2$ and $|\nu|Q^2<3P^2$. Equality in either triangle bound would identify absolute offsets. Both quotients are odd by reduction modulo two. Thus $|\delta|=1$ and $|\nu|<9$. Modulo 16 the second relation gives $\nu\equiv\pm1$ or $\pm3$, hence $`|\nu|\in\{1,3\}`$.
 
 For completeness, let $u,v$ be the real coordinates of $A/P^2,B/Q^2$ when $\epsilon=1$, and the imaginary coordinates otherwise. Set $\lambda=P^2/Q^2,\ T=\lambda^2,\ D=v^2,\ \mu=\nu/\delta$. Both coordinates of $B$ are nonzero by coprimality with its conjugate. The two squared lengths read
 

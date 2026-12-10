@@ -9,12 +9,12 @@ More generally, replace $2310$ by any positive squarefree $d$ for which the cong
 On the cover, the three coefficient rows $1+ib-a,\ 1+ib,\ 1+ib+a$ consist of rational squares for $i=-1,0,1$. With $a=dq^2$ and $x_i=(1+ib)/q^2$, this makes $x_i-d,x_i,x_i+d$ squares. All are positive. Indeed $1\pm b$ are rational squares, so $b\in8\mathbf Z_2$ and $|b|\le1$; $a$ satisfies the same dyadic condition. The zero cases $b=\pm(1\pm a)$ are impossible by their 2-adic residues, and the remaining real square conditions give $|b|<1-a$.
 
 The products of the three roots give $P_i\in E_d(\mathbf Q)$ with abscissa $x_i$. The split-cubic halving criterion says $P_i\in2E_d(\mathbf Q)$ because $x_i,x_i-d,x_i+d$ are all squares. The common center gives
-$$
+```math
 x_{-1}+x_1=2x_0 .
-$$
+```
 If $b\ne0$ these are three distinct abscissas. [Bekker and Zarhin, Theorem 2.1](https://arxiv.org/abs/1702.02255)
 
-The rational torsion of $E_d$ is its full two-torsion. For example, at every good prime $p\equiv3\bmod4$, the odd cubic and the nonsquareness of $-1$ give $\#E_d(\mathbf F_p)=p+1$. Good primes $p\equiv3\bmod8$ bound the two-primary torsion order by four. For each odd prime $\ell$, choose by Dirichlet a good prime $p\equiv3\bmod4$ and $p\equiv1\bmod\ell$. Reduction then excludes $\ell$-torsion. Thus in rank one, choosing a generator $G$ modulo torsion, every $P_i$ is an even multiple of $G$.
+The rational torsion of $E_d$ is its full two-torsion. For example, at every good prime $p\equiv3\bmod4$, the odd cubic and the nonsquareness of $-1$ give $`\#E_d(\mathbf F_p)=p+1`$. Good primes $p\equiv3\bmod8$ bound the two-primary torsion order by four. For each odd prime $\ell$, choose by Dirichlet a good prime $p\equiv3\bmod4$ and $p\equiv1\bmod\ell$. Reduction then excludes $\ell$-torsion. Thus in rank one, choosing a generator $G$ modulo torsion, every $P_i$ is an even multiple of $G$.
 
 Let $B_m$ be the positive square root of the reduced denominator of $x(mG)$. The primitive-divisor theorem for these curves gives a prime dividing $B_m$ and none of $B_1,\ldots,B_{m-1}$ at every even index $m>2$. The squarefree $d$ gives fourth-power-free coefficient $-d^2$. The short congruent-number equation is minimal, as checked for all squarefree $d$ in Heard's Lemma 2.1. For $d=2310$ the minimal model can also be checked directly. [Voutier and Yabuta, Theorem 1.3](https://arxiv.org/abs/1009.0872) · [Verzobio, proof for indices divisible by five](https://arxiv.org/abs/2001.09634)
 
@@ -25,10 +25,10 @@ At zero the six radicals have independent sign choices, giving $2^6$ rational po
 ## An explicit sequence with no exceptions
 
 PARI/GP gives $[1,1,0,[[-2100,44100]]]$ for the rank computation on $E_{2310}$. The upper bound is one and the listed point has infinite order. For $Q=(-2100,44100)$ one has $x(2Q)=221^2/4$. The sequence
-$$
+```math
 a_0=\frac{9240}{48841},\qquad
 a_{n+1}=\frac{4a_n(1-a_n^2)}{(1+a_n^2)^2}\qquad(n\ge0)
-$$
+```
 is exactly $a_n=2310/x(2^{n+1}Q)$, by the duplication formula. For every root $e=0,\pm2310$, $x(2P)-e$ is a rational square. Consequently these $a_n$ are axial, strictly between zero and one, and in the squareclass $2310$. Equivalently $a_{n+1}/a_n=4(1-a_n^2)/(1+a_n^2)^2$ is a rational square whenever $a_n$ is axial. Finally $v_2(a_0)=3$, and the recurrence increases this valuation by two at every iteration. Hence all steps are distinct. The first successor is $4151994292934648160/6104955825985616161$.
 
 The following GP commands verify the rank, minimality, starting point and first successor.

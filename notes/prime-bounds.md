@@ -4,14 +4,14 @@
 
 ## Statement
 
-Write the nine entries as $e^2+ia+jb$ for $i,j\in\{-1,0,1\}$, in the magic ordering. Let $p^k\parallel e$ and $r=v_p(d)>0$ for one of the four offsets. Then
+Write the nine entries as $e^2+ia+jb$ for $`i,j\in\{-1,0,1\}`$, in the magic ordering. Let $p^k\parallel e$ and $r=v_p(d)>0$ for one of the four offsets. Then
 
 | Offset $d$ | Necessary inequality |
 |---|---|
-| $a$ or $b$ (corner pair) | $p^{k+2r}<2\sqrt{2}\,e$ |
-| $a+b$ or $a-b$ (edge pair) | $p^{k+r}<\sqrt{2}\,e$ |
+| $a$ or $b$ (corner pair) | $`p^{k+2r}<2\sqrt{2}\,e`$ |
+| $a+b$ or $a-b$ (edge pair) | $`p^{k+r}<\sqrt{2}\,e`$ |
 
-There is at most one such offset for a given $p$. Both roots of its pair are divisible by $p$, so $r\ge2$. In particular, if $p$ divides a corner offset and its two roots have a common factor $p^\ell$ with $\ell\le k$, then $p^{k+4\ell}<2\sqrt2\,e$. This limits how much of a center prime can cancel within that pair.
+There is at most one such offset for a given $p$. Both roots of its pair are divisible by $p$, so $r\ge2$. In particular, if $p$ divides a corner offset and its two roots have a common factor $p^\ell$ with $\ell\le k$, then $`p^{k+4\ell}<2\sqrt2\,e`$. This limits how much of a center prime can cancel within that pair.
 
 ## Corner proof
 
@@ -38,9 +38,9 @@ $$
 
 the second difference is divisible by $p^{2r}$. As $x_j-I y_j=2e^2/W_j$, the ordinary positive integer
 
-$$
+```math
 T=(\Delta x)^2+(\Delta y)^2=2e^2\Delta W\,\Delta(1/W)
-$$
+```
 
 is divisible by $p^{2k+4r}$. The three distinct real vectors $(x_j,y_j)$ have the same length $\sqrt{2}e$. Their second difference cannot vanish, since the midpoint of two distinct vectors on a circle is inside it. Its length is strictly below $4\sqrt2 e$, with equality impossible for distinct endpoints. All roots are odd, so $4\mid T$. Together these give $4p^{2k+4r}\le T<32e^2$.
 
@@ -59,7 +59,7 @@ $$
 D\equiv-\frac{3(e/p^k)^2(a/p^r)^4}{32x^8}\pmod p.
 $$
 
-Here $p\ge5$, so the residue is nonzero. Moreover $D$ is a sum of two integer squares. Indeed $T/4$ is one, and division by the square of a split prime preserves that property by the two-squares theorem. The Legendre symbol of $D$ is that of $-6$. For $p=17$ this is $-1$ and the positive sums of two squares below 5 are $1,2,4$, all residues. Hence in that case $D\ge5$, giving $17^{k+2r}<\sqrt{8/5}\,e$.
+Here $p\ge5$, so the residue is nonzero. Moreover $D$ is a sum of two integer squares. Indeed $T/4$ is one, and division by the square of a split prime preserves that property by the two-squares theorem. The Legendre symbol of $D$ is that of $-6$. For $p=17$ this is $-1$ and the positive sums of two squares below 5 are $1,2,4$, all residues. Hence in that case $D\ge5$, giving $`17^{k+2r}<\sqrt{8/5}\,e`$.
 
 ## Edge proof
 
@@ -67,6 +67,6 @@ Take two offsets $s,t$ equal to $a,b$ when $p\mid a-b$, or $a,-b$ when $p\mid a+
 
 ## Two forced cases
 
-For $p=5,13$ dividing $e$, one corner offset must vanish modulo $p$. Otherwise $t=b/a$ modulo $p$ is a nonzero square, and $1+t,1-t$ must both be squares, allowing zero. This follows by dividing the square residues $b,a+b,a-b$ by the square residue $a$. The nonzero squares are respectively $\{1,4\}$ and $\{1,3,4,9,10,12\}$, and neither list admits such a $t$. Thus $e>p^{k+4}/\sqrt8$ in these cases.
+For $p=5,13$ dividing $e$, one corner offset must vanish modulo $p$. Otherwise $t=b/a$ modulo $p$ is a nonzero square, and $1+t,1-t$ must both be squares, allowing zero. This follows by dividing the square residues $b,a+b,a-b$ by the square residue $a$. The nonzero squares are respectively $`\{1,4\}`$ and $`\{1,3,4,9,10,12\}`$, and neither list admits such a $t$. Thus $e>p^{k+4}/\sqrt8$ in these cases.
 
 [Exact tests](../code/check_valuations.py) exercise the leading term on local root triples. They do not assume any global solution exists. The argument leaves unrestricted centers with other prime configurations.

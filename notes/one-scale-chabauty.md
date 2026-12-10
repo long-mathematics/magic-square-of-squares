@@ -1,14 +1,14 @@
 # At most one nonzero scale under the abelian Chabauty rank condition
 
-Let $C=C_{u,v}$ be the smooth curve of the nine square entries at an admissible reduced slope, and $J=\operatorname{Jac}(C)$. Its genus is $321$. For each $I\subset S=\{\pm u,\pm v,\pm(u+v),\pm(v-u)\}$ of size at least three, write $D_I$ for the smooth model of $y^2=\prod_{c\in I}(1+cT)$ and $J_I$ for its Jacobian. The rational isogeny $J\sim\prod_I J_I$ and the common local parameter $t\in8\mathbf Z_2$ for any square are proved in the [slope calculation](slope-jacobian.md).
+Let $C=C_{u,v}$ be the smooth curve of the nine square entries at an admissible reduced slope, and $`J=\mathop{\mathrm{Jac}}\nolimits(C)`$. Its genus is $321$. For each $`I\subset S=\{\pm u,\pm v,\pm(u+v),\pm(v-u)\}`$ of size at least three, write $D_I$ for the smooth model of $y^2=\prod_{c\in I}(1+cT)$ and $J_I$ for its Jacobian. The rational isogeny $J\sim\prod_I J_I$ and the common local parameter $t\in8\mathbf Z_2$ for any square are proved in the [slope calculation](slope-jacobian.md).
 
 **Theorem.** If the $\mathbf Q_p$-span of $\log J(\mathbf Q)$ has dimension less than $321$ for $p=2$ or $p=3$, at most one positive rational scale $t$ can give a nondegenerate square on this slope. In particular,
 
-$$
-\operatorname{rank}J(\mathbf Q)<321
+```math
+\mathop{\mathrm{rank}}\nolimits J(\mathbf Q)<321
 \quad\Longrightarrow\quad
 \#C(\mathbf Q)\in\{256,768\}.
-$$
+```
 
 Thus two distinct positive scales force the rational logarithms to span the full $321$-dimensional Lie algebra. For a single positive scale the previously established lower bound is $312$. The theorem also yields an explicit test that can eliminate the remaining scale using the *coefficients* of a global annihilating differential. All these implications are unconditional.
 
@@ -24,28 +24,28 @@ $$
 h(X)=\prod_{c\in I}(1+8cX)^{-1/2}=\sum_{n\ge0} h_nX^n .
 $$
 
-We have $h_0=1$ and $2^{n+1}\mid h_n$ in $\mathbf Z_2$ for $n\ge1$. Indeed, the coefficient of $X^n$ in one factor is $(-2c)^n\binom{2n}{n}$, with the binomial coefficient even when $n>0$. Each nonconstant product contributing to $h_n$ retains the extra factor of two. On $X\in\mathbf Z_2$ integration agrees with the Jacobian logarithm, also at bad reduction, by the [smooth formal chart at $T=0$](slope-jacobian.md#two-independent-logarithms-on-the-hyperelliptic-quotients).
+We have $`h_0=1`$ and $`2^{n+1}\mid h_n`$ in $`\mathbf Z_2`$ for $`n\ge1`$. Indeed, the coefficient of $`X^n`$ in one factor is $`(-2c)^n\binom{2n}{n}`$, with the binomial coefficient even when $`n>0`$. Each nonconstant product contributing to $`h_n`$ retains the extra factor of two. On $`X\in\mathbf Z_2`$ integration agrees with the Jacobian logarithm, also at bad reduction, by the [smooth formal chart at <i>T</i>=0](slope-jacobian.md#two-independent-logarithms-on-the-hyperelliptic-quotients).
 
-For $j=0,1,2$ let $F_j(X)=\int_0^X w^j h(w)\,dw$. For $X\ne0$ and $z=X^2$, take the two rows
+For $j=0,1,2$ let $`F_j(X)=\int_0^X w^j h(w)\,dw`$. For $X\ne0$ and $z=X^2$, take the two rows
 
-$$
+```math
 \begin{aligned}
 O_j(z)&=\frac{F_j(X)-F_j(-X)}{2X}
 =\sum_{\substack{n\ge0\\n+j\ {\rm even}}}
- \frac{h_n}{n+j+1}z^{(n+j)/2},\\
+ \frac{h_n}{n+j+1}z^{(n+j)/2},\\[0pt]
 E_j(z)&=\frac{F_j(X)+F_j(-X)}{X^2}
 =\sum_{\substack{n\ge0\\n+j\ {\rm odd}}}
  \frac{2h_n}{n+j+1}z^{(n+j-1)/2}.
 \end{aligned}
-$$
+```
 
 All six series lie in $R=\mathbf Z_2\langle z\rangle$, the ring of power series with integral coefficients tending to zero $2$-adically. The divisibility of $h_n$ absorbs the denominators. In particular the only terms with $n=0$ are $O_0=1+\cdots$, $E_1=1+\cdots$ and $O_2=z/3+\cdots$. Reducing coefficientwise modulo two gives
 
-$$
+```math
 \begin{pmatrix}O_0&O_1&O_2\\ E_0&E_1&E_2\end{pmatrix}
 \equiv
 \begin{pmatrix}1&0&z\\0&1&0\end{pmatrix}.
-$$
+```
 
 At a square these rows kill the column $(\alpha,8\beta,64\gamma)^{\mathsf T}$. The first two columns have determinant in $1+2R$, a unit in $R$. Thus $\gamma=0$ already excludes the slope. Otherwise Cramer's rule gives series $A_I,B_I\in R$, independent of the putative scale, with
 
@@ -83,13 +83,13 @@ The expansions of $O_2/z$ and $E_2/z$ have the same stated precision after divid
 
 Every genuine scale is also in $3\mathbf Z_3$, as follows by reducing opposite pairs of squares modulo three. The smooth chart at $(0,1)$ and its logarithm on this disk are described in the [3-adic diagonal argument](ternary-scale.md). Set $T=3X$ and $z=X^2$. In this section let $h_n$ denote the coefficients of $\prod_{c\in I}(1+3cX)^{-1/2}$. Then $h_0=1$ and $3^n\mid h_n$, since the binomial coefficients of exponent $-1/2$ have denominators that are powers of two.
 
-Form $O_j,E_j$ as above. For genus three multiply the third column by three, to absorb the leading denominator in $\int X^2\,dX$. In $\mathbf Z_3\langle z\rangle$ the result reduces modulo three to
+Form $O_j,E_j$ as above. For genus three multiply the third column by three, to absorb the leading denominator in $`\int X^2\,dX`$. In $\mathbf Z_3\langle z\rangle$ the result reduces modulo three to
 
-$$
+```math
 \begin{pmatrix}O_0&O_1&3O_2\\ E_0&E_1&3E_2\end{pmatrix}
 \equiv
 \begin{pmatrix}1&(h_1/3)z&z\\0&1&0\end{pmatrix}.
-$$
+```
 
 Indeed, for every $n\ge2$ and $0\le j\le2$ we have $n-v_3(n+j+1)\ge1$, and the surviving terms with $n=0,1$ are displayed. For a genus-one factor $O_0$ is a unit, so the two signed integrals cannot both vanish. For a genus-two factor the first two columns have unit determinant, so both logarithms together span its Lie algebra. These lower-genus arguments use only the columns present in that genus.
 
@@ -105,9 +105,9 @@ This proves the theorem when the deficient logarithms are at three. Here the coe
 ## What remains for 767
 
 The directions of the *global* logarithms carry arithmetic information here. For any admissible slope and any nonzero $X\in\mathbf Z_2$, the eight numbers $1+8cX$ have local square roots. At $z=X^2$ the displayed two-row matrix on every genus-three factor has a one-dimensional kernel. These locally constructed lines simultaneously admit the prescribed scale, including all the additive identities among the coefficients. More generally, at any admissible slope, infinitely many positive rational scales satisfy the square conditions over the reals and at every prime in any prescribed finite set $P$. Indeed, put
-$$
+```math
 M=8\prod_{\substack{\ell\in P\\ \ell\text{ odd}}}\ell,\qquad t_k=\frac{M}{1+kM}\quad(k=1,2,\ldots).
-$$
+```
 At two each $1+ct_k$ belongs to $1+8\mathbf Z_2$. At each odd $\ell\in P$ it belongs to $1+\ell\mathbf Z_\ell$. These groups consist of local squares. For large $k$ the entries are all positive, and the nine distinct coefficients give distinct entries. Consequently testing only the square conditions at a fixed finite set of primes always leaves infinitely many candidate scales. Mordell–Weil or Selmer restrictions can impose further conditions on those candidates.
 
 A proof of $767$ could use an incompatibility among the actual global annihilators, or an additional higher-level Selmer equation. The isometry and the dimensions alone leave one possible nonzero orbit. We have established neither a uniform deficiency of the logarithm space nor such an incompatibility at every slope.

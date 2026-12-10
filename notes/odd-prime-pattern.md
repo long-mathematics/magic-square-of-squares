@@ -1,16 +1,16 @@
 # An infinite family of odd slopes with exactly 256 rational points
 
 **Theorem.** Suppose $p,q,r,s$ are distinct primes greater than three satisfying
-$$
+```math
 p\equiv37\pmod {96},\qquad q\equiv77\pmod {96},\qquad
 r=(q-3p)/2,\qquad s=(q+3p)/4,\qquad q>3p.
-$$
+```
 Put $u=3p$ and $v=q$. Then $E:y^2=x(x-u^2)(x-v^2)$ has Mordell–Weil rank zero. The fixed-slope curve $C_{u:v}$ has exactly its 256 rational points at scale zero. For all sufficiently large $B$, there are $\gg B^2/(\log B)^4$ distinct slopes of this family with $v\le B$.
 
 A square would give a point on $E$ with abscissa $x=t^{-2}$, since $x$, $x-u^2$ and $x-v^2$ would all be nonzero rational squares. The integer steps in a primitive square force $t\in8\mathbf Z_2$. At any point with $v_2(x)<0$ the duplication identity
-$$
+```math
 x(2P)=\frac{(x(P)^2-u^2v^2)^2}{4x(P)(x(P)-u^2)(x(P)-v^2)}
-$$
+```
 reduces the valuation by two, giving infinitely many distinct multiples. Thus rank zero excludes the slope at every center height. [The sign-orbit count](nonabelian-slope-descent.md) · [Fixed-slope coordinates and integrality](slope-jacobian.md)
 
 ## The descent
@@ -24,10 +24,10 @@ At 3 the two squareclasses have even valuation. Indeed, $v_3(u)=1$ and $3\nmid v
 At $p$ the squareclass of $x-v^2$ is trivial. If $v_p(x)\le0$, then $(x-u^2)/x\in1+p\mathbf Z_p$ is a square, so the equation forces $x-v^2$ to be a square. If $v_p(x)>0$, then $x-v^2$ is congruent to $-v^2$ modulo $p$, a nonzero square since $p\equiv1\bmod4$. Likewise at $q$ the class of $x-u^2$ is trivial. At either $\ell=r,s$ one has $u^2\equiv v^2\not\equiv0\bmod\ell$, and $x$ must be a locally trivial class. Indeed if $v_\ell(x-u^2)>0$ then $x\equiv u^2\bmod\ell$. Otherwise $(x-v^2)/(x-u^2)\in1+\ell\mathbf Z_\ell$, so the equation again gives the assertion.
 
 These tests leave possible classes of the form
-$$
+```math
 d_1=p^a q^b,\qquad d_2=(-1)^e2^f p^a r^c s^d,
-$$
-with exponents in $\{0,1\}$. The equal $p$-exponents result from $d_1d_2$ being square at $p$.
+```
+with exponents in $`\{0,1\}`$. The equal $p$-exponents result from $d_1d_2$ being square at $p$.
 
 Write $\lambda=(q/p)$ for the Legendre symbol. We have $r\equiv7\bmod24$ and $s\equiv23\bmod24$. Quadratic reciprocity gives
 
@@ -38,7 +38,7 @@ Write $\lambda=(q/p)$ for the Legendre symbol. We have $r\equiv7\bmod24$ and $s\
 
 For the first row use $r\equiv q/2$ and $s\equiv q/4$ modulo $p$, where $(2/p)=-1$. For the second use $q\equiv3p\bmod r$ and $q\equiv-3p\bmod s$, with $(3/r)=(-3/s)=-1$. Since $d_1$ is square at both $r$ and $s$, whichever sign $\lambda$ takes we obtain $a=b=0$. Thus $d_1=1$.
 
-Now $d_2$ must be square at both $p$ and $q$. At both primes $-1$ is a square and $2$ is a nonsquare. Transposing the table via reciprocity shows that one prime tests $f+c=0$ modulo two and the other tests $f+d=0$. Hence $f=c=d$. Only $(1,(-1)^e(2rs)^f)$ remains. The three finite points of order two have classes $(1,-1),(1,-2rs),(1,2rs)$ in root order $0,u^2,v^2$, since $v^2-u^2=8rs$. The full image thus has order four. The Mordell–Weil theorem and the four rational points of order dividing two give $\operatorname{rank}E(\mathbf Q)=0$.
+Now $d_2$ must be square at both $p$ and $q$. At both primes $-1$ is a square and $2$ is a nonsquare. Transposing the table via reciprocity shows that one prime tests $f+c=0$ modulo two and the other tests $f+d=0$. Hence $f=c=d$. Only $(1,(-1)^e(2rs)^f)$ remains. The three finite points of order two have classes $(1,-1),(1,-2rs),(1,2rs)$ in root order $0,u^2,v^2$, since $v^2-u^2=8rs$. The full image thus has order four. The Mordell–Weil theorem and the four rational points of order dividing two give $`\mathop{\mathrm{rank}}\nolimits E(\mathbf Q)=0`$.
 
 ## Infinitely many such prime tuples
 

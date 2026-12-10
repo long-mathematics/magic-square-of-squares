@@ -26,9 +26,9 @@ $$
 
 In these coordinates take $v=(2,2,0,1,0)$ and $w=(0,0,2,0,1)$. Their Gram matrix is
 
-$$
+```math
 \begin{pmatrix}2&1\\1&16\end{pmatrix}.
-$$
+```
 
 The first diagonal entry is positive and the determinant is 31. This is a positive definite plane. The Hodge index theorem permits at most one positive direction on the span of any collection of divisor classes on a smooth projective surface. This contradiction needs neither irreducibility of the listed curves nor a numerical eigenvalue computation.
 
@@ -36,9 +36,9 @@ The first diagonal entry is positive and the determinant is 31. This is a positi
 
 The [accompanying Magma code, lines 45–117](https://github.com/BenSinger2005/A-Geometric-Approach-to-3-x-3-Magic-Squares-of-Squares/blob/558c99945561bc3eb7a07c01c2ce72798b9cfea7/PicardRankCodeSquareOfSquares.m#L45-L117) orders 948 curve classes first and 256 exceptional classes last. Write
 
-$$
+```math
 M=\begin{pmatrix}A&B\\ B^t&-2I_{256}\end{pmatrix}.
-$$
+```
 
 Here $B$ records membership at a node as 0 or 1. The code uses actual multiplicities in the subtraction for pairs of curves, yet it uses binary membership when pairing curves with exceptional classes. The diagonal is computed from the downstairs arithmetic genus. [Section 5, pp. 39–40](https://arxiv.org/pdf/2609.09351v1#page=39) assumes simple incidence and distinct tangent directions at common nodes.
 
@@ -81,7 +81,7 @@ Let $V$ be the projective surface of the nine square roots and $\pi:X\to V$ the 
 
 - **Theorem 2.** As a cross-check on [pp. 12–14](https://arxiv.org/pdf/2609.09351v1#page=12), the smooth complete intersection of six quadrics has total Chern class $(1+H)^9/(1+2H)^6=1-3H+12H^2$ through degree two. Its degree is 64, hence $K^2=576$ and $e=768$. With $q=0$, Noether’s formula gives $p_g=111$, then $b_2=766$ and $h^{1,1}=544$. The paper’s nodal smoothing argument transfers the topological invariants. The Hodge bound follows independently of the pairing.
 - **Proposition 5.1.** The assertion on [p. 38](https://arxiv.org/pdf/2609.09351v1#page=38) about invariance of Picard groups under algebraically closed field extension needs qualification in general. Here $q=0$ makes the connected Picard variety trivial. One can first use the exponential sequence over $\mathbb C$ to inject the Picard group into torsion-free integral cohomology, then use injectivity of scalar extension for line bundles to deduce geometric torsion-freeness. No lattice rank calculation is needed.
-- **Theorem 1.** Lifting automorphisms to a resolution by itself gives only one direction of [the assertion on p. 9](https://arxiv.org/pdf/2609.09351v1#page=9). The reverse direction follows because $K_X=\pi^*\mathcal O_V(3)$ and the canonical morphism is $\pi$ followed by an embedding. Thus every automorphism descends. Torsion-freeness forces preservation of the unique cube root $\pi^*\mathcal O_V(1)$. The diagonal quadrics and their Gale-dual grid then yield the sign changes and eight square symmetries in the paper. The disputed matrix never enters this reasoning.
+- **Theorem 1.** Lifting automorphisms to a resolution by itself gives only one direction of [the assertion on p. 9](https://arxiv.org/pdf/2609.09351v1#page=9). The reverse direction follows because $`K_X=\pi^*\mathcal O_V(3)`$ and the canonical morphism is $`\pi`$ followed by an embedding. Thus every automorphism descends. Torsion-freeness forces preservation of the unique cube root $`\pi^*\mathcal O_V(1)`$. The diagonal quadrics and their Gale-dual grid then yield the sign changes and eight square symmetries in the paper. The disputed matrix never enters this reasoning.
 
 **Extension to dominant rational transformations.** Every dominant rational self-map of $V$ is one of those 2,048 automorphisms. Indeed, lift it birationally to a dominant rational map $f:X\dashrightarrow X$. Pullbacks of regular two-forms extend across the finite indeterminacy set on the smooth surface. In characteristic zero dominance makes this pullback injective, hence invertible on the finite-dimensional space of canonical forms. On a dense open set the canonical map intertwines $f$ with the induced projective transformation, since the common Jacobian factor cancels in projective coordinates. The latter preserves the closed canonical image, isomorphic to $V$. Hence the original map agrees rationally with an automorphism of $V$. After squaring the roots only rotations and reflections remain.
 

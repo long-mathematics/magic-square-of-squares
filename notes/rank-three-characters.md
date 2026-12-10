@@ -12,7 +12,7 @@ Let $N=(n_{pj})$ be the [Gaussian valuation matrix](valuation-rank.md) of a prim
 | $(0,1,1,1)$ | One angle is the sum of two |
 | $(0,1,1,2)$ | Three angles form an arithmetic progression |
 
-In particular **if all four opposite pairs are coprime pairs of roots, the matrix has rank four**. Indeed every row divided by its maximum then has four signs. For a rank-three matrix, choose three independent sign rows. Each cofactor of this $3$ by $4$ matrix is zero or $\pm4$ by subtracting one row from the others and using the determinant bound $3^{3/2}<8$. Hence the primitive relation has entries in $\{0,1,-1\}$. Support one or two would force a zero column or two columns equal up to sign. Support three is impossible by parity, and the first case of the table excludes support four. Lower ranks are [already excluded](valuation-rank.md).
+In particular **if all four opposite pairs are coprime pairs of roots, the matrix has rank four**. Indeed every row divided by its maximum then has four signs. For a rank-three matrix, choose three independent sign rows. Each cofactor of this $3$ by $4$ matrix is zero or $\pm4$ by subtracting one row from the others and using the determinant bound $3^{3/2}<8$. Hence the primitive relation has entries in $`\{0,1,-1\}`$. Support one or two would force a zero column or two columns equal up to sign. Support three is impossible by parity, and the first case of the table excludes support four. Lower ranks are [already excluded](valuation-rank.md).
 
 ## From prime valuations to angles
 
@@ -144,11 +144,11 @@ The following are upper bounds on the images, sufficient for rank zero.
 
 | Curve | $(A,B)$ | $I$ contained in | $I'$ contained in | Reason |
 |---|---|---|---|---|
-| $E_1$ | $(0,-1)$ | $\{\pm1\}$ | $\{1,2\}$ | Dual abscissas nonnegative |
-| $E_4$ | $(3,-4)$ | $\{\pm1\}$ | $\{1,5\}$ | Exclude $b=2$ modulo 8, dual abscissas nonnegative |
-| $E_7$ | $(6,-7)$ | $\{1,-7\}$ | $\{1,2\}$ | Exclude $b=-1$ modulo 16, dual abscissas nonnegative |
-| $E_-$ | $(-5,4)$ | $\{1\}$ | $\{\pm1,\pm3\}$ | Nonnegative abscissas and exclude $b=2$ modulo 8 |
-| $E_{33}$ | $(34,33)$ | $\{\pm1,\pm33\}$ | $\{1\}$ | Exclude $b=3$ modulo 64 and dual $b=2$ modulo 3, dual abscissas nonnegative |
+| $E_1$ | $(0,-1)$ | $`\{\pm1\}`$ | $`\{1,2\}`$ | Dual abscissas nonnegative |
+| $E_4$ | $(3,-4)$ | $`\{\pm1\}`$ | $`\{1,5\}`$ | Exclude $b=2$ modulo 8, dual abscissas nonnegative |
+| $E_7$ | $(6,-7)$ | $`\{1,-7\}`$ | $`\{1,2\}`$ | Exclude $b=-1$ modulo 16, dual abscissas nonnegative |
+| $E_-$ | $(-5,4)$ | $`\{1\}`$ | $`\{\pm1,\pm3\}`$ | Nonnegative abscissas and exclude $b=2$ modulo 8 |
+| $E_{33}$ | $(34,33)$ | $`\{\pm1,\pm33\}`$ | $`\{1\}`$ | Exclude $b=3$ modulo 64 and dual $b=2$ modulo 3, dual abscissas nonnegative |
 
 The class of $B$ belongs to $I$, so in the second and third rows exclusion of the specified class also excludes its product with $B$. The three modular tests use $2r^4+3r^2s^2-2s^4$, $-r^4+6r^2s^2+7s^4$, and $2r^4-5r^2s^2+2s^4$. Taking at least one of $r,s$ odd gives no square in the stated modulus. For $E_{33}$ the class $-1$ occurs at $(-1,0)$. Thus excluding 3 also excludes $-3,\pm11$. The two primitive forms are $3r^4+34r^2s^2+11s^4$ and $2r^4-68r^2s^2+512s^4$. The [checker](../code/check_rank_characters.py) exhausts the primitive residues. The curve $E_+$ is the dual of $E_-$ and has the same rank.
 

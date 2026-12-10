@@ -23,18 +23,18 @@ The signed local tests below treat the other 28 matrices. Denote the three ratio
 First apply the corner inverse argument at every aligned prime separately. For an omitted corner $o$ and any relative orientation of the other three encodings let $J_i$ be their three oriented indices. The ordinary strict triple bound has exponent $2\max(\min J_i,-\max J_i)$ at $p_i$ and right side 2. If $o$ is exceptional at $p_i$ and the three entries of $J_i$ agree at an extreme, **add $4h_i$ to that exponent**. To see this, factor off the common $\pi_i^{4k_i}$ from the triple. The residuals are units and agree modulo $\bar\pi_i^{2h_i}$ after their signs have been chosen for the arithmetic progression of the offsets. Their halved second difference is a multiple of $\bar\pi_i^{4k_i}$. Expanding their reciprocals about the middle term makes the reciprocal second difference zero modulo $\bar\pi_i^{4h_i}$. Since all residuals have the same norm, conjugating improves the other valuation by $4h_i$. Factors from different rational primes multiply.
 
 For the further tests, let row $i$ omit $o$, write $p=p_i$, $k=k_i$, $h=k-|n_{io}|$, and take $\epsilon_j=n_{ij}/k$ on the other three columns. In their physical order let $t=(u,v,-u-v)$ be any integer triple. In the [four lists of local multipliers](rank-three-local.md#1-a-power-test-with-unequal-valuations) set $c_j$ equal to the corresponding signed multiplier times $s_j\epsilon_j$. Define
-$$
+```math
 d_l=\sum_{j\ne o}t_j\epsilon_jn_{lj},\quad
 g=\gcd_l |d_l|,\quad
 w=\left|\sum_{|c_j|=2}t_j\right|,\quad
-S=\prod_{j\ne o}\operatorname{sgn}(c_j)^{t_j}.
-$$
+S=\prod_{j\ne o}\mathop{\mathrm{sgn}}\nolimits(c_j)^{t_j}.
+```
 Thus $d_i=0$. Raise the three ordinary local congruences to the powers $t_j$ and multiply. Their common unit and pole order cancel since $\sum t_j=0$. Inverting if necessary gives
-$$
+```math
 (M/\bar M)^2\equiv S2^w \pmod {\bar\pi_i^{2h}},\qquad
 N(M)=D=\prod_{l\ne i}p_l^{|d_l|}.
-$$
-Here $M$ is a product of $|d_l|$ powers of $\pi_l$ or its conjugate, with only one choice from each conjugate pair. When $g=0$ this is simply $p^{2h}\mid S2^w-1$. Otherwise $M$ is a $g$th power, so $S2^w$ is a $2g$th power modulo $p$. The first eligible split prime satisfying this test gives a lower bound for $p$. At an edge also require $p\equiv1\pmod8$, as in the audit.
+```
+Here $M$ is a product of $|d_l|$ powers of $\pi_l$ or its conjugate, with only one choice from each conjugate pair. When $g=0$ this is simply $p^{2h}\mid S2^w-1$. Otherwise $M$ is a $`g`$ th power, so $S2^w$ is a $`2g`$ th power modulo $p$. The first eligible split prime satisfying this test gives a lower bound for $p$. At an edge also require $p\equiv1\pmod8$, as in the audit.
 
 For $g>0$ the primitive Gaussian integer $M$ has nonzero, unequal absolute coordinates. The same holds for any Gaussian base obtained by taking a root of $M$ using its prime factorization. We use these bounds.
 
@@ -55,10 +55,10 @@ The finite boxes contain respectively 6, 1 and 35 split prime powers. For each t
 
 Let $X,Y,Z$ be the three square phases, with pairwise disjoint nonempty Gaussian prime supports. For each sign choice the [certificate file](../code/p2q2r_laurent.json) gives a Laurent polynomial $f(X,Y,Z)$ with integer coefficients, $f(1,1,1)=0$ and sum of absolute coefficients at most 96. Apply the [six half-space rewrites](rank-three-intermediate.md) to prove that $f$ is a Gaussian integer. In detail, for each coordinate and each direction, solve an exact rational linear system representing the terms with positive pole order by translates of the four phase relations on that half-space. Verify that the denominators are powers of two. The resulting expression has no pole at the Gaussian prime under consideration. All three phase variables are units at 2. Thus this works equally for the scaled rows. The real and imaginary parts of $f$ are bounded by the coefficient norm, with the real part divisible by 32 and the imaginary part divisible by 24. The same finite-field square-circle tests as in the linked note give a finite list of real integer values $c$.
 
-For the last row of each of these seven matrices, $n_{rj}\in\{-1,0,1\}$. After multiplying the two signed Laurent equations by $X^2Y^2Z$ they take the form
-$$
+For the last row of each of these seven matrices, $`n_{rj}\in\{-1,0,1\}`$. After multiplying the two signed Laurent equations by $X^2Y^2Z$ they take the form
+```math
 AZ^2+BZ+C=0,\qquad DZ^2+EZ+F=0
-$$
+```
 with coefficients in $\mathbb Q[X,Y]$. Put $n=CD-AF$ and $d=AE-BD$. Subtraction gives $dZ=n$ and eliminating $Z$ gives $H=n^2-d(BF-CE)=0$. These equalities require no division. In the factorization of $H$ discard monomials and binomials proportional after normalization to a difference or sum of two monomials. The former cannot vanish in a torus. The latter would give a nontrivial relation $X^aY^b=\pm1$, impossible by the disjoint nonempty supports. In each of the forty systems exactly one candidate irreducible factor $H_0$ remains.
 
 Before substituting $Z=n/d$, factor $\gcd(n,d)$ and check that all its irreducible factors are among the impossible ones just described. Divide out this gcd. The resultant of the two reduced polynomials in $Y$ has no admissible Gaussian unit-circle root for $X$, as certified by factoring over $\mathbb Q$ and testing all roots of factors of degree at most two in $\mathbb Q(i)$. A root is admissible here if $N(X)=1$ and $X^4\ne1$. Hence the reduced $n,d$ cannot vanish simultaneously. Since $dZ=n$ and $Z$ is nonzero, both are nonzero at any solution.
