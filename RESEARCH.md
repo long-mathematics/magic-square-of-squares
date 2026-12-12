@@ -1,0 +1,165 @@
+# Ongoing research on magic squares of squares
+
+[Main results](README.md) · [Paper](paper/exceptional-equations.pdf) · [Verification record](audits/verification.md)
+
+The existence question remains open. The sections below collect proposed proofs, searches and obstacles. Individual notes specify which assumptions and computational checks each argument uses. This work is AI-assisted and has not been peer reviewed.
+
+| Research direction | What to look for |
+| --- | --- |
+| [Effective enumeration](#effective-enumeration) | The missing exceptional equation and how to test it |
+| [Rational points](#rational-points-and-the-general-conjectures) and [counts](#counting-possible-solutions) | Point counts on slope curves, general conjectures and density bounds |
+| [Polynomial obstruction](#a-polynomial-irreducibility-criterion) | A criterion for the remaining four entries to be squares |
+| [Elliptic curves](#elliptic-curves-and-2-adic-rank-obstructions) and [rank three](#rank-three) | Quotient tests, Gaussian valuations and outstanding exponent patterns |
+| [Other approaches](#three-further-routes-toward-nonexistence) and [descent](#descent-and-transformations) | Restrictions on possible transformations and local arguments |
+| [Literature audits](#parallel-audits-of-the-literature) and [checks](#reproduce-the-checks) | Evidence, limitations and reproduction commands |
+
+## Effective enumeration
+
+The [exceptional-equations paper](paper/) gives a conditional procedure that terminates in principle. Turning it into a practical decision requires an equation that is proved to vanish on all rational root points and is nonzero in the coordinate ring. Passing the [algebraic tests](notes/effective-enumeration.md#reproduction) alone cannot certify this.
+
+1. **Produce a certified equation.** The [surface request](code/MagicRequest.lean) records the input data for the effective Vojta approach. The proof search has not been run. A direct argument producing an equation would also be useful.
+2. **Reduce and test it.** Separate the root signs, remove the forced axis factors and pass to the two invariants. A nonzero constant relation would exclude every distinct grid.
+3. **Resolve any remaining curves and points.** Lift plane curves to the root surface before applying the genus classification. Check singular points and omitted loci separately. A finite list settles nonexistence only if it is empty.
+
+[Proof and computational scope](notes/effective-enumeration.md) · [Audit of the paper](audits/exceptional-equations.md) · [Earlier conditional height bound](notes/conditional-height.md)
+
+## Rational points and the general conjectures
+
+**Infinitely many admissible slopes have exactly 256 rational points, unconditionally.** Among reduced slopes $0<u<v\le B$, the number excluded is $\gg B^2/(\log B)^4$ at every center height. The additive relations give a rank-zero elliptic quotient on two explicit families. For example, one takes $u=p$, $v=12q$ and requires $p,q,12q-p,12q+p$ to be primes in the specified congruence classes. Green and Tao's theorem on linear equations in primes supplies the count. [Isogeny descent and quantitative theorem](notes/prime-slope-families.md) · [A disjoint family with both coefficients odd](notes/odd-prime-pattern.md)
+
+**One square would force at least 768 rational points on its fixed-slope curve.** Every such genus-321 curve has 256 known points at zero. A nonzero solution adds 512 points by signs and reflection. The symmetries among the Jacobian factors also put quadratic Chabauty within reach at ranks above the genus. The announced higher-level Chabauty–Kim dimension inequality, if correct, gives a finite local set at each slope. A uniform upper bound of 767 on that set would prove nonexistence. [Exact count, rank criterion and limits of genus-only uniformity](notes/nonabelian-slope-descent.md)
+
+**Under the classical Chabauty rank condition the count is either 256 or 768.** An annihilating differential on any deficient genus-three factor determines at most one positive scale. The test works at both 2 and 3. Coefficients from different factors must give the same squared scale, which provides an additional exclusion test. [One-scale theorem and coefficient tests](notes/one-scale-chabauty.md)
+
+A separate $3$-adic argument uses the difference $v-u$ to construct a rational point on a genus-two quotient. It gives **exactly 256 rational points on each of 112 slopes** in a computed conic family. The largest denominator in those 112 certificates is 15,108. [Diagonal identity, proof and rank certificates](notes/ternary-scale.md)
+
+**The slopes $299:489$ and $1499:2289$ are excluded at every height.** In each case a genus-two quotient has Jacobian of rank exactly one. A $2$-adic integral shows that a known rational point on the quotient accounts for the only possible value of the squared scale in the relevant disk. Its valuation rules out every magic square. The argument applies to an explicit conic family whenever this Jacobian has rank one. [The 2-adic criterion and exact rank checks](notes/two-adic-scale.md)
+
+The nine linear forms defining the entries give a second application. Their even orders at primes make primitive squares Darmon points on a surface with big orbifold canonical divisor. Truncated Vojta and Carlson's curve classification imply finiteness over $\mathbf Q$. Over varying totally real fields of degree at most eight we obtain a Zariski-dense set of positive nondegenerate squares. [Nine-line orbifold and bounded-degree construction](notes/orbifold-and-bounded-degree.md)
+
+BSD gives a simultaneous nonvanishing target for the elliptic and genus-two quotients at a given slope. Exact examples show why checking only the ranks of the two steps and their sum and difference leaves a common-center condition. [BSD and the two steps](notes/bsd-and-the-two-steps.md)
+
+## Counting possible solutions
+
+* Averaged over positive squarefree step classes $d\le X$, the number of normalized completions per class tends to zero, even with both center and partner heights unrestricted. This follows from Smith's rank estimates, the rank-one obstruction and uniform Mordell–Lang. [Proof and the announced Goldfeld specialization](notes/heuristic-and-rank-statistics.md)
+* The number of primitive squares with center root at most $B$ is $O(\sqrt B)$ by the determinant method. Carlson's exclusion of rational quartics improves the bound to $O_\epsilon(B^{3/8+\epsilon})$. [Center-height proof](notes/center-height-determinant.md)
+* At a good prime the four corner tests pass with conditional probability $1/16+O(p^{-1/2})$. For first conic-parameter denominator at most $H$, at most $O(H^2(\log H)^K)$ ordered axial pairs pass even the corner-product test, with unrestricted second denominator and an absolute $K$. [Local sign counts, larger sieve and genus-two descent](notes/local-independence-sieve.md)
+
+## A polynomial irreducibility criterion
+
+**[An infinite family through <i>a</i>=9240/48841 is excluded at every height](notes/rank-one-step-families.md).** For every admissible $a$ equal to $2310$ times a rational square, the degree-eight cover has precisely 64 rational points, all over $b=0$. Iterating $a\mapsto4a(1-a^2)/(1+a^2)^2$ gives infinitely many distinct examples starting at $9240/48841$. The proof applies Heard’s rank-one obstruction to the fixed congruent-number curve for the step.
+
+At $a=240/289$ the exclusion and positive rank on all three original elliptic factors are unconditional. A [local descent criterion](notes/cover-step-examples.md) also determines all eight genus-seven rational points at this and three other steps. Infinitely many simultaneous positive-rank specializations have yet to be established. [Rank-jump calculation](notes/fixed-squareclass-rank-jumps.md)
+
+**[A single quadratic gives an exact nonexistence target](notes/polynomial-obstruction.md).** Two independent rational parameters make the center and four axial entries squares. For the four remaining corners, primitive normalization gives a computable gcd condition under which their product is a square exactly when each corner is a square. The question becomes whether the resulting quadratic is irreducible at every admissible specialization passing that condition.
+
+For every fixed axial step there are only finitely many rational axial partners passing the corner-product test. They lie on a genus-seven curve. A nonzero partner forces positive rank on all three elliptic factors and rank at least two on a genus-two factor. At $a=9240/48841$ the genus-seven Jacobian already has rank at least nine. As both parameters vary, the fraction of admissible pairs passing the product test tends to zero. [Finiteness, rank obstruction and density bound](notes/corner-product-fibers.md)
+
+**[The step <i>a</i>=9240/48841 is excluded at every height](notes/cover-9240.md).** Descent at the primes 3, 5 and 7 shows that every rational point on the genus-seven curve lifts to its degree-eight cover. A rank-zero elliptic quotient of that cover leaves only $b=0$. There are eight rational points downstairs and 64 upstairs. The separate [Selmer calculation for the remaining elliptic factor](notes/step-9240-rank.md) gives Mordell–Weil rank one under the announced pointwise 2-converse. The step exclusion is unconditional.
+
+The corner-product test also excludes [the entire normalized step <i>a</i>=24/25 by an elliptic curve](notes/polynomial-specialization.md) and [the step <i>a</i>=840/1369 by genus-two descent](notes/corner-product-genus-two.md). We also checked all 2,807,360,843 admissible pairs with both canonical conic-parameter denominators at most 1,100. The uniform irreducibility assertion remains open.
+
+## Elliptic curves and 2-adic rank obstructions
+
+**All 33,104 admissible reduced slopes $0<u<v\le330$ have exactly 256 rational points.** At each slope an elliptic quotient has rational rank zero or a six-entry genus-two quotient has Jacobian rank at most one. This excludes those slopes at every center size. At $237:317$ all 126 four-entry elliptic quotients have positive rank. An elliptic quotient of a six-entry curve gives the rank-zero obstruction there. [Verified extension through 330](notes/slope-bound-330.md) · [Proofs of the quotient tests](notes/uniform-rank.md)
+
+The generic slope Jacobian has no constant abelian factor, even after finite base change. Beyond the verified range the genus-three quotient curves also have only the isomorphisms induced by identity and reflection on their branch labels, up to the hyperelliptic involution. [Frobenius certificate for the 219 factors](notes/no-constant-slope-factor.md) · [Branch-set symmetries and low-degree sections](notes/generic-octic-witnesses.md)
+
+Of the 126 four-entry families, [only 22 can give rank zero for <i>v</i>&gt;16](notes/generic-slope-ranks.md). Four six-entry Jacobians have [generic rank exactly one](notes/generic-genus-two-ranks.md), but [all four simultaneously gain rank at infinitely many rational slopes](notes/simultaneous-rank-jumps.md). Whether suitable quotients cover every rational slope remains open.
+
+A square on any fixed nondegenerate slope would produce [312 independent rational divisor classes](notes/slope-jacobian.md) on a Jacobian of dimension 321. The proof uses 2-adic logarithms of points forced by the same square. A separate [conditional height bound](notes/conditional-height.md) combines Alpöge’s announced special-set statement with Carlson’s curve classification to give a finite upper limit on the largest primitive root. Its size leaves the global existence question open.
+
+## Rank three
+
+**[Rank three requires at least six prime factors in the center root](notes/rank-three-five-factors.md).** For distinct primes, we propose proofs excluding $e=p^3qr$ and $e=p^2q^2r$ altogether, and forcing rank four for $e=p^2qrs$. The stronger bound obtained by dividing each Gaussian valuation row by its gcd covers infinitely many larger center roots. The same phase calculation also excludes every $e=p^4qr$. [Three-prime cubic case](notes/p3qr.md) · [Two repeated primes](notes/p2q2r.md) · [Four prime divisors](notes/rank-three-p2qrs.md) · [Projected phase certificates](notes/projected-phases.md)
+
+**[Intermediate-exponent result](notes/rank-three-intermediate.md).** We propose a proof excluding every center root $e=p^2qr$ for distinct primes. This was the three-prime input to the six-factor bound above. The [independent audit](audits/schwarz-p2qr.md) reduces 134 weighted patterns to 16. Laurent polynomial identities, local congruences and elliptic descent exclude all 16, even for disjoint composite groups with those same row directions.
+
+**[A restriction for arbitrary exponents](notes/three-prime-small-intermediate.md).** For $e=p^kqr$ with three distinct primes, an intermediate Gaussian exponent of magnitude $m$ must satisfy $m>k/3$. The same proof treats powers of the other two primes when their rows contain only endpoint entries.
+
+**[One nonfull row direction](notes/rank-three-one-direction.md).** If all Gaussian rows with an exceptional entry coincide after normalization up to sign, rank three forces **every exceptional prime to occur to exponent at least 12** in $e$. The exceptional magnitude must exceed two thirds of the full exponent. The proof combines a two-group obstruction, the geometry of paired weights and a finite denominator calculation.
+
+* [Equal pairs of weights](notes/rank-three-pairs.md) give finiteness for each fixed ratio. If all nonextreme entries occur in one column, the larger weight divided by the smaller is strictly below $6/5$, and there are [effectively finitely many possibilities away from ratio one](notes/rank-three-gap-extension.md), even with both weights varying.
+* [Zero-coefficient relations](notes/rank-three-zero.md) exclude infinite families by denominator parity and elliptic descent.
+* [Local tests](notes/rank-three-local.md) handle unequal valuations and include a signed quartic obstruction independent of rank.
+
+**[Proposed exclusion theorem](notes/rational-points.md).** A primitive magic square must have valuation rank four if every Gaussian exponent at $p^k\parallel e$ is $0$ or $\pm k$. In particular this holds for **every squarefree center root**. The [earlier reduction](notes/rank-three-finiteness.md) eliminates seven relation patterns and reduces the eighth to two curves. We now exclude all admissible lifts on both curves by 2-descent, a Mordell–Weil sieve and elliptic Chabauty. The proofs are unrefereed.
+
+| Part of the argument | Scope |
+|---|---|
+| [Short multiplicative relations](notes/rank-three-characters.md) | Elliptic descent excludes the patterns 0111, 0112 and 1111 even with intermediate exponents. The digits give the sorted absolute coefficients of a primitive relation. |
+| [Row classification and prime sieve](notes/rank-three-primes.md) | Enumerates 2,024 triples of directions, eliminates 1112 and most of 1123 under the row hypothesis, and derives a positive-density restriction on primes. |
+| [Aligned groups of primes](notes/rank-three-blocks.md) | Eliminates the last placement of 1123, all of 1223 and the balanced-corner placements of 1234. The [last 1234 case](notes/rank-three-finiteness.md#the-last-placement-of-1234) falls by a separate denominator argument. |
+| [Earlier restrictions on the 1122 curves](notes/rank-three-mixed.md) | An exact search gives $PQ>10^{11}$, where $PQ$ is the product of the prime powers with a zero exponent in one pair. It is independent of the size of the other prime factors. |
+| [Geometry for general relations](notes/rank-three-geometry.md) | Includes intermediate exponents. Every fixed ratio of two proportional columns allows only finitely many squares. The corner ratio 2 to 1 and edge ratio 3 to 1 are impossible. |
+
+**[Rational points on the two curves](notes/rational-points.md).** The genus-three curve has exactly four rational points. For the genus-two curve we have 14 points, a proof that they exhaust all cases needed for the theorem, and a [sieve and reconstruction proof](notes/genus-two-height.md) that any additional point must have $x$ of height greater than $2\cdot10^{15}$.
+
+**Open cases.** A rank-three solution would require a prime power with an intermediate exponent $0<|n_{pj}|<k$. The first remaining lists of normalized widths sum to six, including $(3,2,1)$ and $(2,2,2)$ on three primes. Rank four remains a separate problem. The [rational-point record](notes/rational-points.md) distinguishes the complete genus-three computation from the more general question of enumerating every genus-two point.
+
+## Three further routes toward nonexistence
+
+| Direction | What the current argument establishes | What remains |
+|---|---|---|
+| [Mixed-prime descent](notes/mixed-prime-descent.md) | For a fixed-label division removing a factor $P$ with at most two prime divisors, the smaller center root is at most $4P^5$. A stronger divisor test eliminates 15 such moves at every height. | A descent needs a move that always works. These exclusions constrain the move itself. |
+| [Prime valuations](notes/valuation-rank.md) and [quartic characters](notes/quartic-reciprocity.md) | The Gaussian exponent matrix must have rank at least three. A separate argument excludes at least a constant times $Y/(\log Y)^{3/4}$ candidate center roots in $(Y/2,Y]$ for all sufficiently large $Y$. | Rank three and four allow many assignments. The counting estimate concerns a subfamily. |
+| [Brauer–Manin obstructions](notes/brauer-manin.md) and [dyadic reconstruction](notes/dyadic-reconstruction.md) | We give a proposed proof of finiteness for the proper Brauer group modulo constants. On the open surface four explicit families of tests recover a rational square if one adelic point passes every level. | Every finite depth of these families admits local witnesses even with four fixed primes and one fixed 2-adic point. Their exponents can change with depth. |
+
+**The shared open question.** Can a single finite matrix of Gaussian exponents of rank three or four satisfy the two exact offset relations with all nine entries distinct? The [height criterion](notes/dyadic-reconstruction.md#3-a-quantitative-stopping-rule) gives a sufficient precision for a given denominator. A uniform argument has to control how that denominator grows.
+
+## Descent and transformations
+
+Write the center as $e^2$. A descent must produce a new valid square with a smaller positive center root after the roots' common divisor is removed.
+
+| Research note | Result and scope |
+|---|---|
+| [Gaussian descent](notes/gaussian-descent.md) | Removing a common prime layer from three maximal pairs breaks their signed linear relation. A separate argument excludes transformations with at most two rotation classes. |
+| [Bounds from prime valuations](notes/prime-bounds.md) | If $p^k\parallel e$ and a corner offset has $p$-adic valuation $r>0$, then $`p^{k+2r}<2\sqrt2\,e`$. A first-difference variant applies to edge offsets. |
+| [Simultaneous multiplication](notes/multiplication-obstruction.pdf) · [TeX](notes/multiplication-obstruction.tex) | Multiplication by the same integer of magnitude at least two on Robertson's three points fails even after rearrangement. |
+
+The open step is to construct a smaller solution despite these restrictions, or prove that the necessary conditions are jointly inconsistent. Neither follows from a finiteness theorem alone.
+
+## Parallel audits of the literature
+
+Each audit identifies the paper version, checked statements, new deductions and limits of the verification.
+
+| Study | Main finding |
+|---|---|
+| [Várilly-Alvarado's survey and Bruin–Thomas–Várilly-Alvarado](audits/varilly-alvarado.md) | The general estimate needs a hypothesis. A repair preserves the finiteness result and gives a bound for symmetric differentials vanishing on a hyperplane. |
+| [Auel and Singer](audits/auel-singer.md) | A five-class certificate confirms the reported intersection-matrix problem. The rank-518 argument fails. The symmetry calculation survives. |
+| [Carlson's two papers on curves](audits/carlson-curves.md) | Independent checks of regularity, resultants and Newton polygons. Both the original 544-slope calculation and a shorter 305-slope certificate passed. |
+| [Carlson's edge-ratio paper](audits/carlson-edge-ratios.md) | A rounding correction to the density bound, a simplification of the local tests, and a construction of excluded ratios from any qualifying seed. |
+
+[Lines through a valid square](notes/lines-through-solutions.md) combines the arrangement and parity arguments. Every such line lifts to curves of genus 49, 129 or 321. This rules out infinite generation along finitely many fixed lines, without assuming a complete classification of curves.
+
+## Reproduce the checks
+
+Run from the repository root with Python 3.10 or later, with assertions enabled. The scripts in the following block use only the standard library. The [intermediate-exponent certificates](notes/rank-three-intermediate.md#6-reproduction-and-limits) use Python, SageMath and PARI/GP. The [curve computations](notes/rational-points.md#reproduction) additionally use PARI/GP and SageMath, with C++17 and GMP for the height certificate.
+
+~~~sh
+python3 code/magic_vojta.py
+python3 code/check_valuations.py
+python3 code/check_multipliers.py
+python3 code/check_mixed_descent.py
+python3 code/check_rank.py
+python3 code/check_rank_characters.py
+python3 code/check_rank_primes.py
+python3 code/check_rank_blocks.py
+python3 code/check_rank_finiteness.py
+python3 code/check_rank_geometry.py
+python3 code/search_rank_mixed.py 100000000000
+python3 code/check_quartic.py
+python3 code/check_brauer.py
+python3 code/check_dyadic.py
+python3 code/audit_btva.py
+python3 code/audit_edge_ratios.py
+~~~
+
+The enumeration check verifies the incidence data of the resolution. The valuation script checks 307 Gaussian pair/prime combinations and 2,100 local root configurations. The multiplier script checks the elliptic multiplication identity on 1,360 synthetic inputs. Other checks cover 355 candidate output centers, 31,104 combinations of exponent rows, quartic character tables and dyadic bounds, four Frobenius polynomials, and 63 levels of the finite-depth construction. No test uses or supplies a global solution. The written proofs give the general arguments.
+
+The [matrix audit](audits/auel-singer.md#reproduction) uses NumPy and a hash-checked copy of the published matrix. The [curve audit](audits/carlson-curves.md#reproduction) uses NumPy, python-flint and a hash-checked tensor file. Both notes link to pinned upstream data and give commands. The [run record](audits/verification.md) summarizes what we executed.
+
+## Background
+
+- [John P. Robertson, *Magic Squares of Squares*](https://doi.org/10.1080/0025570X.1996.11996457), on the elliptic-curve reformulation.
+- [Schwarz project, *Refined prime-power block balance*](https://github.com/uwe-schwarz/magic-squares-of-squares/blob/main/research/prime-support/block-balance.md), on Gaussian factorization and alignment. These are unrefereed research notes.

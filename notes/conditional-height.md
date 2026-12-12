@@ -1,5 +1,7 @@
 # A conditional upper bound for the largest root
 
+> **12 December 2026.** The [effective enumeration paper](../paper/) gives a separate conditional procedure over number fields using the prescribed-constant form of effective Vojta.
+
 **9 December 2026.** Assume the projective special-set height statement announced by Levent Alpöge and the classification of geometric genus-zero and genus-one curves claimed by Drew Carlson. For a magic square of nine distinct positive squares, take relatively prime integer roots and write $M$ for their maximum absolute value. Under these assumptions,
 
 ```math

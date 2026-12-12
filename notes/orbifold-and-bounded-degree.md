@@ -1,5 +1,7 @@
 # The nine-line orbifold and the role of the ground field
 
+> **12 December 2026.** The [effective enumeration paper](../paper/) gives a separate conditional procedure over number fields using the prescribed-constant form of effective Vojta.
+
 Two conclusions use different fields of definition. Over $\mathbf Q$, truncated Vojta for an explicit surface and boundary would imply that the primitive magic squares project into a proper closed subset. Combined with Carlson's classification and Faltings' theorem, this gives finiteness up to scaling. Over varying totally real multiquadratic fields of degree at most **eight**, the nondegenerate positive squares are unconditionally Zariski dense on the magic-squares surface.
 
 ## Even contact on the resolved line arrangement
