@@ -48,12 +48,12 @@ We prove $D^g<2^{600}$ without an upper bound on $h$.
 
 ## 2. A simultaneous approximation
 
-Use $s$ as a variable and write $U^*(s)=U(1/s)$. Set
+Use $s$ as a variable and write $U^{\ast}(s)=U(1/s)$. Set
 
 ```math
 \begin{array}{c|ccc}
  & d_0 & k & \ell\\ \hline
-\text{mixed}&4&\lfloor h/7\rfloor&1\\
+\text{mixed}&4&\lfloor h/7\rfloor&1\\[0pt]
 \text{aligned}&3&\lfloor h/5\rfloor&2
 \end{array}
 \qquad r=h-k-1,\qquad H=h+k+r=2h-1.
@@ -63,23 +63,23 @@ We claim there exist integer Laurent polynomials $A,P,Q,T$ with exponents in $[-
 
 ```math
 \begin{gathered}
-0\ne A=A^*,\quad \mathrm{supp}(A)\subseteq[-r,r],\qquad
-\mathrm{supp}(P)\subseteq[-r,h-k],\quad Q=P^*,\\
-R=(1-s)T=R^*,\qquad
+0\ne A=A^{\ast},\quad \mathrm{supp}(A)\subseteq[-r,r],\qquad
+\mathrm{supp}(P)\subseteq[-r,h-k],\quad Q=P^{\ast},\\[0pt]
+R=(1-s)T=R^{\ast},\qquad
 AF-P=O(s^{h+k+1}),\qquad AG-R=O(s^k).
 \end{gathered}
 ```
 
 Take $T=R=0$ in the aligned cases. The orders here are at zero.
 
-**Construction.** Before clearing denominators let $A$ have $n=r+1$ unknown integer coefficients, with opposite exponents using the same unknown. Denote coefficient extraction by $[i]$. Keep the terms of $AF$ through exponent $h-k$ as $P$. Require $[i](AF)=0$ for $h-k<i\le h+k$. In the mixed case form $R$ by reflecting the nonpositive terms of $AG$ to make a symmetric Laurent polynomial. Require $[i](AG)=[-i](AG)$ for $1\le i<k$ and impose the extra equation $R(1)=0$. This last condition allows division by $1-s$. The total number of equations is $m=3k$ in the mixed case and $m=2k$ otherwise. In both cases $n\ge2m$.
+**Construction.** Before clearing denominators let $A$ have $n=r+1$ unknown integer coefficients, with opposite exponents using the same unknown. Denote coefficient extraction by $[i]$. Keep the terms of $AF$ through exponent $h-k$ as $P$. Require $`[i](AF)=0`$ for $h-k<i\le h+k$. In the mixed case form $R$ by reflecting the nonpositive terms of $AG$ to make a symmetric Laurent polynomial. Require $`[i](AG)=[-i](AG)`$ for $1\le i<k$ and impose the extra equation $R(1)=0$. This last condition allows division by $1-s$. The total number of equations is $m=3k$ in the mixed case and $m=2k$ otherwise. In both cases $n\ge2m$.
 
 **Sizes.** Use $b=4^H$ for light corners and $b=1$ otherwise. Through degree $H$, the coefficients of $bF,bG$ are integers of absolute value at most $8\cdot6^H$. For the mixed case $1/F$ has integer coefficients by expansion of $((1-s)^2-4s)^{-1/2}$. Its degree-$i$ coefficient is at most $6^i$ by factoring the quadratic using $3\pm\sqrt8$ and bounding both factors coefficientwise by $(1-6s)^{-1/2}$. Multiply by $f$ or $6(1-s)$. The other bounds follow from the binomial series and $4^i\binom{\pm1/2}{i}\in\mathbf Z$.
 
 Each equation multiplied by $b$ has coefficient one-norm at most $32h^2 6^H$. For the last equation this counts fewer than $2h$ coefficients of $AG$, each using fewer than $2h$ terms. Put $L=2^{\lfloor11h/2\rfloor}$. We have
 
 ```math
-128h^3 6^{2h-1}<L\qquad(h\ge101).
+128h^3 6^{2h-1}\lt L\qquad(h\ge101).
 ```
 
 It suffices to check $101,102$ and compare growth over two steps. Each row therefore takes fewer than $(L+1)^2$ values on the integer box $[0,L]^n$. Two box points have the same image. Use their difference and multiply each of $A,P,Q,R$ by $b$. These polynomials are integral, as is $T=R/(1-s)$. Each coefficient before division has size at most $16hL6^H$, including those of $A$. Division uses partial sums, so the one-norm of any of the required polynomials is at most $64h^3L6^H<2^{11h}$.
@@ -89,7 +89,7 @@ It suffices to check $101,102$ and compare growth over two steps. Each row there
 Use the following lists, omitting their fourth entries in the aligned cases.
 
 ```math
-U=(A,P,Q,T),\qquad V=(1,F,F^*,1/F).
+U=(A,P,Q,T),\qquad V=(1,F,F^{\ast},1/F).
 ```
 
 Define $B=4f(s)/s$ in the mixed case and $B=4f(s)f(1/s)$ otherwise. It has poles of order $\ell$ at zero and infinity. For $j\ge0$ take the row with entries
@@ -105,7 +105,7 @@ The ratios use formal expansions at $t=0$ with constant term 1. Every entry is a
 \lVert U_{i,j}\rVert_1\le2^{12h+24j}.
 ```
 
-Here are details for both assertions. Each nonconstant ratio has the form $(1+\delta/f_0)^{\pm1/2}$ with $f_0=f$ or $f^*$ and $\delta=f_0(s(1+t))-f_0(s)$. The quotient $B/(4f_0)$ is integral Laurent, since $f^*=f/s^2$ in the mixed case. At most $j$ binomial factors are needed, so $B^j$ clears all denominators. For sizes, sum coefficient one-norms in $s$ with weights $2^{-a}$ for degree $a$ in $t$. This submultiplicative norm is at most $2^h\lVert U_i\rVert_1$ for $U_i(s(1+t))$, and at most $40$ for $\delta$ because $\lVert f_0\rVert_1\le8$ and its exponents have magnitude at most two. For each binomial term of index $a\le j$ we have $\lVert B^j/f_0^a\rVert_1\le4^j 8^{2j}$. The extraction costs at most $2^j$. Thus the remaining factor is at most $(j+1)2^j4^j8^{2j}40^j\le2^{24j}$.
+Here are details for both assertions. Each nonconstant ratio has the form $(1+\delta/f_0)^{\pm1/2}$ with $f_0=f$ or $f^{\ast}$ and $\delta=f_0(s(1+t))-f_0(s)$. The quotient $B/(4f_0)$ is integral Laurent, since $f^{\ast}=f/s^2$ in the mixed case. At most $j$ binomial factors are needed, so $B^j$ clears all denominators. For sizes, sum coefficient one-norms in $s$ with weights $2^{-a}$ for degree $a$ in $t$. This submultiplicative norm is at most $2^h\lVert U_i\rVert_1$ for $U_i(s(1+t))$, and at most $40$ for $\delta$ because $\lVert f_0\rVert_1\le8$ and its exponents have magnitude at most two. For each binomial term of index $a\le j$ we have $\lVert B^j/f_0^a\rVert_1\le4^j 8^{2j}$. The extraction costs at most $2^j$. Thus the remaining factor is at most $(j+1)2^j4^j8^{2j}40^j\le2^{24j}$.
 
 Suppose now that $D^g\ge2^{600}$. Set
 
@@ -141,7 +141,7 @@ Consequently the four possible errors, in units of $d$, have valuations at least
 (h+k+1)g-N,\qquad kg,\qquad N-g-rg,\qquad N-(h-k)g.
 ```
 
-Each is at least $kg$. At the conjugate place use the expansion at infinity and interchange $P,Q$. For the fourth entry the required approximating factor is $G(1/s)/(1-s)=-6/(sF^*(s))$. Its square is $36/f(s)$, so the formal ratio in the row is exactly the same as for $1/F$. Division of the error by $1-s$ gains one order at infinity, which is returned on multiplying back. The substitution sends $1/s$ to $(1/s)/(1+t)$ and again preserves orders. Restoring $B^j$ loses at most $\ell jg$ in units of $d$ at either place. This proves the claim, as all other finite places see integral terms.
+Each is at least $kg$. At the conjugate place use the expansion at infinity and interchange $P,Q$. For the fourth entry the required approximating factor is $G(1/s)/(1-s)=-6/(sF^{\ast}(s))$. Its square is $36/f(s)$, so the formal ratio in the row is exactly the same as for $1/F$. Division of the error by $1-s$ gains one order at infinity, which is returned on multiplying back. The substitution sends $1/s$ to $(1/s)/(1+t)$ and again preserves orders. Restoring $B^j$ loses at most $\ell jg$ in units of $d$ at either place. This proves the claim, as all other finite places see integral terms.
 
 At the complex place $|E_j|\le14\cdot2^{12h+24j}<D^{g(k-\ell j)}$. The quotient of $E_j$ by that power of $D$ is a Gaussian integer of modulus less than one. Thus **all the rows through $J$ annihilate $c$ at $s_0$**.
 
@@ -153,7 +153,7 @@ Work with analytic germs near $s_0$, choosing local branches of the $V_i$. These
 Y=\sum_i c_i V_i(s_0)Y_i
 ```
 
-has order at least $J+1$ at $s_0$, by Taylor expansion. **This is a nonzero function.** The first summand is $WA$, nonzero and rational in $s$. Every other summand has trace zero to $\mathbf C(s)$ from the field generated by $F,F^*$. Indeed each is a rational multiple of a square root of a nonsquare, since the defining quadratics have simple roots. This works also when the two radicals generate the same quadratic extension.
+has order at least $J+1$ at $s_0$, by Taylor expansion. **This is a nonzero function.** The first summand is $WA$, nonzero and rational in $s$. Every other summand has trace zero to $\mathbf C(s)$ from the field generated by $F,F^{\ast}$. Indeed each is a rational multiple of a square root of a nonsquare, since the defining quadratics have simple roots. This works also when the two radicals generate the same quadratic extension.
 
 Choose any basis among the $Y_i$ for their span over $\mathbf C$, of size $d_1\le d_0$. Take the determinant $\mathcal D(s)$ of the corresponding columns of the first $d_1$ rows, starting at $j=0$. It is a nonzero integer Laurent polynomial. To see this, factor $V_i(s)$ from each column and $B(s)^js^j/j!$ from row $j$. What remains is the Wronskian of the basis. Independent analytic germs have nonzero Wronskian, as is seen by taking constant linear combinations with distinct initial orders and using the Vandermonde determinant on those orders.
 
@@ -180,7 +180,7 @@ For fixed $s=s_0$ the equation $(XW)^2=P_s(X)$ is a quartic. In descending power
 
 ```math
 \begin{array}{c|ccccc}
-\text{mixed} & f(s)&12(1-s)&24-6(s+s^{-1})&12(1-s^{-1})&f(1/s)\\
+\text{mixed} & f(s)&12(1-s)&24-6(s+s^{-1})&12(1-s^{-1})&f(1/s)\\[0pt]
 \text{aligned} & f(s)&0&6&0&f(1/s).
 \end{array}
 ```
