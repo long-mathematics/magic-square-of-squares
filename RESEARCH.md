@@ -75,6 +75,8 @@ A square on any fixed nondegenerate slope would produce [312 independent rationa
 
 ## Sign directions
 
+**[The eight progressions force a positive quartic product.](notes/eight-progressions.md)** Let $C,D$ be the gcds of the two opposite root pairs at offsets $a+b,a-b$. Among primes occurring to odd exponent in $CD$, an even number have 2 as a quadratic but not a fourth-power residue. This resolves the sign left open by the four central progressions. Each center prime congruent to 5 modulo 8 also forces a quadratic nonresidue among the prime factors of the four outer gcds.
+
 **[At least three sign directions of the same parity are necessary.](notes/balanced-directions.md)** Complete the exceptional coordinate of each Gaussian valuation row in both ways, identifying opposite sign vectors. If at most two directions of each parity occur, two products must be integers. A check modulo 16 rules out the remaining independent cases. This applies also in rank four. Four independent directions of a single parity are still possible in this test.
 
 ## Rank three
@@ -106,6 +108,8 @@ A square on any fixed nondegenerate slope would produce [312 independent rationa
 **Open cases.** A rank-three solution would require a prime power with an intermediate exponent $0<|n_{pj}|<k$. The first remaining lists of normalized widths sum to six, including $(3,2,1)$ and $(2,2,2)$ on three primes. Rank four remains a separate problem. The [rational-point record](notes/rational-points.md) distinguishes the complete genus-three computation from the more general question of enumerating every genus-two point.
 
 ## Three further routes toward nonexistence
+
+**[Covers of the smooth locus.](notes/progression-covers.md)** Deleting just the 256 nodes gives a complex surface with fundamental group $(\mathbf Z/2\mathbf Z)^7$ by our calculation. The eight progression gcds determine the seven double-cover tests at a primitive square. Every smooth projective compactification of such a finite cover has irregularity zero. Further covers can be studied after deleting more of the boundary.
 
 | Direction | What the current argument establishes | What remains |
 |---|---|---|

@@ -1,5 +1,7 @@
 # Quartic characters and powers of two in the four opposite pairs
 
+> **12 December 2026.** The [eight-progression argument](eight-progressions.md) now forces the quartic product in Section 1 to equal $+1$ in every case. It also gives a character test at every center prime.
+
 **Research note · 8 December 2026.** The four pairs in a primitive magic square cannot choose their common divisors independently. We derive two restrictions. A quartic character test couples different odd primes in the center. A calculation modulo powers of two forces some of those primes into a corner pair. Together with the [second-difference bound](prime-bounds.md), the latter excludes infinite families of centers.
 
 ## Setup
