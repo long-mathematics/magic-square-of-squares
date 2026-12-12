@@ -15,6 +15,8 @@ The existence question remains open. The sections below collect proposed proofs,
 
 ## Effective enumeration
 
+**[A sublinear search in the center bound](notes/two-factor-search.md).** We give a deterministic procedure listing all primitive solutions with center root at most $B$ in $B^{9/10}$ times a power of $\log B$ bit operations. If the roots in each opposite pair are coprime, the exponent is $3/4$. Two unknown circle variables leave at most eight isolated possibilities per tuple of known factors. The SageMath reference code tests this reduction at small bounds.
+
 **A numerical upper bound.** For the largest root $M$ in a primitive solution we propose $M\lt T_{10}(10^{17})$, where $T_i$ iterates $x\mapsto 2^x$ exactly $i$ times. A separate route using an additional announced statement gives six levels. Both are far above the reported search through center root $10^{15}$. [Argument and assumptions](notes/tower-bound.md) · [PDF](notes/tower-bound.pdf)
 
 The [exceptional-equations paper](paper/) gives a separate procedure that terminates in principle. One way to reach a practical decision is to find a low-degree equation proved to vanish on all rational root points and nonzero in the coordinate ring. Passing the [algebraic tests](notes/effective-enumeration.md#reproduction) alone cannot certify this.
