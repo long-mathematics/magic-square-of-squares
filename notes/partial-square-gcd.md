@@ -20,7 +20,7 @@ $$
 z_j=(x_{+j}+x_{-j})/2+i(x_{+j}-x_{-j})/2 .
 $$
 
-Here $i$ is the imaginary unit. We have $N(z_j)=e^2$ and $\operatorname{Im}(z_j^2)=j$. Define two rational points on the unit circle by
+Here $i$ is the imaginary unit. We have $N(z_j)=e^2$ and $\mathrm{Im}(z_j^2)=j$. Define two rational points on the unit circle by
 
 $$
 Z=r+i s=\frac{z_c z_d}{e^2},\qquad
