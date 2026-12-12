@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{link}{HTML}{12596B}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Exceptional equations and effective enumeration for magic squares of squares},
+pdfauthor={Christopher D. Long}]{hyperref}
+\usepackage{bookmark,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{link}MAGIC SQUARES OF SQUARES}
+\fancyhead[R]{\small\sffamily\color{link}Christopher D. Long}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\J}{\mathcal J}
+\newcommand{\U}{\mathcal U}
+\newcommand{\R}{\mathcal R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\oaibase}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/}
+\newcommand{\repobase}{https://github.com/long-mathematics/magic-square-of-squares/blob/394149dbfddcf76944da6e158188568cc4f84f05/}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\color{link}Exceptional equations and effective enumeration\\ for magic squares of squares}
+\author{Christopher D. Long\\[3pt]\small\href{https://orcid.org/0009-0002-7614-381X}{ORCID 0009-0002-7614-381X}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study equations containing the rational points of the surface of
+$3\times3$ magic squares of squares. On the chart with central root one,
+the least degree of a nontrivial such equation is $4+4\delta$, where
+$\delta$ is the least weighted degree of a relation on two invariants of
+the distinct squares. We prove this identity without a finiteness
+assumption, allowing infinite degree. We also give a conditional algorithm
+to list the distinct squares with nonzero center over any given number
+field, up to common square scaling. Assuming the prescribed-constant
+form of effective Vojta stated by OpenAI and Carlson's curve
+classification, one surface equation and finitely many curve equations
+suffice. The same calls work simultaneously under bounds on the degree
+and root discriminant of the field of the normalized roots. We give
+explicit data for the surface call. No output equation is known to us
+for this call, and existence over the rationals remains open.
+
+\smallskip
+\noindent\textit{MSC 2020.} 11D45, 14G05, 11G50, 14Q10.
+\end{abstract}
+
+\section{Two questions about exceptional equations}
+
+Can a $3\times3$ grid of nine distinct positive integer squares have
+the same sum on its three rows, three columns and both diagonals?
+If the sum is $M$, adding the four lines through the center gives
+$4M=3M+3E$, where $E$ is the central entry. Thus $M=3E$.
+Opposite entries therefore sum to $2E$. Writing the upper corners as
+$E+A$ and $E+B$ determines the grid
+\begin{equation}\label{grid}
+\begin{pmatrix}
+E+A&E-A-B&E+B\\
+E-A+B&E&E+A-B\\
+E-B&E+A+B&E-A
+\end{pmatrix}.
+\end{equation}
+A rational example with distinct nonzero entries gives an integer example by clearing root
+denominators. Dividing the roots by their common gcd gives a primitive
+example. Conversely an integer example gives a rational one.
+
+Let $L=\{-1,0,1\}^2$, $o=(0,0)$ and $L^*=L\setminus\{o\}$.
+On the chart $E=1$ choose central root 1. The other eight roots satisfy
+\begin{equation}\label{cells}
+ z_{ij}^2=1+ia+jb,\quad (i,j)\in L^*,\qquad a=A/E,\quad b=B/E.
+\end{equation}
+Here $a=z_{10}^2-1$ and $b=z_{01}^2-1$. Write $W$ for this affine
+surface in the eight root coordinates. An \emph{exceptional equation}
+over $\Q$ will mean a polynomial in these coordinates which vanishes
+at every point of $W(\Q)$ but is nonzero in $\Q[W]$. The repeated
+entries matter in this definition.
+
+How small can such an equation be? Put
+\[
+ s=a^2+b^2,\qquad p=a^2b^2,
+\]
+and let $\Sg$ consist of the pairs $(s,p)$ obtained from points of
+$W(\Q)$ with nine distinct entries. These pairs parametrize the
+grids up to the eight symmetries of the square, since $a^2,b^2$ are
+the roots of $T^2-sT+p$ and the grid symmetries act by all signed
+permutations of $a,b$. Give $s,p$ weights $1,2$, respectively. Let
+$\delta$ be the minimum weighted degree of a nonzero polynomial over
+$\Q$ vanishing on $\Sg$. Use $+\infty$ for an absent minimum.
+
+\begin{theorem}\label{minimum}
+The least total degree in the roots of an exceptional equation is
+$4+4\delta$. In particular, an exceptional equation of degree at most
+seven exists if and only if there is no distinct square over $\Q$.
+\end{theorem}
+
+The proof gives the entire filtered space of equations. It also explains
+why one low-degree coefficient of a large equation can suffice.
+The identity does not assert that a small equation can be found.
+
+Our second question is how to turn an algorithm producing an exceptional
+equation into an algorithm listing all solutions. Over a number field
+$K$, consider ordered grids of pairwise distinct elements of
+$\{x^2:x\in K\}$, with nonzero center, modulo multiplication by a common
+element of $K^{\times 2}$. An off-center zero is allowed. For a
+normalized grid define $F=\Q(z_{ij}:(i,j)\in L^*)$ in a fixed
+algebraic closure. The choices of signs do not affect $F$. The field
+generated by the entries alone can be smaller. Put
+$\rd(F)=|\disc F|^{1/[F:\Q]}$.
+
+\begin{theorem}\label{effective}
+Assume the prescribed-constant assertion of \cite[Theorem A]{OAI}
+and the classification in \cite[Theorem 1.1]{C}. Given positive
+integers $r,H$, one can list exactly the normalized distinct grids with
+nonzero center whose root fields satisfy
+\[
+ [F:\Q]\le r,\qquad \rd(F)\le H.
+\]
+The procedure uses one application of the first assertion on a surface
+over $\Q$ and finitely many applications on curves over $\Q$.
+Consequently there is a uniform algorithm taking a number field $K$
+as input and listing the square-scaling classes over $K$. Over
+$\Q$ this lists all primitive integer solutions.
+\end{theorem}
+
+\subsection*{Relation to earlier work}
+Bruin, Thomas and V\'arilly-Alvarado proved algebraic
+quasi-hyperbolicity of the magic-square surface \cite[Theorem 1.5]{BTV}.
+Auel and Singer described its canonical bundle and the zero-center
+section \cite[Lemma 1.1 and Propositions 3.3--3.4]{AS}. Carlson's
+classification, which includes the genus-zero result credited there
+to Dzoba, gives finiteness over $\Q$ under non-density
+\cite[Corollary 1.3]{C}. In particular, the qualitative conclusion is
+already a consequence of that work and the strong Bombieri--Lang
+statement in \cite[Theorem C]{OAI}.
+
+There is also an earlier route to conditional enumeration. The December 9
+research note \cite{Long} specializes the projective height statement
+announced by Alp\"oge and a collaborator \cite{Alp} to give a
+conditional finite search bound over $\Q$. The present argument uses
+a different input. The dimension descent in the discussion of
+\cite[Theorem B]{OAI} suggests applying Theorem A repeatedly. Here
+the known exceptional curves and the globally generated canonical
+bundles permit exact height presentations at both positive dimensions.
+This point matters because the discussion following Theorem C in
+\cite{OAI} explicitly leaves general effective finiteness on the
+geometric open unresolved. Our argument does not require computing
+that open in general.
+
+\section{The filtered ideal of rational points}\label{ideals}
+
+The affine ring has a presentation
+\[
+ \R=\Q[a,b,z_\ell\ (\ell\in L^*)]/
+ (z_{ij}^2-1-ia-jb:(i,j)\in L^*).
+\]
+Eliminating $a,b$ identifies it with $\Q[W]$. The monic relations
+give a free $\Q[a,b]$-basis $z_S=\prod_{\ell\in S}z_\ell$ indexed by
+$S\subseteq L^*$. Let $\F_d\R$ be the image of the polynomials of
+total root degree at most $d$. Let $\J$ be the ideal of functions
+vanishing on $W(\Q)$ and let $\cI$ be the ideal of $\Sg$ in $\Q[s,p]$.
+
+\begin{lemma}\label{sign}
+A function $f=\sum_S z_S f_S(a,b)$ belongs to $\J$ precisely when
+every $f_S$ is divisible by $ab$ and each $f_S/(ab)$ vanishes at all
+the coefficient pairs of distinct rational squares.
+\end{lemma}
+
+\begin{proof}
+No rational point on the chart has a zero root. Its opposite would
+have square 2. For any admissible pair, the $2^8$ independent sign
+choices therefore give $2^8$ points. Multiply the value of $f$ at each
+choice by the product of the chosen signs in $S$ and sum. The result
+is $2^8 z_S f_S(a,b)$ for the original roots. Thus vanishing of $f$
+is equivalent to simultaneous vanishing of every coefficient.
+
+On $a=0$ there are infinitely many admissible $b$, as one sees from
+\[
+ b=\frac{4t(1-t^2)}{(1+t^2)^2},\qquad
+ 1\pm b=\left(\frac{1-t^2\pm2t}{1+t^2}\right)^2,\quad t\in\Q .
+\]
+The same holds on $b=0$, so $ab$ divides every coefficient. Conversely
+all repeated rational grids lie on these axes. Indeed, off the axes a
+collision forces $a/b$ to be one of $\pm1,\pm2,\pm1/2$ by subtraction
+in \eqref{cells}. Up to signs and interchange the two steps
+are $c,c$ or $c,2c$ for some $c\ne0$. The five terms $1+kc$
+for $-2\le k\le2$ are therefore rational squares,
+contrary to Fermat's four squares theorem \cite{Fermat}. This proves
+both implications.
+\end{proof}
+
+\begin{proposition}\label{formula}
+Set $x=a^2$, $y=b^2$. Write $\cI_{\le m}$ for elements of weight
+at most $m$, including zero, with the space zero for $m<0$. Then
+\begin{equation}\label{direct}
+\J\cap\F_d\R=
+ \bigoplus_{\substack{S\subseteq L^*\\ i,j,k\in\{0,1\}}}
+ z_S\,ab\,a^i b^j x^k\,
+ \cI_{\le \lfloor(d-|S|-4-2i-2j-4k)/4\rfloor}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Separate a polynomial in $a,b$ into four parity classes over
+$\Q[x,y]$. In each class use $y=s-x$ and $x^2=sx-p$ to obtain
+$u(s,p)+xv(s,p)$. This representation is unique. Interchanging $x,y$
+in a zero expression gives $(x-y)v=0$ by subtraction, and $s,p$ are
+algebraically independent since $x,y$ are integral over $\Q[s,p]$.
+
+Apply this procedure to $f_S/(ab)$ in Lemma~\ref{sign}. All four sign
+choices of $a,b$ occur for a distinct grid, so each parity class
+vanishes separately. Its monomial factor is nonzero. Interchanging
+$a,b$ gives both $u+xv=0$ and $u+yv=0$ at the invariant pair. Since
+$x\ne y$, we get $u=v=0$ there. Conversely these vanishings suffice
+by the lemma. This proves the direct sum before imposing degrees.
+
+Reducing squares in a root polynomial of degree $d$ gives
+$|S|+2\deg f_S\le d$ for each nonzero coefficient. Division by $ab$
+removes four units of root degree. Separating parities and reducing
+$x^2$ preserve the grading in which $a,b$ cost two, $x,y,s$ cost
+four and $p$ costs eight. This gives exactly the indicated bounds.
+Conversely substituting the root expressions for $a,b$ in every
+summand respects these bounds. Thus no cancellation can lower the
+required filtration index.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{minimum}]
+A nonzero summand requires $d\ge4+4\delta$. For finite $\delta$ the
+function $ab\,g(s,p)$ attains the bound for any nonzero relation $g$
+of minimum weight. If there is no relation, \eqref{direct} gives
+$\J=0$. A nonzero constant is a relation precisely when $\Sg$ is
+empty.
+\end{proof}
+
+\begin{corollary}\label{small}
+If a nonzero coefficient $f_S$ of an exceptional equation has
+ordinary degree at most three in $(a,b)$, then $\Sg$ is empty. If
+its degree is at most five and $\Sg$ is nonempty, then all distinct
+grids have the same rational value of $s$.
+\end{corollary}
+\begin{proof}
+After division by $ab$, some nonzero $u$ or $v$ in the proof has
+weight at most $\lfloor(\deg f_S-2)/2\rfloor$. For weight at most
+one it is a linear combination of $1,s$.
+\end{proof}
+
+If $\Sg$ has $N<\infty$ elements, then for integers $m\ge0$ interpolation gives
+$\delta\le m$ whenever $\lfloor(m+2)^2/4\rfloor>N$, since the
+left side counts the monomials $s^i p^j$ with $i+2j\le m$.
+For example, a nonempty set on one line $s=c$ has $\delta=1$,
+irrespective of its size. The converse direction of
+Theorem~\ref{minimum} warns against assuming that finding a valid
+equation of degree at most seven is easier than the original question.
+
+\section{A common exceptional set over varying fields}
+
+We specify the external hypothesis used for the computation. For a
+smooth proper integral variety $T/\Q$ of positive dimension use empty
+boundary, with homogeneous contact test $1=0$ in a projective
+embedding when $T$ is projective. No place contributes to that test.
+For a line bundle generated by sections $s_0,\ldots,s_N$, use the
+absolute logarithmic height of the point $[s_0:\cdots:s_N]$.
+This is an allowed presentation in \cite[Theorem A]{OAI} by subtracting
+the height of the trivial bundle with generator 1.
+
+\begin{lemma}\label{cut}
+Assume \cite[Theorem A]{OAI}. Suppose $T/\Q$ is smooth, projective,
+integral and positive dimensional with big and globally generated
+canonical bundle $\omega_T$. Given the equations, generating sections
+and their presentations, one can compute a proper closed subset of $T$
+containing every algebraic point $P$ whose residue field $F=\Q(P)$
+has $[F:\Q]\le r$ and $\rd(F)\le H$.
+\end{lemma}
+
+\begin{proof}
+Use $\omega_T$ as the big error bundle as well. Give both occurrences
+the very same presentation, with height $h\ge0$. Choose
+$\varepsilon=1/2$ and prescribe the integer constant $C=-b_H$, where
+$b_H$ is the number of binary digits of the positive integer $H$.
+The cited theorem allows this choice at the expense of changing
+the exceptional set. At a point of the indicated degree outside the
+computed set it would give
+\[
+ \tfrac12 h(P)\le \frac{\log|\disc F|}{[F:\Q]}-b_H
+ \le\log H-b_H<0,
+\]
+since $H<2^{b_H}$ and $\log 2<1$. The second inequality uses the
+root discriminant bound. This is impossible.
+\end{proof}
+
+The precise presentations remove any unknown bounded term. The
+theorem requires integrality, but explicitly allows failure of
+geometric integrality. This permits the curve computations to stay
+over $\Q$.
+
+\subsection{The surface}
+In $\PP^8$ write $V$ for the projective root surface. Its six
+defining quadrics are
+\begin{equation}\label{quadrics}
+ z_{ij}^2=(1-i-j)z_o^2+i z_{10}^2+j z_{01}^2
+ \qquad ((i,j)\in L\setminus\{o,(1,0),(0,1)\}).
+\end{equation}
+It maps finitely to the plane of $[E:A:B]$ by the squared entries.
+The eight affine linear forms in \eqref{cells} are independent modulo
+squares in $\overline\Q(a,b)^\times$ by their orders on their
+respective lines. Thus the generic algebra of the free module
+in Section~\ref{ideals} is a field even after extending the constants
+to $\overline\Q$. This proves geometric integrality on the chart.
+The complement has dimension one by finiteness. The six quadrics
+have the expected codimension, so the complete intersection has no
+embedded components and is geometrically integral.
+
+Write $\rho:X\to V$ for the resolution by blowing up the nodes.
+For clarity, a cell line in the plane is given by $E+iA+jB=0$.
+At a geometric point take a nonzero root as unit. The nonvanishing
+roots amount locally to \'etale extensions. One or two vanishing
+forms are independent local parameters or part of such a system,
+so the cover is smooth there. Three vanish exactly at a concurrence
+corresponding to a collinear triple of labels. These are the three
+rows, three columns and two diagonals of the label array. No four
+are collinear. The three root coordinates satisfy a nondegenerate
+diagonal quadratic equation, since the dependency of their forms
+has all coefficients nonzero. This gives an ordinary double point
+at each of $2^5$ lifts of each concurrence. Thus there are 256 nodes.
+The resolution is crepant and adjunction gives
+\[
+ \omega_X\simeq \rho^*\OO_V(12-9)=\rho^*\OO_V(3)
+\]
+as in \cite[Lemma 1.1]{AS}. This bundle is big, and the nine cubics
+$z_\ell^3$ pulled back from $V$ generate it. Their height is three
+times the root height.
+
+Let $\U\subset X$ correspond to distinct entries with $z_o\ne0$.
+Every node has repeated zeros, so $\rho$ is an isomorphism over the distinct locus. The classification
+\cite[Theorem 1.1]{C} lists the geometric curves of genus at most one
+on $X$. The exceptional curves map to nodes, the 128 conics downstairs
+lie over $AB=0$, and the 16 genus-one curves lie over $E=0$.
+Consequently every geometric curve meeting $\U$ has geometric genus
+at least two.
+
+\subsection{The algorithm}
+\begin{proof}[Proof of Theorem~\ref{effective}]
+Apply Lemma~\ref{cut} to $X$ and retain the part of the resulting
+set in $\U$. Take its reduced closure in $X$ and decompose it over
+$\Q$. This discards components missing $\U$. The components have
+dimension at most one. Keep all isolated points and, separately, the
+singular locus of the reduced curve union. These are finite schemes.
+In particular this step includes intersections of different geometric
+components, even ones conjugate over $\Q$.
+
+For each integral curve component $C$ over $\Q$ take its projective
+normalization $\nu:\widetilde C\to C$. It is smooth over $\Q$.
+All geometric components of $C$ meet $\U$ by Galois transitivity.
+The base change of $\widetilde C$ to $\overline\Q$ is a disjoint
+union of smooth curves of genus at least two. On each, the canonical
+bundle has positive degree and is generated by sections. Indeed,
+Riemann--Roch \cite[Tag 0BS6]{Stacks} gives $h^0(\omega(-P))=g-1$ since $h^0(\OO(P))=1$
+for a point on a curve of positive genus. Formation of global
+sections commutes with field extension, and generation descends.
+Hence $\omega_{\widetilde C}$ is big and globally generated.
+
+Apply Lemma~\ref{cut} with the same $r,H$ to each $\widetilde C$.
+A proper closed subset of an integral projective curve is finite.
+Include the entire omitted chart complement if the output is given
+on one affine open. Map the finite sets back to $X$. Outside the
+singular locus already recorded the normalization is an isomorphism,
+so no degree or discriminant changes at the lifting step. Requiring
+a lift of a singular point with unchanged field would be unjustified.
+
+Here are details on effectivity of the auxiliary steps. Decomposition,
+saturation and elimination use polynomial ideal algorithms
+\cite{GTZ}. One can normalize on standard affine charts \cite{GLS}
+and glue in the common function field, since normalization commutes
+with localization. The normalization is finite over the projective
+curve. A sufficiently high power of the pullback of a very ample
+bundle embeds it. Enumerate finite tuples of sections for all powers in parallel
+on the finite affine cover, checking generation, separation of geometric points
+and injectivity on tangent spaces by polynomial calculations. For
+the last two tests one checks emptiness of the failure loci off the
+diagonal and in the projectivized tangent bundle, respectively.
+These tests suffice for a proper smooth curve \cite[Tag 0E8S]{Stacks}. Likewise enumerate
+finite tuples of local expressions in the modules of differentials,
+check equality on overlaps, and test generation by the vanishing of
+the cokernel on each chart. A generating tuple exists, so this search
+terminates. A principal affine open where one section generates
+gives coordinate expressions by dividing the others by it. The
+same chart can be shrunk to trivialize the embedding coordinates.
+All these tests take place over $\Q$.
+
+Reduce the resulting finite schemes, factor their coordinate algebras
+and recover all conjugates in $\overline\Q$. Retain only points in
+$\U$ satisfying the degree and root discriminant tests, the latter
+using $|\disc F|\le H^{[F:\Q]}$. Normalize the central root to one,
+square the coordinates and remove duplicates. In particular, the discriminant calculation is finite:
+for an order generated by an integral primitive element, its trace
+dual contains the ring of integers and the quotient by the order is
+finite. Testing integrality of coset representatives yields an
+integral basis by lattice arithmetic. This computes the asserted list.
+
+For a given number field $K$, choose $r=[K:\Q]$ and, for example,
+$H=|\disc K|$. For any subfield $F$ the discriminant tower identity \cite[Proposition 12.27]{Suth}
+\[
+ |\disc K|=|\disc F|^{[K:F]}
+             N_{F/\Q}(\mathfrak d_{K/F})
+\]
+gives $\rd(F)\le\rd(K)\le H$, where $\mathfrak d_{K/F}$ is the
+relative discriminant ideal. Find all embeddings of each output
+root field into $K$ by factoring a defining polynomial over $K$,
+and again remove duplicate grids. The root field in this test ensures that all entries have square
+roots in $K$. Division by the central entry is allowed because
+it is a nonzero square. It selects exactly one grid in each scaling
+class and uses no principal ideal hypothesis. Over $\Q$ clearing
+denominators and removing the common root gcd gives the unique
+positive primitive representative.
+\end{proof}
+
+\section{Explicit data for the surface calculation}
+
+Here we describe the finite request in the encoding of
+\cite{Solver}. Number the labels $0,\ldots,8$ in lexicographic order,
+so the central root has index 4. These single indices are distinct
+from the paired subscripts in \eqref{quadrics}. Use the identity
+modification of $X$, the primitive element $0$ of $\Q$ with minimal
+polynomial $T$, and one patch, given by the six quadrics and
+\begin{equation}\label{patch}
+ z_4=1,\qquad t z_0 z_8=1 .
+\end{equation}
+It contains the all-ones point and avoids every node since every
+collinear triple meets $\{0,4,8\}$. For $\Q$ it contains every point
+of $W(\Q)$. Over other fields, points with $z_0z_8=0$ must be kept
+in the exceptional set. Its contribution from outside the patch is
+cut out by $z_4 z_0 z_8=0$ on $X$. For example, $a=1/4$, $b=3/4$
+give the nine distinct entries $k/4$ for $0\le k\le8$, all squares
+over $\Q(\sqrt2,\sqrt3,\sqrt5,\sqrt7)$. This grid has $z_0=0$.
+The surface algorithm therefore includes the omitted locus.
+
+\subsection{A projective contact presentation}
+Although the boundary is empty, the homogeneous test in the
+specification asks for a closed embedding of $X$. The root map
+contracts the exceptional curves. Let $\mathcal H$ consist of the
+four-subsets of labels which meet every collinear triple, and put
+$m_H=\prod_{\ell\in H}z_\ell$ for $H\in\mathcal H$.
+There are 28 such subsets. The finite checks needed below can be
+reproduced by the following pseudocode, where the labels have their
+two integer coordinates.
+\begin{quote}\small\ttfamily
+T = all 3-subsets with determinant of rows (1,i,j) zero\\
+H = all 4-subsets meeting every member of T\\
+assert size(T) = 8 and size(H) = 28\\
+for each pair P: assert some h in H misses P\\
+for each t in T and i in t: assert some h in H meets t in \{i\}
+\end{quote}
+Away from the nodes at most two coordinates vanish, so the pair
+test excludes any further base points. At a node with vanishing
+triple $T$, the last test gives each of the three vanishing
+coordinates times a unit as a local generator. Every quartic in the
+list belongs to their ideal, which is the maximal ideal by the local
+node description. Thus the base ideal sheaf defines precisely the
+reduced node scheme. The graph closure of the quartic map is its
+blowup, by the Rees algebra description of a blowup \cite[Tag 01OF]{Stacks}. The graph in
+$\PP^8\times\PP^{27}$ followed by the Segre embedding gives a closed
+embedding of $X$ with 252 coordinates. On the chosen patch they
+are simply $z_k m_H$. Over a node the graph records a limiting direction even
+though all quartics vanish.
+
+Use these coordinates and the single constant polynomial 1 for the
+contact test, with no finite places omitted. Use the cubics and the
+one-element tuple $(1)$ for both height presentations, with parameters
+$r,1/2,-b_H$ from Lemma~\ref{cut}. For rational points these are
+$1,1/2,-1$. Only a constant number of section recipes is needed,
+independently of the field bounds.
+
+\subsection{From an output to invariant equations}
+The specified output is a polynomial $P(z,t)$ on the patch, with the
+complement also excluded. Write $m=\deg_t P$. On setting $z_4=1$,
+\[
+ f=(z_0z_8)^m P(z,1/(z_0z_8))
+\]
+is a root polynomial of degree at most $\deg P+2m$. It is nonzero
+in $\R$ by properness. Since every rational point of $W$ is in the patch
+and violates the height inequality, $f\in\J$. One can reduce its
+individual monomials by \eqref{cells} and collect them according to
+the parities of their eight root exponents. This computes the 256
+coefficients in Lemma~\ref{sign} without forming a product over the
+sign group. Each resulting invariant coefficient in \eqref{direct}
+is a necessary equation. If they leave curves in the invariant
+plane, lift them back to the root surface before using Carlson's
+theorem. A plane image may have smaller genus.
+
+The specification \cite{Solver} gives existence of a partial recursive
+function halting on valid inputs. The proof search described in
+\cite{OAI} has no stated running-time bound. Lean type-checked the
+rational input against the published definitions. A type check alone
+does not establish the semantic predicate for this variety.
+The argument for the encoding is given above. We have neither run the proof search nor obtained its output.
+
+\section{Why the center and field restrictions matter}
+
+The zero-center exception is essential. Auel and Singer
+\cite[Propositions 3.3--3.4]{AS} identify the elliptic components
+and prove infinitude over $\Q(\sqrt{-1},\sqrt d)$ for congruent
+numbers $d$. We give an elementary recurrence illustrating the
+phenomenon for $d=7$.
+
+Set $K=\Q(\sqrt{-1},\sqrt7)$, $E=0$, $A=1$, $B=u$.
+The entries are $0,\pm1,\pm u,\pm(1+u),\pm(1-u)$. At $u=9/16$
+all are squares in $K$ since $1+u=25/16$ and $1-u=7/16$.
+Replace $u$ successively by
+\[
+ u'=\frac{4u(1-u^2)}{(1+u^2)^2}.
+\]
+If $u,1+u,1-u$ are squares, so is $u'$, and
+\[
+ 1\pm u'=\left(\frac{1-u^2\pm 2u}{1+u^2}\right)^2.
+\]
+Starting at $v_2(u)=-4$, the next valuation is $6$, and each
+subsequent step adds two. In particular the rational parameters
+avoid $0,\pm1,\pm2,\pm1/2$, precisely the finite collision values.
+They give infinitely many distinct normalized ordered grids.
+When $K$ has a real embedding, a zero center instead forces every
+entry to vanish by the opposite-pair equations.
+
+Finally the degree bound alone cannot replace both bounds in
+Theorem~\ref{effective}. Choose $a,b$ independently by the rational
+parametrization of Lemma~\ref{sign} in a small positive real interval.
+Choose them off the finitely many lines giving collisions. The four
+roots of $1\pm a,1\pm b$ are rational. The other four square roots
+of $1\pm a\pm b$ generate totally real extensions of degree at most
+16. These give infinitely many grids, even a Zariski dense set in
+the parameter plane. A stronger degree-eight construction appears
+in \cite{Orb}. Thus our common exceptional-set assertion genuinely
+uses arithmetic information beyond degree.
+
+\section*{Scope and provenance}
+The first theorem follows from an identity of filtered polynomial spaces. The
+second is conditional on the two cited recent preprints. Neither the
+existence of a distinct rational grid nor its impossibility follows
+from the calculations reported here. The accompanying
+\href{https://github.com/long-mathematics/magic-square-of-squares}{research repository}
+contains the input generator and checks on synthetic equations.
+The author directed the research and reports partial human understanding,
+covering the statements and results. OpenAI Codex generated most of the text
+and assisted with mathematical arguments, code, literature checks
+and preparation of the manuscript. No full human verification of
+the proofs or formal verification of this paper is claimed.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{Alp}
+L. Alp\"oge and an anonymous collaborator,
+\href{https://alpo.ge/statements_only.tar.gz}{\emph{Lean statements of announced results}},
+December 2026, file \code{BombieriLangHeights.lean},
+\code{Arithmetic.ProjectiveHeights.Special}. Statements only.
+
+\bibitem{AS}
+A. Auel and B. Singer,
+\emph{The algebraic geometry of $3$-by-$3$ magic squares of squares},
+\href{https://arxiv.org/abs/2609.09351v1}{arXiv:2609.09351v1} (2026).
+
+\bibitem{BTV}
+N. Bruin, J. Thomas and A. V\'arilly-Alvarado,
+\emph{Explicit computation of symmetric differentials and its application to
+quasi-hyperbolicity}, \href{https://arxiv.org/abs/1912.08908v3}{arXiv:1912.08908v3} (2021).
+
+\bibitem{C}
+D. Carlson,
+\emph{Curves of genus at most one on the surface of $3\times3$ magic
+squares of squares},
+\href{https://aixiv.online/abs/2612.02329v2}{aiXiv:2612.02329v2}, December 7, 2026.
+
+\bibitem{GTZ}
+P. Gianni, B. Trager and G. Zacharias,
+\href{https://doi.org/10.1016/S0747-7171(88)80040-3}{\emph{Gr\"obner bases and primary decomposition of polynomial ideals}},
+J. Symbolic Comput. \textbf{6} (1988), 149--167.
+
+\bibitem{GLS}
+G.-M. Greuel, S. Laplagne and F. Seelisch,
+\href{https://doi.org/10.1016/j.jsc.2010.04.002}{\emph{Normalization of rings}},
+J. Symbolic Comput. \textbf{45} (2010), 887--901.
+
+\bibitem{Long}
+C. D. Long, \href{\repobase notes/conditional-height.md}{\emph{A conditional upper bound for the largest root}},
+research note, December 9, 2026, repository revision \code{394149d}.
+
+\bibitem{Orb}
+C. D. Long, \href{\repobase notes/orbifold-and-bounded-degree.md}{\emph{The nine-line orbifold and the role of the ground field}},
+research note, December 2026, repository revision \code{394149d}.
+
+\bibitem{OAI}
+OpenAI, \href{\oaibase preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+OpenAI Math Release, December 11, 2026 edition, Theorems A--C.
+Repository revision \code{0a7d702ba}.
+
+\bibitem{Solver}
+OpenAI, \href{\oaibase lean/ComparatorChallenges/EffectiveVojta.lean}{\emph{Effective truncated height inequalities in bounded degree}},
+Lean specification, and \href{\oaibase lean/OAI/NumberTheory/EffectiveVojta/SolverTheorems.lean}{solution module},
+\code{Solvers.prescribed\_correct}, OpenAI Math Release,
+revision \code{0a7d702ba}, December 2026.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+Tags \href{https://stacks.math.columbia.edu/tag/0BS6}{0BS6},
+\href{https://stacks.math.columbia.edu/tag/0E8S}{0E8S} and
+\href{https://stacks.math.columbia.edu/tag/01OF}{01OF}.
+
+\bibitem{Suth}
+A. Sutherland, \href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes12.pdf}{\emph{The different and the discriminant}},
+MIT 18.785, Number Theory I, Fall 2019, Lecture 12, Proposition 12.27.
+
+\bibitem{Fermat}
+A. van der Poorten, \emph{Fermat's four squares theorem},
+\href{https://arxiv.org/abs/0712.3850v1}{arXiv:0712.3850v1} (2007).
+\end{thebibliography}
+\end{document}
