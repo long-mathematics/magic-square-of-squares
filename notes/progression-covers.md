@@ -2,7 +2,7 @@
 
 **12 December 2026 · Proposed proof with a finite calculation, AI-assisted and unrefereed.** [Research guide](../RESEARCH.md) · [Coset enumeration](../code/check_progression_covers.py) · [Arithmetic restrictions](eight-progressions.md)
 
-Let $X$ be the projective surface of roots $x_{ij}$ of the nine entries $E+ia+jb$, with $i,j\in\{-1,0,1\}$. Its smooth locus $X^{\rm sm}$ is obtained by deleting just the 256 nodes. It includes smooth points with repeated entries. This distinction is important when applying the result to descent.
+Let $X$ be the projective surface of roots $x_{ij}$ of the nine entries $E+ia+jb$, with $i,j\in\lbrace -1,0,1\rbrace$. Its smooth locus $X^{\rm sm}$ is obtained by deleting just the 256 nodes. It includes smooth points with repeated entries. This distinction is important when applying the result to descent.
 
 **Theorem.** Over the complex numbers,
 

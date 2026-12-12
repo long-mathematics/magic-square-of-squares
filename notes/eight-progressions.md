@@ -14,7 +14,7 @@ This removes the remaining exception in the [four-pair test](quartic-reciprocity
 
 ## The squareclass of a triple
 
-Write the entries in their coefficient grid as $x_{ij}^2=E+ia+jb$ for $i,j\in\{-1,0,1\}$ and $E=e^2$. All roots are odd, and we choose each signed root congruent to 1 modulo 4. The central root $e$ is positive since its prime divisors are $1\bmod 4$ by the [opposite-pair calculation](gaussian-descent.md#2-the-gaussian-encoding). For the eight lines of three cells in this grid use the following notation for the positive gcds of the three roots.
+Write the entries in their coefficient grid as $x_{ij}^2=E+ia+jb$ for $i,j\in\lbrace -1,0,1\rbrace$ and $E=e^2$. All roots are odd, and we choose each signed root congruent to 1 modulo 4. The central root $e$ is positive since its prime divisors are $1\bmod 4$ by the [opposite-pair calculation](gaussian-descent.md#2-the-gaussian-encoding). For the eight lines of three cells in this grid use the following notation for the positive gcds of the three roots.
 
 | Gcd | Cells | Difference of the squares |
 | --- | --- | --- |
