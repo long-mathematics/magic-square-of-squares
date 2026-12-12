@@ -47,6 +47,8 @@ BSD gives a simultaneous nonvanishing target for the elliptic and genus-two quot
 
 ## Counting possible solutions
 
+**[A diagonal test excludes a proportion tending to one of locally soluble edge ratios](notes/edge-density.md).** For the opposite-parity representative with both coordinates at most $B$, at most $B^2(\log B)^{-3+\sqrt6+o(1)}$ survive a linear system over $\mathbf F_2$ and the norm condition. This leaves a set of density zero among the locally soluble ratios, which could still contain exceptions. The [local classification and Gaussian argument](notes/edge-local-global.md) give an infinite family of failures of the Hasse principle for the genus-five and genus-49 curves, including the full system at $557:472$.
+
 * Averaged over positive squarefree step classes $d\le X$, the number of normalized completions per class tends to zero, even with both center and partner heights unrestricted. This follows from Smith's rank estimates, the rank-one obstruction and uniform Mordell–Lang. [Proof and the announced Goldfeld specialization](notes/heuristic-and-rank-statistics.md)
 * The number of primitive squares with center root at most $B$ is $O(\sqrt B)$ by the determinant method. Carlson's exclusion of rational quartics improves the bound to $O_\epsilon(B^{3/8+\epsilon})$. [Center-height proof](notes/center-height-determinant.md)
 * At a good prime the four corner tests pass with conditional probability $1/16+O(p^{-1/2})$. For first conic-parameter denominator at most $H$, at most $O(H^2(\log H)^K)$ ordered axial pairs pass even the corner-product test, with unrestricted second denominator and an absolute $K$. [Local sign counts, larger sieve and genus-two descent](notes/local-independence-sieve.md)
