@@ -16,7 +16,7 @@ For a projection to the line with degree $n$, the ratio $(2g-2)/n$ measures the 
 
 ## The differential map
 
-Use [Carlson’s paper, ``2–4](https://aixiv.online/pdf/2612.02329v2#page=4), specifically Computation 3.2, Proposition 4.11 and Theorem 1.1. See also the earlier [work on symmetric differentials by Bruin, Thomas and Várilly-Alvarado](https://arxiv.org/abs/1912.08908). The ingredients added here are a full Jacobian calculation, the count on a general line and a comparison with the sign orbit.
+Use [Carlson’s paper, Sections 2–4](https://aixiv.online/pdf/2612.02329v2#page=4), specifically Computation 3.2, Proposition 4.11 and Theorem 1.1. See also the earlier [work on symmetric differentials by Bruin, Thomas and Várilly-Alvarado](https://arxiv.org/abs/1912.08908). The ingredients added here are a full Jacobian calculation, the count on a general line and a comparison with the sign orbit.
 
 In the chart $x=(E-A)/B$, $y=(E+A)/B$ let $u=dy/dx$ denote slope, and put
 
