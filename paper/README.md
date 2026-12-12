@@ -2,7 +2,7 @@
 
 Christopher D. Long · 12 December 2026 · [PDF](exceptional-equations.pdf) · [Source](main.tex) · [Research note](../notes/effective-enumeration.md) · [Audit](../audits/exceptional-equations.md)
 
-Submitted to Hexagon on 12 December 2026 as `2612.01455v1`. The identifier was assigned on submission. The PDF here is the locally compiled manuscript.
+Published as a [Hexagon preprint](https://hexagonmath.org/2612.01455v1) on 12 December 2026. The [deposited source](https://hexagonmath.org/src/2612.01455v1) matches [main.tex](main.tex) byte for byte. The PDF here is the locally compiled manuscript.
 
 Theorem 1.1 gives the least degree of a nonzero relation on the rational root surface in terms of an invariant ideal. Theorem 1.2 is conditional on the prescribed-constant effective Vojta inequality and the classification of low-genus curves. It covers distinct grids with nonzero center over a specified number field. Neither theorem decides whether a distinct rational grid exists.
 

@@ -13,7 +13,7 @@ A square is primitive if its nine positive square roots have greatest common div
 ## Paper and main results
 
 [**Exceptional equations and effective enumeration for magic squares of squares**](paper/)<br>
-Christopher D. Long · Submitted to Hexagon as `2612.01455v1` · [PDF](paper/exceptional-equations.pdf) · [TeX](paper/main.tex) · [Audit](audits/exceptional-equations.md)
+Christopher D. Long · [Hexagon 2612.01455v1](https://hexagonmath.org/2612.01455v1) · [PDF](paper/exceptional-equations.pdf) · [TeX](paper/main.tex) · [Audit](audits/exceptional-equations.md)
 
 **Effective enumeration.** Carlson’s Corollary 1.3 already gives finiteness under a non-density hypothesis. Our Theorem 1.2 gives a terminating procedure to list every primitive integer solution. It also treats any given number field up to common square scaling, with nonzero center. We have prepared the [first input and verification code](notes/effective-enumeration.md). We have no certified output equation or practical running-time bound.
 
