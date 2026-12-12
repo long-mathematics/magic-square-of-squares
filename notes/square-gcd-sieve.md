@@ -8,7 +8,7 @@ $$
 e>10^{36}.
 $$
 
-This includes all eight gcds equal to one. It is exactly the case where the point with the chosen root signs lifts to the [joint cover](progression-covers.md#consequences-for-descent). A nonsquare gcd requires a different local calculation. No lower bound of this size for unrestricted squares is claimed here.
+This includes all eight gcds equal to one. It is exactly the case where the point with the chosen root signs lifts to the [joint cover](progression-covers.md#consequences-for-descent). A [second calculation](partial-square-gcd.md) gives $10^{26}$ when at least seven gcds are squares. No lower bound of this size for unrestricted squares is claimed here.
 
 ## From the two steps to a short vector
 
