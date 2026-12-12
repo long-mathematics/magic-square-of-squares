@@ -75,6 +75,8 @@ A square on any fixed nondegenerate slope would produce [312 independent rationa
 
 ## Sign directions
 
+**[A lower bound for the center in the square-gcd case.](notes/square-gcd-sieve.md)** If all eight progression gcds are perfect squares, the center root exceeds $10^{36}$. This includes all eight gcds equal to one. Factoring two Gaussian integers reduces the calculation to a search in two dimensions. The theorem leaves open the cases with a nonsquare gcd.
+
 **[The eight progressions force a positive quartic product.](notes/eight-progressions.md)** Let $C,D$ be the gcds of the two opposite root pairs at offsets $a+b,a-b$. Among primes occurring to odd exponent in $CD$, an even number have 2 as a quadratic but not a fourth-power residue. This resolves the sign left open by the four central progressions. Each center prime congruent to 5 modulo 8 also forces a quadratic nonresidue among the prime factors of the four outer gcds.
 
 **[At least three sign directions of the same parity are necessary.](notes/balanced-directions.md)** Complete the exceptional coordinate of each Gaussian valuation row in both ways, identifying opposite sign vectors. If at most two directions of each parity occur, two products must be integers. A check modulo 16 rules out the remaining independent cases. This applies also in rank four. Four independent directions of a single parity are still possible in this test.
