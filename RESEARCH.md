@@ -89,9 +89,10 @@ A square on any fixed nondegenerate slope would produce [312 independent rationa
 
 **[A restriction for arbitrary exponents](notes/three-prime-small-intermediate.md).** For $e=p^kqr$ with three distinct primes, an intermediate Gaussian exponent of magnitude $m$ must satisfy $m>k/3$. The same proof treats powers of the other two primes when their rows contain only endpoint entries.
 
-**[One nonfull row direction](notes/paired-intervals.md).** If all Gaussian rows with an exceptional entry coincide after normalization up to sign, rank three forces **every exceptional prime to occur to exponent at least 51** in $e$. For the [paired weights](notes/rank-three-one-direction.md) $M,M,N,N$ with $M<N$, the gap $g=N-M$ satisfies $101g\le N$ and $g^2<4N$. The computation uses 537 Laurent polynomials and leaves the range very close to equal weights open.
+**[Uniform effective bound for one exceptional direction](notes/paired-wronskian.md).** Suppose all nonfull Gaussian rows coincide after normalization up to sign and the rank is three. Then the gcd of the roots of the exceptional opposite pair is less than $2^{300}$. A simultaneous approximation and Wronskian reduce all the possible weights to finitely many quartic equations, giving a double exponential bound for the center root. This bound still lies far beyond direct search.
 
-* [Equal pairs of weights](notes/rank-three-pairs.md) give finiteness for each fixed ratio. For a single exceptional column there are [effectively finitely many possibilities away from ratio one](notes/rank-three-gap-extension.md), even with both weights varying.
+* Every exceptional prime must occur to exponent at least 51 in $e$. For the [paired weights](notes/rank-three-one-direction.md) $M,M,N,N$ with $M<N$, the gap $g=N-M$ satisfies $101g\le N$ and $g^2<4N$. [Interval calculation with 537 Laurent polynomials](notes/paired-intervals.md)
+* With [equal pairs of weights](notes/rank-three-pairs.md) there are only finitely many possibilities at each fixed ratio even if both heavy columns have exceptions. The uniform bound above needs a single exceptional column.
 * [Zero-coefficient relations](notes/rank-three-zero.md) exclude infinite families by denominator parity and elliptic descent.
 * [Local tests](notes/rank-three-local.md) handle unequal valuations and include a signed quartic obstruction independent of rank.
 
@@ -155,6 +156,7 @@ python3 code/magic_vojta.py
 python3 code/check_valuations.py
 python3 code/check_balanced_directions.py
 python3 code/check_paired_intervals.py
+python3 code/check_paired_wronskian.py
 python3 code/check_multipliers.py
 python3 code/check_mixed_descent.py
 python3 code/check_rank.py

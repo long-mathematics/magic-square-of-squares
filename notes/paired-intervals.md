@@ -10,7 +10,7 @@ N\ge101g,\qquad g^2<4N.
 
 In particular, if the Gaussian valuation matrix has rank three with just [one nonfull direction](rank-three-one-direction.md#2-rank-three-forces-paired-coefficients), **every prime with that direction occurs to exponent at least 51 in the center root**. Indeed the cited argument gives paired weights, forces $N\mid 2k$ at each such prime $p^k\parallel e$, and gives exceptional magnitude $k(1-2g/N)\ge99k/101$. With $N$ odd one even has $k\ge101$.
 
-This leaves weights arbitrarily close to equality. The argument does not cover exceptions in both heavy columns or give a general upper bound for the center.
+The [Wronskian argument](paired-wronskian.md) uses this estimate to bound the weights and center even near equality. Both arguments require that the exceptions occur in just one heavy column.
 
 ## 1. The square root to approximate
 
