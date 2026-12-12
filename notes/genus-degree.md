@@ -24,7 +24,7 @@ $$
 D=(x^3-x)(y^3-y)((x+y)^3-4(x+y)).
 $$
 
-Carlson gives nine regular symmetric differentials of order 24 on the resolution. They have local expressions $N_i(x,y,u)\,dx^{24}/D^{12}$, where $N_i$ has degree at most 78 in $(x,y)$ and at most 24 in $u$. These differentials are invariant under the group $K$ of order four changing the two signs of $A,B$. Let $\phi$ be the rational map from $\mathbf P^2\times\mathbf P^1$ to $\mathbf P^8$ given by the $N_i$ homogenized to bidegree $(78,24)$. On the affine slope chart it sends a point and a direction to the ratios of the nine differential values.
+Carlson gives nine regular symmetric differentials of order 24 on the resolution. They have local expressions $N_i(x,y,u) dx^{24}/D^{12}$, where $N_i$ has degree at most 78 in $(x,y)$ and at most 24 in $u$. These differentials are invariant under the group $K$ of order four changing the two signs of $A,B$. Let $\phi$ be the rational map from $\mathbf P^2\times\mathbf P^1$ to $\mathbf P^8$ given by the $N_i$ homogenized to bidegree $(78,24)$. On the affine slope chart it sends a point and a direction to the ratios of the nine differential values.
 
 By Carlson’s Theorem 1.1, $g\ge2$. If $d\le310$, then $e\le 2(2g-2)$ suffices for the claim. Indeed the cover of the normalization of $\Gamma$ on each component is Galois with elementary abelian 2-group, obtained by adjoining square roots of the cell ratios. Inertia orders divide two in characteristic zero. Hence $(2g-2)/e$ is a positive half-integer by Riemann–Hurwitz.
 
@@ -67,7 +67,7 @@ $$
 
 Start with the system of bidegree $(78,24)$ and self-intersection $3744$. At the intersection of $L$ with each of the nine cell lines, take the point of the slope fiber tangent to that cell line. In linear coordinates $t,s$ with cell line $t=0$, write the numerator in the direction coordinate $w=dt/ds$. These changes give units on the relevant local charts. Regularity on the double cover implies that the coefficient of $w^j$ has $t$-order at least $12-\lfloor j/2\rfloor$ by Carlson’s Proposition 3.1. Thus every term $t^i w^j$ satisfies $2i+j\ge24$. All sections vanish to order at least 12. In the blowup chart $t=wv$, after removing $w^{12}$ the terms have order at least $2i+j-12\ge12$ at $v=w=0$. Blow up this point too, removing another 12.
 
-At the point of $L$ at infinity put $t=1/x$, $s=y/x$. Then $s=s_0+s_1t$ on $L$ and $u=s-t\,ds/dt$. Let $N_i^h(t,s,u)=t^{78}N_i(1/t,s/t,u)$. Regularity at the general point of $t=0$ implies
+At the point of $L$ at infinity put $t=1/x$, $s=y/x$. Then $s=s_0+s_1t$ on $L$ and $u=s-t ds/dt$. Let $N_i^h(t,s,u)=t^{78}N_i(1/t,s/t,u)$. Regularity at the general point of $t=0$ implies
 
 $$
 t^{18}\mid N_i^h(t,s,s-tz)
