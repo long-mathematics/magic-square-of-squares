@@ -16,13 +16,25 @@ This leaves weights arbitrarily close to equality. The argument does not cover e
 
 We use the [two determinant tests](rank-three-pairs.md#1-two-determinant-tests), their [common choice of sign](rank-three-pairs.md#7-an-effective-procedure-for-a-single-exceptional-column) and the [earlier gap through 6/5](rank-three-gap-extension.md). Thus $N/g\ge6$. Write $q$ for the rational circle square in those tests, $z=\mathrm{Re}(q)$ and $D$ for the positive reduced denominator of $z$. We have $0<|z|<1$, and $D\ge25$ is an odd square supported on primes congruent to 1 modulo 4. In particular $q$ has infinite order.
 
-Order the pair cosines with the lighter pair first. Put $X=\sigma q^N$, $s=\rho q^{-g}$ with signs $\sigma,\rho$, and $2x=X+X^{-1}$, $2y=Xs+(Xs)^{-1}$. In the two aligned cases both signs can be taken positive. For the mixed case allow all four choices. There must be a rational $W$ with $|W|\le10$ satisfying one row of this table. It is twice the signed square root in the determinant test.
+Order the pair cosines with the lighter pair first. Put $X=\sigma q^N$, $s=\rho q^{-g}$ with signs $\sigma,\rho$, and $2x=X+X^{-1}$, $2y=Xs+(Xs)^{-1}$. In the two aligned cases both signs can be taken positive. For the mixed case allow all four choices. There must be a rational $W$ with $|W|\le10$ satisfying the corresponding equation below. It is twice the signed square root in the determinant test.
 
-| Placement of the light pair | $W^2$ | $F(s)^2$ | $G(s)$ |
-| --- | --- | --- | --- |
-| Mixed | $4(x^2-6xy+y^2+6x-6y+5)$ | $1-6s+s^2$ | $6(1-s)/F(s)$ |
-| Edges | $4(x^2+4y^2-1)$ | $1+4s^2$ | $0$ |
-| Corners | $4(4x^2+y^2-1)$ | $4+s^2$ | $0$ |
+**Mixed pair.** Here $F(s)^2=1-6s+s^2$ and $G(s)=6(1-s)/F(s)$.
+
+```math
+W^2=4(x^2-6xy+y^2+6x-6y+5).
+```
+
+**Light edges.** Here $F(s)^2=1+4s^2$ and $G(s)=0$.
+
+```math
+W^2=4(x^2+4y^2-1).
+```
+
+**Light corners.** Here $F(s)^2=4+s^2$ and $G(s)=0$.
+
+```math
+W^2=4(4x^2+y^2-1).
+```
 
 Use $F(0)>0$. For each $p^d\parallel D$, take the Gaussian place at which $q$ has valuation $-d$. The common-sign result allows **one global choice** of $W$ such that $W/X$ reduces to $F(0)$ at every such place. This step uses the single exceptional column. All other finite primes outside $D$ see integral $W$ by its square equation.
 
@@ -41,10 +53,11 @@ Fix $h=\lfloor N/g\rfloor$. We use a symmetric Laurent polynomial $A(s)=\sum_{i=
 Require the following cancellations.
 
 ```math
-\begin{aligned}
-[j](AF)&=0 &&(h-k<j\le h+k),\\
-[j](AG)&=[-j](AG) &&(1\le j<k).
-\end{aligned}
+[j](AF)=0 \qquad (h-k\lt j\le h+k),
+```
+
+```math
+[j](AG)=[-j](AG) \qquad (1\le j\lt k).
 ```
 
 Keep the terms of $AF$ through exponent $h-k$ as $P$. Form $R$ from the nonpositive powers of $AG$ by reflecting its strictly negative powers to positive powers as well. Check that $P,R$ have integral coefficients. Set
@@ -59,17 +72,17 @@ Then $AW-B$ is rational by conjugation. At a chosen place above $D$, the omitted
 AW-B\in D^{kg}\mathbf Z.
 ```
 
-With $\|\,\cdot\,\|_1$ denoting the coefficient one-norm, the checker verifies
+With $\lVert\cdot\rVert_1$ denoting the coefficient one-norm, the checker verifies
 
 ```math
-10\|A\|_1+2\|P\|_1+\|R\|_1<C^k,
+10\lVert A\rVert_1+2\lVert P\rVert_1+\lVert R\rVert_1\lt C^k,
 ```
 
 where $C=25^6$ for light corners and $C=25^4$ otherwise. Since $|X|=|s|=1$, if $D^g\ge C$ then $AW=B$ for every certified multiplier.
 
 ### Excluding equality
 
-Compute $H=A^2W^2-B^2$ as a Laurent polynomial in $X,s$ using the first table. A term $X^i s^j$ becomes $\sigma^i\rho^j q^{iN-jg}$. If the resulting polynomial is nonzero and vanishes at $q$, its leading coefficient is divisible by $D$. Indeed at each chosen place all other powers are separated from the highest by at least $d$ in valuation.
+Compute $H=A^2W^2-B^2$ as a Laurent polynomial in $X,s$ using the formulas in Section 1. A term $X^i s^j$ becomes $\sigma^i\rho^j q^{iN-jg}$. If the resulting polynomial is nonzero and vanishes at $q$, its leading coefficient is divisible by $D$. Indeed at each chosen place all other powers are separated from the highest by at least $d$ in valuation.
 
 Only $-2\le i\le2$ occurs. The ordering of the exponents can change only at fractions $N/g$ of reduced denominator at most four. The checker considers each such boundary in $[h,h+1)$ and a midpoint of each intervening interval. At a tie it combines coefficients before taking the leading term, using zero for an identically zero polynomial. For each placement and sign choice, the gcd across the certificates is nonzero and has no square divisor $p^2$ for any prime $p\equiv1\pmod4$. This contradicts divisibility by $D$.
 
@@ -98,10 +111,11 @@ where $c_*=6$ in the mixed case and zero otherwise. The $c_i$ are the coefficien
 If $\ell=0$ or $2\ell=L$, then $L\mid 2N$ and coprimality gives $g\le2$, so the claimed bound follows from $N\ge101g$. Otherwise put $u=\min(\ell,L-\ell)>0$ and
 
 ```math
-\begin{aligned}
-E&=W-c_*-\sum_{i=0}^{j}c_i(q^{N-iL}+q^{-N+iL}),\\
-E'&=E+c_jq^{-\ell}-c_{j+1}q^{\ell-L}.
-\end{aligned}
+E=W-c_*-\sum_{i=0}^{j}c_i(q^{N-iL}+q^{-N+iL}),
+```
+
+```math
+E'=E+c_jq^{-\ell}-c_{j+1}q^{\ell-L}.
 ```
 
 At the chosen places $E=O_p(u)$ and $E'=O_p(L)$. The second estimate follows because the next reflected term has exponent $-\ell-L$. The rational number $E$ and the Gaussian rational $E'$ cannot both vanish, since $q^{L-2\ell}$ is nonreal. Moreover $\overline{E'}=O_p(-(L-u))$. If $u\ge L/3$, take a nonzero member of $E,E'$. Its Gaussian norm has valuation at least $ud$.

@@ -34,7 +34,7 @@ $$
 T_L=\sum_i L_i U_i^{s_i}=\sum_i L_i U_i^{-s_i},
 $$
 
-since $\lambda\cdot d=0$. Global negation only changes the overall sign of $T_L$. We have $0<|T_L|<\|\lambda\|_1\le4$. The strict upper bound follows from $|R_i|<1$. For nonvanishing, a zero sum with three unit coefficients would give an equilateral triangle with rational coordinates, impossible by its area. With magnitudes $2,1,1$, equality in the triangle inequality would force equal absolute offsets.
+since $\lambda\cdot d=0$. Global negation only changes the overall sign of $T_L$. We have $0<|T_L|<\lVert\lambda\rVert_1\le4$. The strict upper bound follows from $|R_i|<1$. For nonvanishing, a zero sum with three unit coefficients would give an equilateral triangle with rational coordinates, impossible by its area. With magnitudes $2,1,1$, equality in the triangle inequality would force equal absolute offsets.
 
 Match the two positive-parity directions with the two negative-parity directions in either order to obtain $L,M$. We claim
 
