@@ -1,6 +1,6 @@
 # Verification record
 
-**8 December 2026.** The research notes contain the proofs and limitations. These checks target specific calculations and possible failure modes. They are not a formal verification of every paper.
+**Updated 12 December 2026.** The research notes contain the proofs and limitations. These checks target specific calculations and possible failure modes. They are not a formal verification of every paper.
 
 ## Arithmetic
 
@@ -12,6 +12,13 @@
 | [Surface counts](../code/audit_btva.py) | The local formulas agree through order 300. The script also verifies 256 nodes, the genus counts, all 69 joins of vertices and the stated Riemann–Roch bounds. |
 
 The first two programs use local or synthetic configurations rather than a known magic square of nine distinct squares.
+
+## Gaussian valuation checks added on 12 December
+
+* The [sign-direction checker](../code/check_balanced_directions.py) finds 12 dependent sets and 11 with a zero constant among the 36 balanced sets. All 192 primitive residue pairs modulo 16 fail at least one required congruence in each of the 13 remaining sets. The [proof](../notes/balanced-directions.md) handles intermediate entries by convex combinations.
+* The [paired-weight checker](../code/check_paired_intervals.py) verifies 537 multipliers, 6,840 leading coefficient tests and 287,850 small-denominator tests. The [proof](../notes/paired-intervals.md) explains the common-sign assumption and the interval coverage. The coefficients were found by lattice reduction. Neither the search nor a computer algebra system is needed to replay them.
+
+These two checks used standard Python 3.14. They leave the general existence question open.
 
 ## Geometry
 

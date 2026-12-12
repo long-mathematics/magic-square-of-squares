@@ -9,7 +9,7 @@ The existence question remains open. The sections below collect proposed proofs,
 | [Effective enumeration](#effective-enumeration) | The missing exceptional equation and how to test it |
 | [Rational points](#rational-points-and-the-general-conjectures) and [counts](#counting-possible-solutions) | Point counts on slope curves, general conjectures and density bounds |
 | [Polynomial obstruction](#a-polynomial-irreducibility-criterion) | A criterion for the remaining four entries to be squares |
-| [Elliptic curves](#elliptic-curves-and-2-adic-rank-obstructions) and [rank three](#rank-three) | Quotient tests, Gaussian valuations and outstanding exponent patterns |
+| [Elliptic curves](#elliptic-curves-and-2-adic-rank-obstructions), [sign directions](#sign-directions) and [rank three](#rank-three) | Quotient tests, Gaussian valuations and outstanding exponent patterns |
 | [Other approaches](#three-further-routes-toward-nonexistence) and [descent](#descent-and-transformations) | Restrictions on possible transformations and local arguments |
 | [Literature audits](#parallel-audits-of-the-literature) and [checks](#reproduce-the-checks) | Evidence, limitations and reproduction commands |
 
@@ -69,6 +69,10 @@ Of the 126 four-entry families, [only 22 can give rank zero for <i>v</i>&gt;16](
 
 A square on any fixed nondegenerate slope would produce [312 independent rational divisor classes](notes/slope-jacobian.md) on a Jacobian of dimension 321. The proof uses 2-adic logarithms of points forced by the same square. A separate [conditional height bound](notes/conditional-height.md) combines Alpöge’s announced special-set statement with Carlson’s curve classification to give a finite upper limit on the largest primitive root. Its size leaves the global existence question open.
 
+## Sign directions
+
+**[At least three sign directions of the same parity are necessary.](notes/balanced-directions.md)** Complete the exceptional coordinate of each Gaussian valuation row in both ways, identifying opposite sign vectors. If at most two directions of each parity occur, two products must be integers. A check modulo 16 rules out the remaining independent cases. This applies also in rank four. Four independent directions of a single parity are still possible in this test.
+
 ## Rank three
 
 **[Rank three requires at least six prime factors in the center root](notes/rank-three-five-factors.md).** For distinct primes, we propose proofs excluding $e=p^3qr$ and $e=p^2q^2r$ altogether, and forcing rank four for $e=p^2qrs$. The stronger bound obtained by dividing each Gaussian valuation row by its gcd covers infinitely many larger center roots. The same phase calculation also excludes every $e=p^4qr$. [Three-prime cubic case](notes/p3qr.md) · [Two repeated primes](notes/p2q2r.md) · [Four prime divisors](notes/rank-three-p2qrs.md) · [Projected phase certificates](notes/projected-phases.md)
@@ -77,9 +81,9 @@ A square on any fixed nondegenerate slope would produce [312 independent rationa
 
 **[A restriction for arbitrary exponents](notes/three-prime-small-intermediate.md).** For $e=p^kqr$ with three distinct primes, an intermediate Gaussian exponent of magnitude $m$ must satisfy $m>k/3$. The same proof treats powers of the other two primes when their rows contain only endpoint entries.
 
-**[One nonfull row direction](notes/rank-three-one-direction.md).** If all Gaussian rows with an exceptional entry coincide after normalization up to sign, rank three forces **every exceptional prime to occur to exponent at least 12** in $e$. The exceptional magnitude must exceed two thirds of the full exponent. The proof combines a two-group obstruction, the geometry of paired weights and a finite denominator calculation.
+**[One nonfull row direction](notes/paired-intervals.md).** If all Gaussian rows with an exceptional entry coincide after normalization up to sign, rank three forces **every exceptional prime to occur to exponent at least 51** in $e$. For the [paired weights](notes/rank-three-one-direction.md) $M,M,N,N$ with $M<N$, the gap $g=N-M$ satisfies $101g\le N$ and $g^2<4N$. The computation uses 537 Laurent polynomials and leaves the range very close to equal weights open.
 
-* [Equal pairs of weights](notes/rank-three-pairs.md) give finiteness for each fixed ratio. If all nonextreme entries occur in one column, the larger weight divided by the smaller is strictly below $6/5$, and there are [effectively finitely many possibilities away from ratio one](notes/rank-three-gap-extension.md), even with both weights varying.
+* [Equal pairs of weights](notes/rank-three-pairs.md) give finiteness for each fixed ratio. For a single exceptional column there are [effectively finitely many possibilities away from ratio one](notes/rank-three-gap-extension.md), even with both weights varying.
 * [Zero-coefficient relations](notes/rank-three-zero.md) exclude infinite families by denominator parity and elliptic descent.
 * [Local tests](notes/rank-three-local.md) handle unequal valuations and include a signed quartic obstruction independent of rank.
 
@@ -139,6 +143,8 @@ Run from the repository root with Python 3.10 or later, with assertions enabled.
 ~~~sh
 python3 code/magic_vojta.py
 python3 code/check_valuations.py
+python3 code/check_balanced_directions.py
+python3 code/check_paired_intervals.py
 python3 code/check_multipliers.py
 python3 code/check_mixed_descent.py
 python3 code/check_rank.py
