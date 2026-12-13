@@ -27,6 +27,6 @@ Christopher D. Long · [Hexagon 2612.01455v1](https://hexagonmath.org/2612.01455
 | [Explicit height estimates](notes/tower-bound.md) | A proposed bound for the largest root using ten iterated powers of two, still beyond feasible search. |
 | [Slopes through 330](notes/slope-bound-330.md) | All 33,104 admissible reduced slopes in this range are excluded at every center height. |
 | [Infinite families](notes/prime-slope-families.md) | Prime patterns give infinitely many excluded slopes, with a quantitative lower bound. |
-| [Counting primitive squares](notes/center-height-determinant.md) | The determinant method gives $O(\sqrt B)$ possibilities for center root at most $B$. |
+| [Bounded enumeration](notes/determinant-search.md) | Theoretical search in $O(B^{37/100})$ bit operations for center root at most $B$. The constants are too large for practical searches. |
 
 The [research guide](RESEARCH.md) covers open cases, descent attempts, literature audits and reproduction commands. This work is AI-assisted and has not been peer reviewed.
