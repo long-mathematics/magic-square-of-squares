@@ -95,6 +95,8 @@ A square on any fixed nondegenerate slope would produce [312 independent rationa
 
 ## Rank three
 
+**[An arithmetic progression of phases](notes/angular-progression.md).** The relation $(U_c/U_a)^\alpha(U_d/U_a)^\beta=1$ forces two distinct primes to occur to exponent at least 97 in the center root. For coprime signed coefficients, their difference is divisible by 64 and every prime factor of $\alpha\beta(\alpha+\beta)/2$ is $\pm1\bmod8$. The proof also gives exact valuations of the phase differences without assuming any relation.
+
 **[Rank three requires at least six prime factors in the center root](notes/rank-three-five-factors.md).** For distinct primes, we propose proofs excluding $e=p^3qr$ and $e=p^2q^2r$ altogether, and forcing rank four for $e=p^2qrs$. The stronger bound obtained by dividing each Gaussian valuation row by its gcd covers infinitely many larger center roots. The same phase calculation also excludes every $e=p^4qr$. [Three-prime cubic case](notes/p3qr.md) · [Two repeated primes](notes/p2q2r.md) · [Four prime divisors](notes/rank-three-p2qrs.md) · [Projected phase certificates](notes/projected-phases.md)
 
 **[Intermediate-exponent result](notes/rank-three-intermediate.md).** We propose a proof excluding every center root $e=p^2qr$ for distinct primes. This was the three-prime input to the six-factor bound above. The [independent audit](audits/schwarz-p2qr.md) reduces 134 weighted patterns to 16. Laurent polynomial identities, local congruences and elliptic descent exclude all 16, even for disjoint composite groups with those same row directions.
