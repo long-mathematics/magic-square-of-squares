@@ -27,7 +27,7 @@ z_j^2/E=\prod_{p\mid e}\Phi(\pi_p)^{n_{pj}},\qquad
 \Phi(\pi)=(\pi/\bar{\pi})^2,\qquad |n_{pj}|\le k.
 $$
 
-Indeed the exponents of $\pi_p,\bar{\pi}_p$ in $z_j$ are $k+n_{pj},k-n_{pj}$. Its real part is odd, so the remaining unit is a sign before squaring. The imaginary part of $z_j^2/E$ is $j/E$. In particular each edge is specified by an exponent vector. Distinct vectors up to negation give distinct absolute offsets. For equality the two rational phases, each with real part 1 modulo 4 at 2, would have to be equal or conjugate. Unique factorization then recovers the vectors up to negation.
+Indeed the exponents of $`\pi_p,\bar{\pi}_p`$ in $z_j$ are $`k+n_{pj},k-n_{pj}`$. Its real part is odd, so the remaining unit is a sign before squaring. The imaginary part of $z_j^2/E$ is $j/E$. In particular each edge is specified by an exponent vector. Distinct vectors up to negation give distinct absolute offsets. For equality the two rational phases, each with real part 1 modulo 4 at 2, would have to be equal or conjugate. Unique factorization then recovers the vectors up to negation.
 
 At most one of the four offsets is divisible by $p$, since any two would force all the roots to vanish modulo $p$. Divisibility is equivalent to $|n_{pj}|\lt k$. For each $p$ we therefore take
 
