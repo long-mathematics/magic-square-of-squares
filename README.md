@@ -23,6 +23,7 @@ Christopher D. Long · [Hexagon 2612.01455v1](https://hexagonmath.org/2612.01455
 
 | Scope | Result |
 | --- | --- |
+| [Unrestricted search](notes/edge-sieve.md) | The center root must exceed $2\cdot10^{15}$. A separate count checks the coverage of the computation. |
 | [Explicit height estimates](notes/tower-bound.md) | A proposed bound for the largest root using ten iterated powers of two, still beyond feasible search. |
 | [Slopes through 330](notes/slope-bound-330.md) | All 33,104 admissible reduced slopes in this range are excluded at every center height. |
 | [Infinite families](notes/prime-slope-families.md) | Prime patterns give infinitely many excluded slopes, with a quantitative lower bound. |

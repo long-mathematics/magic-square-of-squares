@@ -15,11 +15,13 @@ The existence question remains open. The sections below collect proposed proofs,
 
 ## Effective enumeration
 
+**[Unrestricted search](notes/edge-sieve.md) gives $e>2\cdot10^{15}$.** Generating the two edge offsets determines all four corners. No candidate survived all 32 prime tests. The exact count of 1,574,860,884,387,649 candidate pairs agrees with a separate calculation. Five smaller tests also gave identical survivor lists using integer arithmetic on the CPU. [Source and checks](code/edge_sieve/)
+
 **[Four coprime opposite pairs](notes/coprime-projection.md) force the center root to satisfy $e>10^{22}$.** Projecting away two Gaussian factors gives a stronger lower bound on the remaining factors, independent of the sizes of the two removed. The 64 parts of the computation agree with an independent count of 18,294,633,534 factor tuples. Primitivity alone only requires a common gcd of one across the entire grid.
 
 **[A sublinear search in the center bound](notes/two-factor-search.md).** We give a deterministic procedure listing all primitive solutions with center root at most $B$ in $B^{9/10}$ times a power of $\log B$ bit operations. If the roots in each opposite pair are coprime, the exponent is $3/4$. Two unknown circle variables leave at most eight isolated possibilities per tuple of known factors. The SageMath reference code tests this reduction at small bounds.
 
-**A numerical upper bound.** For the largest root $M$ in a primitive solution we propose $M\lt T_{10}(10^{17})$, where $T_i$ iterates $x\mapsto 2^x$ exactly $i$ times. A separate route using an additional announced statement gives six levels. Both are far above the reported search through center root $10^{15}$. [Argument and assumptions](notes/tower-bound.md) · [PDF](notes/tower-bound.pdf)
+**A numerical upper bound.** For the largest root $M$ in a primitive solution we propose $M\lt T_{10}(10^{17})$, where $T_i$ iterates $x\mapsto 2^x$ exactly $i$ times. A separate route using an additional announced statement gives six levels. Both are far above the range reached by exhaustive search. [Argument and assumptions](notes/tower-bound.md) · [PDF](notes/tower-bound.pdf)
 
 The [exceptional-equations paper](paper/) gives a separate procedure that terminates in principle. One way to reach a practical decision is to find a low-degree equation proved to vanish on all rational root points and nonzero in the coordinate ring. Passing the [algebraic tests](notes/effective-enumeration.md#reproduction) alone cannot certify this.
 
