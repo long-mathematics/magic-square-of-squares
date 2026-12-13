@@ -1,5 +1,7 @@
 # Counting primitive squares by the center root
 
+> **12 December update.** The [degree-ten exclusion](short-curves.md) gives a separate route to the stronger count below. A geometric curve of degree at most ten through a distinct rational square must have another Galois conjugate, so only intersections contribute. The argument for higher degrees is unchanged.
+
 Let $N(B)$ count primitive magic squares of nine distinct positive integer squares whose center is $e^2$ with $e\le B$. Fix the positions of the entries and take their positive roots. For $B\ge2$ we have
 
 $$
