@@ -21,9 +21,10 @@ Assume $L$ is nonsquare. We use $\chi_p$ for the Legendre symbol, $\mathrm{sf}$ 
 1. There is a squarefree $d\mid xy$ supported on odd primes congruent to $\pm1\bmod8$ with $\chi_p(d)=\chi_p(2)$ for $p\equiv1\bmod4$ dividing $m$, and $\chi_p(d)=1$ for $p\mid L$.
 2. Put $D=\mathrm{sf}(n/d)$. Some squarefree product $j$ of primes $1\bmod4$ dividing $mL$ makes the following positive integer $h$ pass the tests below.
 
+Let $\mathcal I_D$ consist of the primes $p\equiv3\bmod4$ for which $v_p(m)$ is odd and $\chi_p(D)=-1$. Then
+
 $$
-h=\gcd(x,D) j
-\prod_{\substack{p\mid m,\ p\equiv3\bmod4\\[0pt] v_p(m)\ \mathrm{odd},\ \chi_p(D)=-1}}p .
+h=\gcd(x,D) j \prod_{p\in\mathcal I_D}p .
 $$
 
 The tests on $h$ are
