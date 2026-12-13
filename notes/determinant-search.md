@@ -204,7 +204,7 @@ All size tests here can be made effective without an unspecified threshold in th
 
 * Compare the explicit constants in the lattice bounds with the corresponding positive powers of $B$ using integer powers to clear fractional exponents.
 * Compare the product of possible primes after dropping the largest with the bound on the input product, for instance $(2B)^{15}$ for nine roots, three signed gcds and three forms. For each $g$ also allow for clearing the derivative and the relevant minors. The recurrences use just powers of 2, the chosen partial derivative and the $\ell_{ij}$ in denominators. For any integer polynomial $Q$ used as a numerator or denominator one has
-  $|e^{2\deg Q}Q(a,b)|\le B^{2\deg Q}\|Q\|_1$.
+  $|e^{2\deg Q}Q(a,b)|\le B^{2\deg Q}\Vert Q\Vert_1$.
   Use the maximum of these bounds over the minors and charts, allowing for the product of the quantities to be kept nonzero. These are fixed-size calculations with $O(\log(2B))$-bit answers.
 * If any sufficient size test fails, use exhaustive search for that input. Only finitely many inputs can cause this, by the strict margins and the prime product estimate. No such fallback is needed merely because an individual prime or a particular class fails a reduction test.
 
