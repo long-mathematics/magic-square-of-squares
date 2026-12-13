@@ -15,7 +15,7 @@ The existence question remains open. The sections below collect proposed proofs,
 
 ## Effective enumeration
 
-**[Four coprime opposite pairs force $e>10^{22}$](notes/coprime-projection.md).** Here $e$ is the center root. Projecting away two Gaussian factors gives a stronger lower bound on the remaining factors, independent of the sizes of the two removed. The 64 parts of the computation agree with an independent count of 18,294,633,534 factor tuples. Primitivity alone only requires a common gcd of one across the entire grid.
+**[Four coprime opposite pairs](notes/coprime-projection.md) force the center root to satisfy $e>10^{22}$.** Projecting away two Gaussian factors gives a stronger lower bound on the remaining factors, independent of the sizes of the two removed. The 64 parts of the computation agree with an independent count of 18,294,633,534 factor tuples. Primitivity alone only requires a common gcd of one across the entire grid.
 
 **[A sublinear search in the center bound](notes/two-factor-search.md).** We give a deterministic procedure listing all primitive solutions with center root at most $B$ in $B^{9/10}$ times a power of $\log B$ bit operations. If the roots in each opposite pair are coprime, the exponent is $3/4$. Two unknown circle variables leave at most eight isolated possibilities per tuple of known factors. The SageMath reference code tests this reduction at small bounds.
 
