@@ -1,0 +1,46 @@
+# Audit and priority check for the rank estimates
+
+**26 December 2026.** These are AI-assisted research notes. Separate derivations and an independent AI review were used for the proof checks. This is neither human peer review nor formal verification. The existence of a proper square remains open. No branch of the argument here asserts that the exceptional grids are absent.
+
+## Scope and inputs
+
+| Claim | Inputs and limitations |
+|---|---|
+| [Twelve gcds in mixed rank](../notes/mixed-collision.md) | Every height, any phase rank. Uses rational twists, the group law, canonical heights and Hermite's inequalities. No assumption about low-genus curves. |
+| [Elementary Gaussian bounds](../notes/gaussian-gcd.md) | Every height at phase rank three. The estimates weaken for small relation norm. |
+| [Eight elliptic marks](../notes/eight-marks.md) | Every rank, outside a fixed exceptional equation and bounded height. Uses surface Riemann–Roch and the height machine. |
+| [Gaussian measure and Gram limit](../notes/gaussian-section.md) | Phase rank three. Same exception convention. The polynomial and cutoff are existential and may depend on the tolerance. |
+| [Counting, §3](../notes/rank-equations.md) | Determinant estimate off a fixed union of curves. The all-grid subpower statement adds low-genus classification and Faltings. |
+| [Polynomial height implications, §4](../notes/rank-equations.md) | Requires the plane Mordell inequality in the stated form, the earlier projection argument and curve classification. The mixed estimates involving $\Delta$ also use Dzoba's denominator bounds. |
+
+The fixed exceptional equations in the third and fourth rows can be removed at the cost of finitely many unknown grids by applying [Carlson's classification](https://aixiv.online/abs/2612.02329v2) and Faltings to each component. This only allows passage to “all sufficiently large grids.” Assuming full qualitative finiteness makes an asymptotic restriction on grids vacuous. The distinctions between inputs, and the two every-height arguments, are important for that reason.
+
+## Comparisons
+
+The check covered public preprints found through arXiv, aiXiv, alphaXiv and Hexagon, relevant project repositories and the references linked below. It is a scoped priority search, not a certification of first discovery.
+
+* [Bąk, The Marked Ranks of Magic Squares of Squares](https://aixiv.online/abs/2612.02222) treats the marked triples and excludes simultaneous rank two. The [earlier endpoint proof](../notes/rational-points.md) handles every Gaussian exponent equal to zero or an endpoint. The [earlier geometry](../notes/rank-three-geometry.md) includes degree bounds for fixed relations. These results are prior inputs or comparisons.
+* [Dzoba's paper](https://www.alphaxiv.org/abs/2612.low-genus-curves-rank-magic-squares-of-squares) and [supporting release at 6d8c412](https://github.com/dzoba/magic-squares/tree/6d8c412d036a9f320d82308a0896311c30f1a512/squares-of-squares/ancillary/B) are the closest antecedents. B10 and B63 give mixed restrictions including the nonunitarity estimate. Mixed rank with Gaussian rank three is already finite in that work. B45/S118 treats an elliptic relation among the six axial points and obtains subpower two-cell gcds. Our mixed argument assumes the more specific dependent triple and obtains divisibility by one sequence and effective exponents. B46/S130 gives the norm constraint on **six** points with twelve gcd terms. B61/S121 and B62/S119 give an elliptic divisor limit and a rank-five projector. We extend the norm constraint to **eight** points and separately compute the Gaussian limit on them.
+* Dzoba B56/S44 proves positive logarithmic mass above any fixed denominator cutoff with a cutoff-dependent constant. The new argument computes a measure on the cube section, permits moving two-planes and gives the common $1/3-\epsilon$ fraction for $6K^3<R$. The width here divides the center-root exponent. It need not equal that exponent. B60/S132 already treats the mixed counting problem. Our phase-rank-three estimate allows unrestricted step classes and uses [Castryck, Cluckers, Dittmann and Nguyen, Theorem 2](https://arxiv.org/abs/1904.13109).
+* [Long, Hexagon 2612.01455v1](https://hexagonmath.org/2612.01455v1) supplies the symmetry framework. The individual polynomial cuts use classical summation and division polynomials or finite algebra norms. Multiplying over a bounded box does not justify any particular box as exhaustive.
+* [Antoine Lavault, Hexagon 2612.08411v1](https://hexagonmath.org/2612.08411v1), posted 26 December, reports a Lean 4 proof of qualitative finiteness up to scaling. It credits Long's earlier qualitative observation. Its formal route uses Sernau's `abc-lean`, with comparison bridges in [§8](https://hexagonmath.org/pdf/2612.08411v1). We use only the plane estimate for the conditional deductions, with the number-field degree set to one. We did not rerun Lean. Section 9 reports that the original-name standalone replay of `UnconditionalFiniteness` crashed twice with signal 11 and the same source renamed `MainTheoremCopy` passed. The paper reports clean builds. These statements describe the author's reproducibility record. The paper supplies no list of proper grids or decision of emptiness.
+
+I found no earlier statement of the common elliptic denominator test, the eight-mark version of the inequality, the explicit section masses or the unrestricted Gaussian tail bound in those sources. General finiteness, the six-mark inequality and the underlying approximation and intersection methods are not priority claims here.
+
+## Adversarial checks
+
+1. **Local reduction.** The twelve common-zero points stay distinct in characteristic at least five. Reduction is taken modulo the root prime power, after the parameter equations have been reduced modulo its square. Doubling kills both occupied two-torsion slots. The missing-coefficient case uses parity separately. At a pole one must use homogeneous abscissas. The determinant comparing squares of cross products cannot vanish, since the only potentially matching positive twist is 6 and its rational rank is one. The fourth translate of the comparison point also has absolute abscissa $1/3$. It is not required in the list of six specialized abscissas.
+2. **Heights and normalization.** We checked the duplication error, the determinant cofactor at a largest coefficient and the two-dimensional restriction. Everywhere $H$ is log center root. Dzoba's log center entry equals $2H$. The split-prime formula for a monomial includes the degree-two height normalization. A double root at an outer line loses a factor of two in valuation. The characteristic polynomial in the two-cell argument works for nonreduced fibres, since it counts eigenvalues with multiplicities.
+3. **Intersections.** Each of the eight pencils is resolved by blowing up its own triple point upstairs. The 28 pair characters are distinct. A normal cover suffices for the elliptic maps by finiteness over the abscissa. New divisors contracted to points contribute zero to the intersections used for pairings. For torus maps the square-zero class is the fibre **after** resolving the map. Setting the square of its pushforward to zero on the original surface would invalidate the calculation.
+4. **Limits.** Each approximating map is fixed before passage to a height limit. The proof requires no uniform bound on its height error. A hyperplane containing an entire cube edge could otherwise hide mass. The exceptional-conic intersections give zero interior mass in that case. Compactness of planes and upper bounds on closed neighborhoods allow varying planes. The numerical maximum $2/3$ is attained by the abstract measure for a normal proportional to $(1,1,1,1)$. This does not realize a grid.
+5. **Counting.** Proportionality of a single character on a curve does not bound its primitive coefficient by the degree unless the order rows have rank three. In lower rank a wedge gives a quartic, hence degree at most 256, and then finitely many possible row spaces. Distinct conjugate components are handled by intersection. The height deduction uses a model preserving the signed-root function field. Projecting only the squared entries could lose the genus.
+
+## Exact checks
+
+Run `python3 -B code/check_rank_strata.py` from the repository root with Python 3.9 or later. The [script](../code/check_rank_strata.py) uses only the standard library. The run for this update passed the following checks.
+
+* Twelve two-cell specializations, four outer lines and 28 nontrivial distinct pair characters.
+* Exact addition and factorization checks for the first five denominator roots. The allowed divisors after the prime restriction are $1,1,1,1500049,22099801$. Also 64 addition and duplication tests, including tangencies.
+* All 1,537 primitive nonnegative sorted normals of maximum at most 12. The calculation found 8,022 strict crossings, 296 retained vertices and 27 contained edges, counted projectively and summed over normals. It verified total mass one, independence of every triple of supported directions, the central diagonal formula, and maximum sampled two-plane mass $2/3$.
+
+These are finite consistency checks. They do not test a genuine proper grid, prove the limiting argument or certify the cited height theorems.

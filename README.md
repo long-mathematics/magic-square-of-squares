@@ -19,6 +19,14 @@ Christopher D. Long · [Hexagon 2612.01455v1](https://hexagonmath.org/2612.01455
 
 **Unconditional degree criterion.** Normalize the center to one. Consider polynomials in the eight remaining roots that vanish at every rational point, including repeated grids, without vanishing identically on the surface. Such a polynomial of degree at most seven exists **if and only if no distinct square exists**. Theorem 1.1 gives the exact minimum degree in terms of two symmetry invariants.
 
+## Rank restrictions · 26 December 2026
+
+The [mixed-rank argument](notes/mixed-collision.md) bounds twelve two-cell root gcds at every height. If a coefficient of the primitive elliptic relation has magnitude at most three, all four associated gcds equal one. The [eight-mark estimate](notes/eight-marks.md) bounds the number of independent elliptic relations by one outside a fixed exceptional equation and bounded height. The [Gaussian calculation](notes/gaussian-section.md) forces at least a $1/3-\epsilon$ share of the logarithmic center into large reduced denominators under the conditions of (2).
+
+[Results and assumptions](RESEARCH.md#two-remaining-rank-cases) · [Independent checks and priority](audits/rank-strata.md)
+
+[Antoine Lavault's Lean 4 preprint](https://hexagonmath.org/2612.08411v1) reports a formal proof of qualitative finiteness and credits the earlier observation. The existence question remains open.
+
 ## Further results
 
 | Scope | Result |

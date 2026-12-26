@@ -6,12 +6,24 @@ The existence question remains open. The sections below collect proposed proofs,
 
 | Research direction | What to look for |
 | --- | --- |
+| [Two remaining rank cases](#two-remaining-rank-cases) | Eight elliptic marks, divisibility tests and Gaussian rank three |
 | [Effective enumeration](#effective-enumeration) | The missing exceptional equation and how to test it |
 | [Rational points](#rational-points-and-the-general-conjectures) and [counts](#counting-possible-solutions) | Point counts on slope curves, general conjectures and density bounds |
 | [Polynomial obstruction](#a-polynomial-irreducibility-criterion) | A criterion for the remaining four entries to be squares |
 | [Elliptic curves](#elliptic-curves-and-2-adic-rank-obstructions), [sign directions](#sign-directions) and [rank three](#rank-three) | Quotient tests, Gaussian valuations and outstanding exponent patterns |
 | [Other approaches](#three-further-routes-toward-nonexistence) and [descent](#descent-and-transformations) | Restrictions on possible transformations and local arguments |
 | [Literature audits](#parallel-audits-of-the-literature) and [checks](#reproduce-the-checks) | Evidence, limitations and reproduction commands |
+
+## Two remaining rank cases
+
+**26 December 2026.** Use $H=\log e$ for the center **root** and the coefficient grid $e^2+iu+jv$. The ranks $(2,3)$ and $(3,3)$ refer to the two triples of elliptic points. The phase rank refers to the four opposite pairs. Both cases below still need a nonexistence proof or a construction.
+
+* **Mixed $(2,3)$, phase rank four.** The [twelve gcds](notes/mixed-collision.md) divide three explicit elliptic denominators attached to $(12,36)$ on $y^2=x^3-36x$. Their product has log at most $O(H^{2/3})$, improving to $O(\sqrt H)$ for a two-term relation. This holds for any phase rank and at every height.
+* **$(3,3)$, phase rank three.** Let $R$ be the largest absolute coefficient in the primitive phase relation. The [Gaussian section formula](notes/gaussian-section.md) bounds the logarithmic mass in every two-plane by $2/3+\epsilon$. For every $6K^3<R$, at least $1/3-\epsilon$ of the mass must have reduced denominator greater than $K$. These are simultaneous estimates outside one fixed equation and bounded height for each $\epsilon$. The [elementary gcd bounds](notes/gaussian-gcd.md) apply at every height.
+* **All ranks.** The [eight-point Gram inequality](notes/eight-marks.md) extends Dzoba's six-point restriction to include both diagonals. Outside a fixed equation and bounded height, at most one independent elliptic relation survives. In phase rank three the normalized Gram matrix is asymptotically diagonal in the precise sense of [formula (10)](notes/gaussian-section.md#7-the-gram-matrix-of-eight-elliptic-marks).
+* **Exceptional equations.** The [two eliminants and counting bounds](notes/rank-equations.md) give a subpower count for phase rank three under Carlson's curve classification and Faltings. A separate deduction uses the plane height bound quoted in [Lavault's Lean preprint](https://hexagonmath.org/2612.08411v1). Its full qualitative finiteness theorem is stronger for counting. The rank estimates isolate what follows from fewer inputs.
+
+See the [audit and priority record](audits/rank-strata.md) for the source versions and the scope of the checks. No exceptional equation covering all proper grids was computed.
 
 ## Effective enumeration
 
@@ -174,6 +186,7 @@ python3 code/check_paired_wronskian.py
 python3 code/check_multipliers.py
 python3 code/check_mixed_descent.py
 python3 code/check_rank.py
+python3 code/check_rank_strata.py
 python3 code/check_rank_characters.py
 python3 code/check_rank_primes.py
 python3 code/check_rank_blocks.py
