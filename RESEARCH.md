@@ -39,6 +39,18 @@ $$
 
 The [audit](audits/joint-radical.md) records a correction at simple center primes, checks of both height normalizations and exact reproduction commands for the [local tests](code/check_joint_radical.py).
 
+### Balanced prime blocks and the two addition equations
+
+The [four-factor identity](notes/block-factors.md) decomposes each axial step by the three Gaussian signs on the other slots. It includes primes where a pair has a common divisor. For a center coprime to all four steps we obtain the following restrictions at every height.
+
+* The eight sign classes fall into four pairs whose block products must agree modulo 8. Exactly 16 of the 256 formal assignments of residues 1 and 5 satisfy this condition. This counts patterns, not solutions.
+* For either axial step $b$ the product of the two outer root gcds of that step is congruent to $\pm(e^2+b)$ modulo 32.
+* For $P$ the largest absolute pair moment, the part of $uv$ supported on primes $\pm1\bmod8$ is at least $(3/64)e^2\exp(-6P)$. This bound allows square central gcds as well. A separate bound for its radical retains the height excesses.
+
+The [approximation theorem](notes/balanced-approximation.md) constructs four exact opposite pairs with eight comparable prime norms, full Gaussian rank and simultaneous approximation at the real place and any fixed set of auxiliary primes. Both addition errors stay nonzero. The final section gives the two exact tests at the growing center primes. Proving a failure of at least one test for every balanced configuration remains open.
+
+[Audit and prior work](audits/block-factors.md) · [Local checks](code/check_block_factors.py) · [Certified near miss](code/check_block_example.py)
+
 ### Four Gaussian signs and repeated primes
 
 The [fourfold calculation](notes/fourfold.md) keeps the product of the four normalized Gaussian valuations at each center prime. Let $t$ be the absolute logarithmically weighted mean of these products. At every height,
@@ -227,6 +239,8 @@ python3 code/check_rank.py
 python3 code/check_rank_strata.py
 python3 -B code/check_joint_radical.py
 python3 -B code/check_fourfold.py
+python3 -B code/check_block_factors.py
+python3 -B code/check_block_example.py
 python3 code/check_rank_characters.py
 python3 code/check_rank_primes.py
 python3 code/check_rank_blocks.py

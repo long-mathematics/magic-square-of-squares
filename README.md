@@ -21,6 +21,8 @@ Christopher D. Long · [Hexagon 2612.01455v1](https://hexagonmath.org/2612.01455
 
 ## Rank restrictions · 26 December 2026
 
+The [axial factorization and reciprocity test](notes/block-factors.md) pairs the eight Gaussian sign classes when the center root is coprime to all four steps. Each pair must have equal block products modulo 8. An [approximation theorem](notes/balanced-approximation.md) and [certified example](code/check_block_example.py) show how closely eight nearly equal primes can approach the addition equations while keeping all four opposite pairs exact. The two integer errors are nonzero. [Audit and limitations](audits/block-factors.md)
+
 The [fourfold sign calculation](notes/fourfold.md) strengthens the joint bound when the four signs are biased toward one parity. Under the sharp height assumptions, approaching the exponent $64/21$ above a cutoff and off an exceptional equation requires at least **200 distinct primes** whose squares divide the four-step product. This restriction is specific to near equality. The note also gives an every-height alternative for center roots with at most five prime divisors. [Audit and exact checks](audits/fourfold.md)
 
 The [joint radical inequality](notes/joint-radical.md) counts every prime of $uv(u+v)(u-v)$ once. Assuming sharp four-term $abc$ and a marked-line height bound, its radical is at least $e^{64/21-\epsilon}$ above a cutoff and off a fixed exceptional equation, where $e$ is the center root. A separate every-height test for Gaussian rank deficiency forces a four-term tuple of quality greater than $10/9$. [Proof checks and limitations](audits/joint-radical.md)
