@@ -25,6 +25,20 @@ The existence question remains open. The sections below collect proposed proofs,
 
 See the [audit and priority record](audits/rank-strata.md) for the source versions and the scope of the checks. No exceptional equation covering all proper grids was computed.
 
+### A joint radical for all four steps
+
+The [working proof](notes/joint-radical.md) uses paired four-term zero sums over the Gaussian field and five lists of reciprocal entries. Let $\Lambda=\log\operatorname{rad}(uv(u+v)(u-v))$. Let $D$ be twice the largest positive height excess over the radical among the fourteen tuples, and $J$ the corresponding maximum for the five lists, without doubling. The finite inequality is
+
+$$
+ \Lambda+19D+\tfrac{17}{21}J\ge\tfrac{64}{21}H .
+$$
+
+* **Gaussian dependence at any height.** If the phase rank is below four, some tuple among the first twelve has $h\ge(10/9)R+(\log 2)/27$. Its radical is normalized by the field degree. This test has no exceptional equation and assumes no height conjecture.
+* **With sharp height estimates.** For every tolerance $\epsilon>0$, above a cutoff and outside a fixed proper equation, sharp four-term $abc$ forces phase rank four and $\operatorname{rad}(e)\ge e^{1-\epsilon}$. Adding the sharp genus-zero marked-line bound yields $\Lambda\ge(64/21-\epsilon)H$ and $\max(u,v)/\gcd(u,v)\ge e^{5/7-\epsilon}$. The inequalities allow full-rank sign distributions and leave the exceptional grids unresolved.
+* **Equation construction.** Given the four-term exceptional polynomial of degree $N$, the [conversion code](code/four_term_pullback.py) produces a parameter equation of degree at most $56N$, or $48N$ for the rank test. We have not computed the source polynomial or the height constant.
+
+The [audit](audits/joint-radical.md) records a correction at simple center primes, checks of both height normalizations and exact reproduction commands for the [local tests](code/check_joint_radical.py).
+
 ### A Gaussian radical test
 
 The [working note](notes/gaussian-spacing.pdf) ([source](notes/gaussian-spacing.tex)) combines the outer two points on $y^2=x^3-x$ using complex multiplication. Write $\xi=x(P_1+[\mathrm i]P_{-1})^2$ and $K=\mathbf Q(\mathrm i)$. Let $R_K$ count the primes where $\xi$ or $1-\xi$ fails to be a unit, weighted by half the logarithm of their norms.
