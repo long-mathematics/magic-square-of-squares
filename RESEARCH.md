@@ -51,6 +51,12 @@ The [approximation theorem](notes/balanced-approximation.md) constructs four exa
 
 [Audit and prior work](audits/block-factors.md) · [Local checks](code/check_block_factors.py) · [Certified near miss](code/check_block_example.py)
 
+### Fourth powers at growing center primes
+
+For ordinary centers with every prime $1\bmod8$, the [quartic matching theorem](notes/moving-primes.md) forces the products of the quartic characters of 2 to agree across each matched pair. It also forces $e\equiv1\bmod16$. For one prime $1\bmod16$ in each class, 64 labelled signatures occur with arbitrary real and auxiliary precision. Exactly 16 pass the matching rule.
+
+If all eight blocks occur and all primes are $1\bmod16$, the [block search](audits/moving-primes.md) requires at least two block products above 12,000 and one above 20,000. The largest must exceed 32,000 for ratio at most 2 and 40,000 for ratio at most $5/4$. The last range has a second complete modular implementation. The bounds refer to products within sign classes, including prime powers.
+
 ### Four Gaussian signs and repeated primes
 
 The [fourfold calculation](notes/fourfold.md) keeps the product of the four normalized Gaussian valuations at each center prime. Let $t$ be the absolute logarithmically weighted mean of these products. At every height,
