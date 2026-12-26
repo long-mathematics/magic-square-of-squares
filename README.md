@@ -6,6 +6,8 @@ Using [OpenAI’s effective Vojta inequality](https://github.com/openai/math/blo
 
 A square is primitive if its nine positive square roots have greatest common divisor one. Equivalently, there are only finitely many solutions up to common square scaling.
 
+**Lean 4 formalization.** Antoine Lavault independently formalized the qualitative finiteness result stated above. His [paper](https://hexagonmath.org/2612.08411v1) credits Christopher D. Long’s earlier observation that Carlson’s classification and strong Bombieri–Lang imply finiteness up to common square scaling. His [Lean 4 repository](https://github.com/ALavault/mss-finiteness-lean) includes the proof and verification instructions. Our effective enumeration theorem lies outside the scope of this formalization.
+
 **Is the finite list empty?** This remains open. We have neither found a square nor proved nonexistence.
 
 [Ongoing research](RESEARCH.md) · [Paper](paper/exceptional-equations.pdf) · [Verification record](audits/verification.md)
@@ -34,8 +36,6 @@ The [mixed-rank argument](notes/mixed-collision.md) bounds twelve two-cell root 
 The [Gaussian $abc$ test](notes/gaussian-spacing.pdf) gives an every-height necessary condition in mixed rank, including phase rank four. A proper mixed-rank grid would give a triple over $\mathbf Q(\mathrm i)$ of quality greater than $32/31$ with the normalized finite-prime radical. With the cited number-field estimate, the resulting cutoff is still far beyond search. [TeX](notes/gaussian-spacing.tex) · [Exact checks](code/check_gaussian_spacing.py)
 
 [Results and assumptions](RESEARCH.md#two-remaining-rank-cases) · [Independent checks and priority](audits/rank-strata.md)
-
-[Antoine Lavault's Lean 4 preprint](https://hexagonmath.org/2612.08411v1) reports a formal proof of qualitative finiteness and credits the earlier observation. The existence question remains open.
 
 ## Further results
 
