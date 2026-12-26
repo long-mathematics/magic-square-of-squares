@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.05in,bottom=1.01in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{153553}
+\definecolor{sea}{HTML}{006868}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={A Gaussian abc obstruction in mixed rank}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{ink}#1}\par}
+\newcommand{\subh}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ack}{\operatorname{ack}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\mrepo}{https://github.com/long-mathematics/magic-square-of-squares/blob/d4df9cdeaa74e23859aadda50be09d1e336d5051/notes}
+\newcommand{\lean}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a329/src}
+\newcommand{\dz}{https://github.com/dzoba/magic-squares/blob/6d8c412d036a9f320d82308a0896311c30f1a512/squares-of-squares/ancillary/B}
+\newcommand{\hh}{\widehat h}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rr}{\mathcal R}
+\begin{document}
+{\sffamily\bfseries\LARGE\color{ink} A Gaussian \(abc\) obstruction in mixed rank\\[3pt] for magic squares of squares\par}
+{\small\color{sea} Working note on directional ranks \enspace$\cdot$\enspace 26 December 2026 \enspace$\cdot$\enspace AI-generated, unrefereed\par}
+\heading{1\quad A single number in a fixed field}
+
+Use the coefficient grid $X_{ij}^2=E+iu+jv$ with $i,j\in\{-1,0,1\}$, $E=e^2$ and $u,v>0$. Assume all nine entries are distinct positive squares and the positive roots have gcd one. Put $H=\log e$. On $\mathcal E:y^2=x^3-x$ take
+\[
+ P_j=\left(\frac{E+jv}{u},\frac{X_{-1,j}X_{0,j}X_{1,j}}{u\sqrt u}\right),
+ \qquad z=x(P_1+[\ii]P_{-1}),\qquad \xi=z^2 .
+\]
+Here $[\ii](x,y)=(-x,\ii y)$. Put $K=\Q(\ii)$. Write $h$ for the absolute logarithmic height and $R_K(\xi)$ for the sum of $\tfrac12\log N\mathfrak p$ over the finite primes of $K$ where $\xi$ or $1-\xi$ is not a unit.
+
+\subh{Theorem} If the three $P_j$ generate a group of rank two, then $\xi\in K\setminus\{0,1\}$ and
+\[
+ \boxed{\quad h(\xi)\ \ge\ \frac{32}{31}
+ \left(R_K(\xi)+\frac98\log 2\right),\qquad h(\xi)\ge4H.\quad} \tag{1}
+\]
+More concretely, write $z=N/D$ in coprime Gaussian integers. The associated triple is $N^2+(D^2-N^2)=D^2$, with all three terms nonzero. Its radical counts prime ideals, so a split rational prime need not contribute its full log. The other axis can be treated by transposition. There is no hypothesis on the Gaussian phase rank and no exceptional equation in (1). The proof of (1) does not assume an $abc$ inequality. The gap comes from an upper bound on the pole support of the complex multiplication sum, coupled to a two-dimensional lattice inequality.
+
+\subh{Conditional corollary} Assume the \href{\lean/Theorems/AbcNumberField.lean}{all-degrees $abc$ estimate} of Alp\"oge, Anonymous and Claude in Sernau's formulation. At degree two with $n=31$, using root discriminant $2$, it gives
+\[
+ h(\xi)\le\frac{33}{32}R_K(\xi)+C,\qquad
+ C=2^{598}\log 2+2^{\,2^{461}}(1+\log 2)^{2^{217}}.
+\]
+The exponents are $18n+40$, $12n+89$ and $6n+31$. Since $33\cdot31=32^2-1$ and $1+\log 2<2$, (1) implies
+\[
+                         \log e<256\,C<2^{\,2^{462}}. \tag{2}
+\]
+Qualitative $abc$ just over $K$ also suffices for mixed-rank finiteness. This deduction uses neither a surface non-density theorem nor a classification of low-genus curves. The numerical cutoff in (2) is far too large for enumeration. Neither result decides emptiness.
+
+\newpage
+\heading{2\quad The primitive quadratic and its numerator factors}
+
+Write $u=d b^2$ with $d$ positive squarefree. Let $s_j=\gcd_i X_{ij}$, so $s_j^2=\gcd(E+jv,u)$ and $s_j\mid b$. Every cell root is prime to 6. Indeed the opposite square sums $2E$ modulo 4 and 3 first force $e$ to be a unit by primitivity, and then all the other roots are units as well. Thus $24\mid u,v$. The $s_j$ are pairwise coprime since any odd prime dividing two of them divides $E,u,v$. Set
+\[
+ c_u=s_0,\qquad W=s_1s_{-1},\qquad g=b/(Wc_u),\qquad
+ \mu=\log(g\sqrt d).
+\]
+Use $c_r=\sqrt{\gcd(E,r)}$ for $r=u,v,u+v,u-v$. These are integers by the central progressions, and their supports are disjoint since any two corresponding step vectors have determinant $\pm1$ or $\pm2$.
+
+Put $A=E+v$, $B=E-v$, $\alpha=A/u$, $\beta=B/u$. The chord formula gives
+\[
+ z=\frac{-(\alpha-\beta)(\alpha\beta+1)-2\ii\sqrt{(\alpha^3-\alpha)(\beta^3-\beta)}}{(\alpha+\beta)^2}.
+\]
+The product under the radical is a rational square, and the imaginary part is nonzero. The polynomial of $z$ and $\bar z$ is proportional to
+\[
+  (\alpha+\beta)^2 Z^2+2(\alpha-\beta)(\alpha\beta+1)Z+(\alpha\beta-1)^2.
+\]
+Let $z=N/D$ in coprime Gaussian integers. Then
+\[
+ |D|=\frac{2Eu}{W^2},\qquad |N|=\frac{E^2-v^2-u^2}{W^2}. \tag{3}
+\]
+Indeed write $\alpha=a_1/b_1,\ \beta=a_2/b_2$ in lowest terms. Multiply the polynomial by $b_1^2b_2^2$. Its leading and constant coefficients are the squares of $a_1b_2+a_2b_1$ and $a_1a_2-b_1b_2$. The polynomial is primitive. At 2 both denominators are even and the constant term is odd. If an odd prime dividing a denominator killed both squares it would divide both denominators, contradicting the constant term. Away from the denominators simultaneous vanishing would give $\beta=-\alpha,\ \alpha\beta=1$, making the middle coefficient nonzero. By Gauss's lemma $(DZ-N)(\bar D Z-\bar N)$ is also primitive, giving (3) since $b_1b_2=u^2/W^2$.
+
+\subh{Square factors} Each of $N,N-D,N+D$ is a Gaussian square up to a unit. For $\lambda=0,\pm1$, evaluate the chord cubic at $\lambda$. The product $(\alpha-\lambda)(-\beta-\lambda)(z-\lambda)$ is the square of the line ordinate there. That ordinate belongs to $\sqrt u K$, and the first two factors have square product in $K$ by the grid. Thus $z-\lambda\in u K^{\times2}$. If an odd prime $p$ has odd $v_p(u)$, then $v_p(A)$ and $v_p(B)$ are even and strictly smaller than $v_p(u)$, since $A+u,B+u$ are squares. At most one is positive. Formula (3) makes $|N|$ a $p$-unit, while $z$ has odd order at every prime above $p$. Thus each such prime divides $D$. The prime over 2 also divides $D$. Coprimality now gives even orders everywhere in $N-\lambda D$.
+
+\newpage
+\heading{3\quad Counting the Gaussian prime support}
+
+Put $\ell=\tfrac12 h(z)$, so $h(\xi)=4\ell$. Formula (3), $u<E$ and $W\ge1$ imply
+\[
+ H+\mu+\log c_u+\tfrac12\log2\ \le\ \ell\ \le\ 2H+\tfrac12\log2 . \tag{4}
+\]
+For $Y\in\Z[\ii]\setminus\{0\}$ write $r(Y)=\sum_{\mathfrak p\mid Y}\tfrac12\log N\mathfrak p$. For odd rational integers $r(Y)=\log\rad|Y|$. Since the three numerator factors are squares up to units,
+\[
+ R_K(\xi)\le r(D)+\tfrac12\log|N(N-D)(N+D)|
+             \le r(D)+3\ell+\tfrac12\log 2. \tag{5}
+\]
+The last inequality uses $|N^2-D^2|\le 2\max(|N|,|D|)^2$.
+
+\subh{Center primes} Define
+\[
+ \rr=\log\rad e+\sum_{r\in\{u,v,u+v,u-v\}}\log\rad c_r.
+\]
+For all grids, with no rank condition, we have
+\[
+ r(D)\le\mu+\tfrac12\log d+\tfrac12\rr-\tfrac32\log 2. \tag{6}
+\]
+To see this, every $p\mid e$ splits since at least one opposite pair consists of units there and its squares sum to zero modulo $p$. Formula (3) gives $|D|=2E d g^2 c_u^2$. At $p\nmid e$, the odd primes cost at most $\log d+\log g$, with the dyadic factors to be accounted for separately.
+
+For $p\mid e$ and $p\nmid uv(u^2-v^2)$, at most one prime over $p$ divides $D$. Otherwise $p$ divides the middle coefficient $-(N\bar D+\bar N D)$ of the primitive polynomial in Section 2, whereas that coefficient is
+\[
+                    \frac{4uv(E^2-v^2+u^2)}{W^4},
+\]
+a unit at $p$. Such primes cost only $\frac12\log p$. All other center primes cost at most $\log p$, and are precisely those dividing one of the $c_r$. Finally $v_2(dg)\ge2$ because $8\mid u$ and $Wc_u$ is odd. The unique prime over 2 costs only $\tfrac12\log2$, saving $\tfrac32\log2$ against $\log(dg)$. This proves (6).
+
+\subh{The basic inequality} Subtract (5) from $h(\xi)=4\ell$, then apply (4) and (6). For every grid,
+\[
+ \boxed{\ h(\xi)-R_K(\xi)\ \ge\
+ H+\log c_u-\tfrac12(\log d+\rr)+\tfrac32\log 2.\ } \tag{7}
+\]
+The precise dyadic saving lets the final mixed-rank estimate absorb the root discriminant of the Gaussian field.
+
+\newpage
+\heading{4\quad Lattice restrictions in rank two}
+
+We spell out the necessary case of Dzoba's denominator argument, with a refinement for small coefficients. Work in the lattice $\Lambda$ generated by $P_j$, with squared length $\hh(P)$, the canonical height $\tfrac12\lim_{n\to\infty}4^{-n}h(x([2^n]P))$. Write $\Lambda^+$ for the image of coefficient triples with even sum. Put
+\[
+ t=\mu+\log c_v,\qquad L=H+\tfrac56\log 2 .
+\]
+The following estimates apply to nonzero $P$ in the indicated groups.
+\[
+ \hh(P)\ge\mu\quad(P\in\Lambda),\qquad
+ \hh(P)\ge t\quad(P\in\Lambda^+),\qquad
+ \hh(P_j)\le L. \tag{8}
+\]
+
+\subh{Justification} Abscissas of combinations are rational since the common quadratic conjugation acts by negation. At a prime dividing $dg$, all generators lie in the formal group at depth at least $v_p(g)+\tfrac12 v_p(d)$, by the denominators $u/s_j^2$. Use $v_p(p)=1$ in the splitting field and the parameter $-x/y$. Formal depths are preserved as lower bounds by addition, also at 2 on the integral equation. At $p\mid c_v$ the generators have $v_p(x)\ge2v_p(c_v)$, since $p\nmid u$. Translation by $(0,0)$ replaces $x$ by $-1/x$. Thus every even sum is formal at depth at least $v_p(c_v)$. These primes are disjoint from $dg$.
+
+In particular all nonzero combinations have even abscissa denominator. For $x=a/b'$ in reduced coordinates the duplication map is
+\[
+ [a:b']\longmapsto[(a^2+b'^2)^2:4ab'(a^2-b'^2)] .
+\]
+There is no cancellation for even $b'$, the denominator stays even for finite doubles, and the first coordinate dominates by $(|a^2-b'^2|-2|ab'|)^2\ge0$. No nonzero combination is two-torsion by the denominator condition. Telescoping gives $0\le2\hh(P)-h(x(P))\le(\log4)/3$. This proves (8), using $E+jv<2E$, and also torsion-freeness since $\mu>0$.
+
+\subh{Parity and the diagonal slots} Suppose the rank is two, with primitive relation $m$, and put $M=\max |m_j|$. On the equivalent rational model $y^2=x^3-u^2x$ the marks have abscissas $E+jv$ and ordinates equal to products of the corresponding three roots. Reduction at 2 on the nonsingular locus of $y^2=x^3$ sends all three to the same nonidentity element of order two. Hence exactly two coefficients are odd. At 3 the same cusp has smooth group of order three. Some signed sum of magnitudes is therefore divisible by six.
+
+If $p\mid c_{u+v}c_{u-v}$, then $p$ is odd and $p\nmid uv$. Reducing on $\mathcal E$ gives three distinct nonzero points of order two with abscissas $0,1,-1$. The two odd coefficients make the relation impossible. Therefore $c_{u+v}=c_{u-v}=1$.
+
+\newpage
+\heading{5\quad The lattice bound and small relations}
+
+For each possible primitive relation we prove one of the following bounds. In the second, $A'$ denotes one of the three marks with a possible sign change.
+\[
+ \begin{array}{ll}
+ \text{(a)} &\mu+t\le L/2,\\[2pt]
+ \text{(b)} & 2\mu+t\le L,\qquad \hh(A')\le L-2t .
+ \end{array} \tag{9}
+\]
+In either case $\log d+\log c_v\le\mu+t$ by definition.
+
+\subh{Large coefficients} The signed two-column minors of the three lattice generators in a basis of $\Lambda$ give the primitive relation up to sign, since the generators span the lattice integrally. Hence $M\,\mathrm{area}(\Lambda)\le L$ by (8).
+
+Take a shortest vector and complete it to a reduced basis, subtracting an integer multiple of the first vector from the second and choosing signs. Write its Gram matrix as $x\left(\begin{smallmatrix}1&r\\r&w\end{smallmatrix}\right)$, with $0\le r\le1/2$, $w\ge1$. We have $\mu\le x$ and
+\[
+ t\le x\min(4,1+w-2r).
+\]
+Indeed the double of the first vector is even. If either basis vector is even, its squared length is at most $x(1+w-2r)$, and otherwise the difference is even. Thus
+\[
+ \frac{\mu+t}{\mathrm{area}(\Lambda)}
+ \le\frac{\min(5,2+w-2r)}{\sqrt{w-r^2}}\le3 .
+\]
+On $1\le w\le3+2r$ the square of the middle expression is convex in $w$ (a quadratic divided by a positive linear factor). At $w=1$ use $(3-2r)^2\le9(1-r^2)$, and at $3+2r$ use $5/\sqrt3<3$. Beyond that interval it decreases. This proves (a) for $M\ge6$.
+
+\subh{Small coefficients} For $M\le5$ the sorted primitive magnitude triples admitting a signed sum divisible by six are
+\[
+ 011,015,112,114,123,125,134,145,235,255,345,455.
+\]
+Here each digit gives one magnitude. Pattern 011 forces equal abscissas. Pattern 015 forces a mark to be five times another up to sign, so $\mu+t\le5L/25$ by using the smaller mark and its double.
+
+\subh{A cusp modulo nine} This excludes $114,125,255,455$. Scale the rational model by $e$ so the abscissas are $1+jV$ for $V=v/E$ and the coefficient of $-x$ is $(u/E)^2$. Modulo 9 the cubic is $y^2=x^3$. On its smooth locus the group parameter $-x/y$ is additive. Indeed the parametrization $[-z:1:-z^3]$ in homogeneous coordinates realizes addition by the chord law, also over $\Z/9\Z$. The marks have parameters $\pm(1-jV/2)$ since $3\mid V$. Absorbing signs into $m_j$ gives
+\[
+         \sum m_j\equiv (V/2)\sum j m_j\pmod 9 .
+\]
+For each of these four patterns all coefficients are units at 3, so divisibility of the sum by 3 forces all signed coefficients equal modulo 3. The right side vanishes, whereas the signed sum is $\pm6$ or $\pm12$.
+
+\newpage
+\heading{6\quad Completing the small cases}
+
+\subh{Pattern 112} Here we give the local argument of Dzoba's B05. Absorb signs so $2A'=B'+C'$ and put $T'=B'-A'$, using primes on letters to denote points. On the rational model of Section 4 rescale the abscissa of $A'$ to 1 by dividing by its square abscissa. The equation becomes $y^2=x^3-qx$ with $q\in9\Z_3$. Then $k=x(T')$ is a nonzero rational square by the chord product formula since the two original abscissas are squares. Also $k\ne1$ since both $A'\pm T'$ are finite. The sum and squared difference of their abscissas are
+\[
+ \frac{2(1+k)(k-q)}{(1-k)^2},\qquad
+ \frac{16(1-q)k(k^2-q)}{(1-k)^4}.
+\]
+If 1 is the middle term, $(3-q)k=1+q$ contradicts even $v_3(k)$. Otherwise $(x(B')+x(C')-2)^2$ is nine times the squared difference. This gives
+$((3-q)k-(1+q))^2=36(1-q)k(k^2-q)$.
+For integral $k$ reduction modulo 3 fails. For $h=v_3(k)\le-2$ the valuations $2+2h$ and $2+3h$ disagree.
+
+\subh{Pattern 345} If the middle coefficient has magnitude 3 use $p=19$. For middle magnitude 4 or 5 use $p=43$. Both primes are $3\bmod 8$, so $e$ is a unit by splitting. Write $U=u/E$, $V=v/E$ in $\mathbf F_p$. Enumerate the pairs with all $1+iU+jV$ squares, including zero. For each take the three points $Q_j$ with $x=1+jV$ on $y^2=x^3-U^2 x$, choosing either ordinate. These are smooth even if $U=0$, since $1+jV=0$ would make the nonsquare 2 a cell. The table counts signed zero sums with the indicated ordered magnitudes, fixing the first sign positive. Reversal is covered by changing $V$ to $-V$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & Allowed $U$ up to sign before testing $V$ & Pairs & Magnitudes & Zero sums\\
+\midrule
+19 & $0,3,4$ &9 &435 &0\\
+43 & $0,3,8,9,13,20$ &25 &345 &0\\
+43 & $0,3,8,9,13,20$ &25 &354 &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility the test is to loop over $U,V$ in the signed list with $U\pm V$ also in that list. For digits $a,b,c$ form $[a]Q_{-1}\pm[b]Q_0$ by repeated chord addition and compare both to $\pm[c]Q_1$, including the point at infinity. The accompanying script checks this also by division polynomials. Smooth reduction therefore excludes 345.
+
+\subh{Patterns 123, 134, 145, 235} Change signs to write $mA'=(m-k)B'+kC'$ with $(m,k)=(3,1),(4,1),(5,1),(5,2)$ respectively. Then $U'=(C'-B')/m$ belongs to $\Lambda$ since $k,m$ are coprime and $kU'=A'-B'$. It is an even sum since $mU',kU'$ are. Neither $B'+kU'$ nor $B'+(m-k)U'$ vanishes by rank two. Their squared lengths sum to $\hh(B')+\hh(C')-2k(m-k)\hh(U')$. Thus
+\[
+ \mu+k(m-k)t\le L,\qquad
+ \hh(A')\le L-k(m-k)t
+\]
+by the same quadratic interpolation for $A'$. Since $t\ge\mu$, the first pattern gives (b) and all others give (a). This finishes (9).
+
+\newpage
+\heading{7\quad Conclusion and the full-rank case}
+
+In rank two, Section 4 gives $\rr\le H+\log c_u+\log c_v$. By (7) and (9),
+\[
+ h(\xi)-R_K(\xi)\ge\tfrac12(H-\mu-t+\log c_u)+\tfrac32\log2 .
+\]
+In case (a), use $h(\xi)\le8H+2\log2$ from (4) to obtain
+\[
+              h(\xi)-R_K(\xi)\ge h(\xi)/32+\tfrac98\log2. \tag{10}
+\]
+In case (b), if $A'=\pm P_j$ with $j=\pm1$, both numerators in (3) are at most $2E(E+jv)$. Since $W$ is a multiple of $s_j$, this gives $\ell\le H+\hh(A')+\tfrac12\log 2$ by the duplication bound. For $j=0$, $\hh(A')\ge H-\log c_u$ instead. Thus always
+\[
+     h(\xi)\le 4(H+L-2t+\log c_u+\tfrac12\log2).
+\]
+Subtract one thirty-second of this last upper bound from the lower bound on the gap. The remainder is at least
+$(3H-4\mu-2t-L+3\log c_u+\tfrac{23}2\log2)/8\ge\tfrac98\log2$
+by (b). This proves (10), hence (1).
+
+\subh{All ranks} Suppose $abc$ holds over $K$. For any fixed $\epsilon>0$ its inequality gives $h(\xi)-R_K(\xi)\le\epsilon h(\xi)+O_\epsilon(1)$, by dividing the height upper bound by $1+\epsilon$. Use (7) and then let $\epsilon$ tend to zero. With $d_u,d_v$ the squarefree parts of the positive steps, we obtain
+\[
+           \log d_r\ge 2H+2\log c_r-\rr-o(H)\qquad (r=u,v). \tag{11}
+\]
+This estimate is uniform in the grid. In particular $\log d_r\le 2H-2\log c_r$ implies $4\log c_r\le\rr+o(H)$.
+
+\subh{Phase rank three} With the additional input of the \href{\mrepo/gaussian-section.md}{Gaussian section calculation}, we obtain, for $r=u,v$,
+\[
+ \rr\le (1+o(1))H,\quad
+ \log c_r\le(1/4+o(1))H,\quad
+ \boxed{\ \log d_r\ge H+2\log c_r-o(H).\ } \tag{12}
+\]
+Here $o(1)$ denotes an arbitrarily small fixed tolerance above a cutoff and outside a fixed exceptional equation, both depending on the tolerance.
+
+On a sequence eventually avoiding each fixed proper curve in $(u/E,v/E)$, take a weak limit of the projective profiles of the four phase valuations at $p\mid e$, divided by $k_p=v_p(e)$. Each prime carries mass $k_p\log p/H$. As in Sections 4--5 of the linked note, a vertex of the four-cube has limiting mass at most $1/3$, and an edge interior point at most $1/4$. There are no other atoms. Any linear two-plane contains at most two projective atoms.
+
+Fix $J$. For $k_p\le J$ only finitely many profiles occur. They span dimension at most two eventually, since three independent such rows would give a bounded primitive phase relation, hence a fixed finite union of proper curves. Pass to a subsequence with that finite set of profiles fixed. The contribution of each vertex to $\rr/H$ is at most its mass. At an interior profile it is at most twice its mass, since exactly one central gcd is divisible by $p$. Each of the at most two atoms thus contributes at most $1/2$. The remaining primes cost at most $2/J$. Let $J$ increase and apply the generic-sequence argument of Section 6 of the linked note. This proves the first bound in (12), and (11) gives the rest.
+
+In particular, $x(P_0)=E/u$ has logarithmic height $2H-2\log c_u$. By (8) and its duplication argument, $\hh(P_0)/H\ge3/4-o(1)$, and likewise for the other axis. This uses only the two axial estimates.
+
+\newpage
+\heading{8\quad Scope, comparisons and checks}
+
+\subh{What the argument excludes} A rank-two directional triple at any height would yield one high-quality Gaussian $abc$ triple by (1). With the recent explicit inequality we can rule out such a grid beyond (2), including at phase rank four. In phase rank three the two axial squarefree parts must each be at least $e^{1-o(1)}$ off the exceptions of (12). Since $e$ denotes the center root, this is a square-root scale in the center entry. For example, a central gcd $c_u=e^{1/5+o(1)}$ raises the lower bound for $d_u$ to $e^{7/5-o(1)}$.
+
+\subh{Excluded directions} In the notation of the Gaussian section calculation, a limiting normal $w$ to the valuation rows must now satisfy $\rho_u(w),\rho_v(w)\le1/4$. For example take any signed permutation of $(1,1,1,0)$. At a nonzero coordinate the mean absolute signed sum of the other three coordinates is 1, while for all four it is $3/2$. Hence $\rho=1-1/(3/2)=1/3$ there. At least one of the two axes has a nonzero coordinate. Thus even a neighborhood of each such limiting direction is excluded by continuity, with the same type of exceptional set. This is stronger than excluding just the exact integer vector.
+
+\subh{What is left} The estimate (2) exceeds practical search bounds by a wide margin. Moreover the inequalities for rank three still allow large squarefree parts of both axial steps. They do not force a dependence among the eight progression points. The diagonal step gcds enter through $\rr$, but (11) and (12) are lower bounds only for the two axial squarefree parts. No proof of nonexistence follows.
+
+\subh{Priority and dependencies} The following comparisons concern priority for the method.
+\begin{itemize}
+\item \href{https://www.alphaxiv.org/abs/2612.low-genus-curves-rank-magic-squares-of-squares}{C. Dzoba, Low-genus curves and rank restrictions for magic squares of squares}, and the associated release at commit \texttt{6d8c412}. In particular \href{\dz/B05-astra-denom-audit-s23-S23-AUDIT.md}{B05, Sections 1--3} supplies the denominator lattice, parity test and small-relation obstruction. \href{\dz/B67-sol2-denom-s-TWO-POINT-ELLIPTIC-GCD-CRITERION.md}{B67, S131} uses both CM signs in an elliptic gcd criterion on a blowup. \href{\dz/B23-neon-o1-O1-REFEREE.md}{B23} examines geometric branches for $(3,4,5)$. Section 6 tests reductions of rational grids. The present argument takes a single abscissa over $K$ and uses its primitive polynomial to control a Gaussian radical.
+\item \href{https://aixiv.online/abs/2612.02222}{B{\k a}k, The Marked Ranks of Magic Squares of Squares}, for the directional rank problem and the exclusion of short relations through maximum coefficient two. The \href{\mrepo/mixed-collision.md}{earlier mixed-rank note} and \href{\mrepo/eight-marks.md}{eight-mark inequality} give separate restrictions. The latter inequality is not needed for (1) or (2).
+\item \href{https://math.mit.edu/~drew/abc-lean/}{A. Sutherland, verification record for Sernau's rewriting} of the Alp\"oge--Anonymous--Claude results. The input used in (2) is \href{\lean/Theorems/AbcNumberField.lean}{\texttt{abc\_numberField\_all\_degrees}}. No replay of that Lean development was performed here. Formulas (1) and (7) do not depend on that development.
+\end{itemize}
+
+\subh{Finite checks} The accompanying Python script checks the chord identities, the twelve small patterns and the constants. It pairs progressions with the same squarefree step by square scaling. On 348 such pairs it checks the reduced Gaussian numerator and denominator, the three numerator square classes and the one-prime assertion at 1,321 prime occurrences. These paired progressions need not complete to a grid. In fact none in this sample has a square center entry. The checks exercise local identities and do not certify a global example or the proof. No claim of first discovery is made.
+\end{document}

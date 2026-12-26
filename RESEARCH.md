@@ -25,6 +25,14 @@ The existence question remains open. The sections below collect proposed proofs,
 
 See the [audit and priority record](audits/rank-strata.md) for the source versions and the scope of the checks. No exceptional equation covering all proper grids was computed.
 
+### A Gaussian radical test
+
+The [working note](notes/gaussian-spacing.pdf) ([source](notes/gaussian-spacing.tex)) combines the outer two points on $y^2=x^3-x$ using complex multiplication. Write $\xi=x(P_1+[\mathrm i]P_{-1})^2$ and $K=\mathbf Q(\mathrm i)$. Let $R_K$ count the primes where $\xi$ or $1-\xi$ fails to be a unit, weighted by half the logarithm of their norms.
+
+* **Mixed rank, every height.** A rank-two directional triple forces $h(\xi)\ge (32/31)(R_K(\xi)+(9/8)\log 2)$ and $h(\xi)\ge4H$. This implication uses no $abc$ estimate and removes no exceptional curve. In particular the coefficient magnitudes $(1,1,4)$ and $(3,4,5)$ are excluded in every order by separate local arguments.
+* **With number-field $abc$.** Over this one fixed field, the qualitative estimate suffices for mixed finiteness. The [all-degrees estimate](https://github.com/lsernau/abc-lean/blob/6b1a33c1a329/src/Theorems/AbcNumberField.lean) at $n=31$ gives $\log e<2^{2^{462}}$. This upper bound leaves a very large interval above the existing search.
+* **Phase rank three.** Under the same qualitative input, use (12) in the working note with the Gaussian section formula. For each axis $r=u,v$, let $c_r=\sqrt{\gcd(e^2,r)}$ and $d_r$ be the squarefree part of $r$. Then $d_r\ge e^{1-\epsilon}c_r^2$ and $c_r\le e^{1/4+\epsilon}$ above a cutoff and outside a fixed exceptional equation, both depending on $\epsilon>0$. The argument still allows two large axial squarefree parts. It does not bound both diagonal squarefree parts or decide existence.
+
 ## Effective enumeration
 
 **[Unrestricted search](notes/edge-sieve.md) gives $e>2\cdot10^{15}$.** Generating the two edge offsets determines all four corners. No candidate survived all 32 prime tests. The exact count of 1,574,860,884,387,649 candidate pairs agrees with a separate calculation. Five smaller tests also gave identical survivor lists using integer arithmetic on the CPU. [Source and checks](code/edge_sieve/)
