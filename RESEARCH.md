@@ -39,6 +39,22 @@ $$
 
 The [audit](audits/joint-radical.md) records a correction at simple center primes, checks of both height normalizations and exact reproduction commands for the [local tests](code/check_joint_radical.py).
 
+### Four Gaussian signs and repeated primes
+
+The [fourfold calculation](notes/fourfold.md) keeps the product of the four normalized Gaussian valuations at each center prime. Let $t$ be the absolute logarithmically weighted mean of these products. At every height,
+
+$$
+ \frac{\Lambda+19D+(17/21)J}{H}\ge
+ \max\left\{\frac{64}{21}+\frac t3,\frac{124+17t}{41},\frac{11+3t}{4}\right\}.
+$$
+
+* **Separate local contributions.** Resolving each progression gives 16 Galois orbits of nodes on an axis and eight on a diagonal. The common divisor of the steps contributes at 256 signed smooth points. The joint inequality also contains the six pair moments, the fourfold moment and, in its elliptic version, all eight marks. It holds to arbitrary tolerance above a cutoff and off a fixed proper equation.
+* **Near equality.** With both sharp height inputs and the same qualifications, approaching the radical exponent $64/21$ requires at least 200 distinct primes whose squares divide $uv(u+v)(u-v)$. At least 142 distinct primes must divide $\gcd(u,v)$, and at least 21 simple center primes must divide a step. These counts do not apply to arbitrary grids.
+* **At most five prime divisors of the center root.** With just the sharp four-term input, four ordinary sign classes of the same parity must each carry a quarter of the logarithmic center, up to the tolerance. With exactly four primes the sign rows form a Hadamard matrix. The proof also gives an every-height alternative involving computable quantities.
+* **Mixed elliptic rank.** Without either sharp estimate, the eight interpolated sign classes each have asymptotic weight $1/8$ off the geometric exceptions. The tests still allow a fully balanced, independent grid at the level of the inequalities.
+
+[Audit and source comparisons](audits/fourfold.md) · [Exact checks](code/check_fourfold.py)
+
 ### A Gaussian radical test
 
 The [working note](notes/gaussian-spacing.pdf) ([source](notes/gaussian-spacing.tex)) combines the outer two points on $y^2=x^3-x$ using complex multiplication. Write $\xi=x(P_1+[\mathrm i]P_{-1})^2$ and $K=\mathbf Q(\mathrm i)$. Let $R_K$ count the primes where $\xi$ or $1-\xi$ fails to be a unit, weighted by half the logarithm of their norms.
@@ -209,6 +225,8 @@ python3 code/check_multipliers.py
 python3 code/check_mixed_descent.py
 python3 code/check_rank.py
 python3 code/check_rank_strata.py
+python3 -B code/check_joint_radical.py
+python3 -B code/check_fourfold.py
 python3 code/check_rank_characters.py
 python3 code/check_rank_primes.py
 python3 code/check_rank_blocks.py
