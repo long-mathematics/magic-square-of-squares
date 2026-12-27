@@ -57,6 +57,16 @@ For ordinary centers with every prime $1\bmod8$, the [quartic matching theorem](
 
 If all eight blocks occur and all primes are $1\bmod16$, the [block search](audits/moving-primes.md) requires at least two block products above 12,000 and one above 20,000. The largest must exceed 32,000 for ratio at most 2 and 40,000 for ratio at most $5/4$. The last range has a second complete modular implementation. The bounds refer to products within sign classes, including prime powers.
 
+### Simultaneous Gaussian square norms
+
+[Four projections and sixteen tests](notes/simultaneous-norms.md) study candidates before imposing the two addition equations. For ordinary centers with one prime per block and 2 a fourth power at each prime, the $5/4$ ratio window is excluded through 100,000 for primes $1\bmod16$, and through 40,000 for primes $1\bmod8$. In the first window the [independent verifier](code/verify_six.cpp) reproduced the [six-prime sieve](code/six_norm.cpp) on all 4,805,487,021,600 disjoint orientations. The two omitted primes are unrestricted for each tested projection.
+
+Without a size cutoff, at fixed positive lower bound on $t_2/E$, simultaneous square norms require either exact addition or a largest addition error of order at least $E^{5/8}$. The number of labelled candidates with eight prime blocks bounded by $X$ is at most $X^{4+o(1)}$ by two elliptic curves.
+
+The [geometric reduction](notes/norm-curves.md) gives a genus-13 curve at each fixed admissible level of an auxiliary invariant. The four triples jointly rule out boundary points of the specified sign types of degree one or two over $\mathbf Q(\mathrm i)$. Assuming non-density for the signed double-cover surfaces, the number of candidates with all eight primes in $[X/C,X]$ is $O_C(X^{1/3}/(\log X)^8)$. The remaining curves and isolated points have not been determined.
+
+[Audit and priority](audits/simultaneous-norms.md) · [Algebra and count checks](code/check_norms.py)
+
 ### Four Gaussian signs and repeated primes
 
 The [fourfold calculation](notes/fourfold.md) keeps the product of the four normalized Gaussian valuations at each center prime. Let $t$ be the absolute logarithmically weighted mean of these products. At every height,
