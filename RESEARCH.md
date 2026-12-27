@@ -87,7 +87,11 @@ Any single row of the degree-65536 example violates the middle equality at some 
 
 The [zero-counting research note](notes/zero-counting.md) derives the upper bound $24n$ for the number of distinct zeros across the two normalized factors of each square norm, where $n$ is the number of geometric marks per direction. **Open problems** include forcing a violation for at least one test from the remaining hypotheses and treating disconnected reductions at 5. The local calculation over $\mathbf F_{125}$ gives 24 normalized edgeless tuples, each with a vanishing three-term sum.
 
-[TeX source](notes/boundary-ties.tex) · [Verification and limitations](audits/boundary-ties.md) · [Boundary checks](code/check_boundary_ties.py) · [Zero counts and finite fields](code/check_zero_counting.py)
+**Where a zero count must come from.** [One test is sharp in genus one](notes/zero-count-limits.md). The curve $(1+x+y)(x+y+xy)=2xy$ and its unramified covers satisfy one unit test over $\overline{\mathbf Q}$ with all six boundary directions, and attain the bound $24n$ with every zero shared between the factors. A proof of the strict inequality must couple at least two tests. For a single test the inequality is an instance of the function-field Vojta conjecture, with this curve in the exceptional set. The orbifold Chern numbers of the corresponding double cover are $c_1^2=c_2=24$, the borderline for Bogomolov's method. Weil reciprocity applied to the same divisors gives a new condition: the norm to $\mathbf Q$ of each aligned sum $\sum\lambda_tV_t$ is a rational square when the two factors share no zero of odd order. It is vacuous for the order-35 example.
+
+**Disconnected reductions at 5.** [Enumeration over $\mathbf F_{5^f}$](notes/disconnected-reductions.md) for $f\le6$ finds edgeless unit rows with no aligned cancellation from $f=4$ on: 416 per row at $f=4$ and 1,000,752 at $f=6$. Local arguments therefore cannot settle the edgeless case. Without connectivity, a genus-one active vertex whose attachment multiplicities are all divisible by 5 meets at most eight of the sixteen directions. Aligned cancellations give pointwise conditions whose coefficients move with the data. For the degree-three data over $\mathbf F_{125}$, no combination of them yields a quadratic differential regular at all three conjugate points. Among split primes below 1500, a degree-one place with four unit ratios is impossible for $p\in\{5,13,17,41,89,233\}$ and forces a connected reduced graph for $p=97$. The edgeless case remains open.
+
+[TeX source](notes/boundary-ties.tex) · [Verification and limitations](audits/boundary-ties.md) · [Boundary checks](code/check_boundary_ties.py) · [Zero counts and finite fields](code/check_zero_counting.py) · [Single-test limits](notes/zero-count-limits.md) · [Disconnected reductions](notes/disconnected-reductions.md) · [Independent review](audits/boundary-ties.md#independent-review-and-priority-check)
 
 ### Four Gaussian signs and repeated primes
 
@@ -292,6 +296,16 @@ python3 code/check_brauer.py
 python3 code/check_dyadic.py
 python3 code/audit_btva.py
 python3 code/audit_edge_ratios.py
+~~~
+
+The checks for the [single-test](notes/zero-count-limits.md#4-reproduction-and-next-steps) and [disconnected-reduction](notes/disconnected-reductions.md#reproduction) notes use SymPy, and the unit-row enumerator is written in C.
+
+~~~sh
+python3 -B code/audit_boundary_ties.py
+python3 -B code/check_single_test.py
+python3 -B code/check_disconnected.py
+python3 -B code/check_weil_reciprocity.py
+gcc -O3 -o unit_rows code/unit_rows.c && ./unit_rows 5 4
 ~~~
 
 The enumeration check verifies the incidence data of the resolution. The valuation script checks 307 Gaussian pair/prime combinations and 2,100 local root configurations. The multiplier script checks the elliptic multiplication identity on 1,360 synthetic inputs. Other checks cover 355 candidate output centers, 31,104 combinations of exponent rows, quartic character tables and dyadic bounds, four Frobenius polynomials, and 63 levels of the finite-depth construction. No test uses or supplies a global solution. The written proofs give the general arguments.
