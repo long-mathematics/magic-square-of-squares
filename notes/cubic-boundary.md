@@ -206,4 +206,6 @@ likewise give both $2\pm C$ up to sign. In either case 3 is square. This proves 
 
 In particular any surviving quartic row with disconnected graph must supply a nonzero $t$ with $t^8\ne1$ and $1-t^8$ square in its field. Otherwise the argument with the two pairs and the four cross tests above would again force all $U_j$ to be signs.
 
+**Follow-up.** The [quartic analysis](quartic-rows.md) excludes disconnected quartic rows whenever the field contains $\sqrt2$ and gives a sharp finiteness threshold for normalized rows with an edge. The [edgeless construction](edgeless-boundary.md) realizes the full support on a high-genus curve.
+
 [Independent checks and priority](../audits/cubic-boundary.md) · [Arithmetic verifier](../code/check_cubic.py) · [Independent divisor enumeration](../code/check_cubic_jacobian.py)
