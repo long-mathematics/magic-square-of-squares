@@ -63,9 +63,11 @@ If all eight blocks occur and all primes are $1\bmod16$, the [block search](audi
 
 Without a size cutoff, at fixed positive lower bound on $t_2/E$, simultaneous square norms require either exact addition or a largest addition error of order at least $E^{5/8}$. The number of labelled candidates with eight prime blocks bounded by $X$ is at most $X^{4+o(1)}$ by two elliptic curves.
 
-The [geometric reduction](notes/norm-curves.md) gives a genus-13 curve at each fixed admissible level of an auxiliary invariant. The four triples jointly rule out boundary points of the specified sign types of degree one or two over $\mathbf Q(\mathrm i)$. Assuming non-density for the signed double-cover surfaces, the number of candidates with all eight primes in $[X/C,X]$ is $O_C(X^{1/3}/(\log X)^8)$. The remaining curves and isolated points have not been determined.
+The [geometric reduction](notes/norm-curves.md) gives a genus-13 curve at each fixed admissible level of an auxiliary invariant. The [cubic boundary theorem](notes/cubic-boundary.md) raises the minimum residue degree of a sign row over $\mathbf Q(\mathrm i)$ to four. The proof classifies all 32 closed cubic points of $y^2=1-t^8$ and rejects the simultaneous square lifts at 17. Assuming non-density for the signed double-cover surfaces, the number of candidates with all eight primes in $[X/C,X]$ is $O_C(X^{1/4}/(\log X)^8)$. The remaining curves and isolated points have not been determined.
 
-[Audit and priority](audits/simultaneous-norms.md) · [Algebra and count checks](code/check_norms.py)
+All sixteen rows occur at degree four on one high-genus curve. For a fixed curve carrying infinitely many comparable configurations, however, the entire boundary must consist of those sixteen rows, with a common degree. Cancellation graphs connected at every row force genus at least two. This excludes the case in which every boundary field is $\mathbf Q(\mathrm i,\sqrt2,\sqrt3)$. General quartic fields remain open.
+
+[Norm audit](audits/simultaneous-norms.md) · [Algebra and count checks](code/check_norms.py) · [Cubic audit and priority](audits/cubic-boundary.md) · [Arithmetic checks](code/check_cubic.py) · [Independent enumeration](code/check_cubic_jacobian.py)
 
 ### Four Gaussian signs and repeated primes
 
