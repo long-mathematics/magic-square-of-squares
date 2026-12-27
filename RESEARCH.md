@@ -73,6 +73,22 @@ The [edgeless example](notes/edgeless-boundary.md) realizes the entire support o
 
 [Norm audit](audits/simultaneous-norms.md) · [Algebra and count checks](code/check_norms.py) · [Cubic audit and priority](audits/cubic-boundary.md) · [Arithmetic checks](code/check_cubic.py) · [Independent enumeration](code/check_cubic_jacobian.py)
 
+### Low-genus curves and edgeless rows
+
+For the [boundary valuation draft](notes/boundary-ties.pdf), order the four valuations of the aligned ratios at an odd place as $b_1\le b_2\le b_3\le b_4$. Under common support the following restrictions hold without a bound on the degree of the mark.
+
+| Genus | Necessary condition |
+| --- | --- |
+| 0 | $b_1=b_2=b_3$ |
+| 1 | $b_1=b_2=b_3$ or $b_2=b_3=b_4$ |
+| 2 through 4 | $b_2=b_3$ |
+
+Any single row of the degree-65536 example violates the middle equality at some odd place. For genus at most one and all sixteen directions of common size, if all aligned ratios are units above a fixed prime over 5, at least one reduced graph must be disconnected. Some mark must then have residue degree at least three at that prime. The order-35 example in §10 gives compatible local expansions whose graphs stay disconnected. Realizing them on a single curve remains open.
+
+The [zero-counting research note](notes/zero-counting.md) derives the upper bound $24n$ for the number of distinct zeros across the two normalized factors of each square norm, where $n$ is the number of geometric marks per direction. **Open problems** include forcing a violation for at least one test from the remaining hypotheses and treating disconnected reductions at 5. The local calculation over $\mathbf F_{125}$ gives 24 normalized edgeless tuples, each with a vanishing three-term sum.
+
+[TeX source](notes/boundary-ties.tex) · [Verification and limitations](audits/boundary-ties.md) · [Boundary checks](code/check_boundary_ties.py) · [Zero counts and finite fields](code/check_zero_counting.py)
+
 ### Four Gaussian signs and repeated primes
 
 The [fourfold calculation](notes/fourfold.md) keeps the product of the four normalized Gaussian valuations at each center prime. Let $t$ be the absolute logarithmically weighted mean of these products. At every height,
@@ -252,6 +268,8 @@ Run from the repository root with Python 3.10 or later, with assertions enabled.
 ~~~sh
 python3 code/magic_vojta.py
 python3 code/check_valuations.py
+python3 -B code/check_boundary_ties.py
+python3 -B code/check_zero_counting.py
 python3 code/check_balanced_directions.py
 python3 code/check_paired_intervals.py
 python3 code/check_paired_wronskian.py

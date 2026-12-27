@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,booktabs,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{RGB}{26,54,77}
+\definecolor{accent}{RGB}{7,97,99}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={Three tied valuations at the boundary of the simultaneous Gaussian norm cover}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\head}[1]{\par\medskip\noindent{\color{ink}\bfseries #1}\quad}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}MAGIC SQUARES OF SQUARES}
+\fancyhead[R]{\small\color{accent}Simultaneous Gaussian norms}
+\fancyfoot[L]{\small\color{ink}Research note \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\raggedbottom
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\begin{document}
+{\LARGE\bfseries\color{ink} Three tied valuations at the boundary of the\\[3pt] simultaneous Gaussian norm cover\par}
+\smallskip
+{\color{accent}Research draft \quad $\cdot$ \quad AI-generated mathematical argument \quad $\cdot$ \quad Unrefereed\par}
+\medskip
+\noindent
+At any odd place, the four leading coefficients of a boundary row on a curve of genus at most one have three equal valuations after the signs are aligned. In genus zero these are the three smallest. This excludes entire classes of edgeless rows in arbitrary degree. When all ratios are units above 5, at least one reduced graph must be disconnected, and some local residue degree must be at least three. These obstructions leave a global realization problem open.
+
+\sect{1. Setting and results}
+Put $K=\QQ(\ii)$. On a smooth projective geometrically integral curve $X$ over a number field containing $K$, take four nonzero functions $Z_i$ and set $W_i=Z_i^2$. Assume the function field contains fourth roots of $W_i^\epsilon/W_j^\delta$ for all $i\ne j$ and signs. For each of
+\[
+ (-1,-1,1,0),\quad (-1,1,0,1),\quad (2,0,-1,-1),\quad (0,2,-1,1)
+\]
+as $\lambda$, and each sign choice on its support, require
+\[
+ w_{\lambda,\sigma}^2=
+ \left(\sum_j c_j W_j^{\sigma_j}\right)
+ \left(\sum_j c_j W_j^{-\sigma_j}\right),\qquad c_j=\lambda_j\sigma_j.
+ \tag{1}
+\]
+Changing all three signs preserves the product. Assume that at each point $P$ in the union of the zero and pole sets the orders of the $Z_i$ form a sign row $s\in\{\pm1\}^4$. Write
+\[
+ U_j(P)=\res_P\left(W_1^{s_1}/W_j^{s_j}\right),\qquad V_j=s_j U_j.
+\]
+In particular $U_1=1$. Each $U_j$ is a nonzero fourth power in the field of $P$. In the cancellation graph a pair of distinct slots $j,k$ is joined if $\lambda_jV_j+\lambda_kV_k=0$ for some triple containing both. The row is edgeless if all these sums are nonzero.
+
+\begin{thm}\label{main}
+At any place of the field of $P$ above an odd rational prime, order the valuations $v(U_j)$ as $b_1\le b_2\le b_3\le b_4$.
+\begin{enumerate}
+\item If $g(X)\le4$, then $b_2=b_3$.
+\item If $g(X)\le1$, then at least three of the four $b_i$ are equal.
+\item If $g(X)=0$, then $b_1=b_2=b_3$.
+\end{enumerate}
+There is no restriction on the degree of $P$, the number of points of each row, or the reduction type of $X$.
+\end{thm}
+\noindent The common-support hypothesis comes from the support lemma in [1] for a fixed curve carrying infinitely many comparable eight-prime configurations. Neither exact addition equation is used. Theorem \ref{main} also applies when some cancellations occur.
+
+\newpage
+\sect{2. A local constraint at equal absolute valuations}
+Complete at the chosen place and pass to the completed algebraic closure. Mark all the geometric zeros and poles. On a semistable skeleton with rays to these marks put
+\[
+ h_j=v(Z_j),\qquad M_1\ge M_2\ge M_3\ge M_4
+ \quad\text{the decreasing rearrangement of } |h_1|,\ldots,|h_4|.
+\]
+By the slope and genus formulas [2], each $h_j$ is piecewise affine and harmonic at finite points. Its slopes on the rays are $s_j$. At a vertex, outgoing slopes are orders on the smooth projective residue curve $Y$ of the normalized reductions. Moreover
+\[
+ g(X)=b_1(\text{graph})+\sum_x g(Y_x),
+ \tag{2}
+\]
+where $b_1(\text{graph})$ is the cycle rank. Subdivide at changes of order or sign. Isolated crossings have rational value-group distance and give type-two vertices after subdivision. Ties on an interval persist along its interior. All residue calculations use the algebraically closed residue field $k$ of odd characteristic $p$.
+
+\begin{lem}\label{wall}
+If $g(X)\le4$ and $|h_i|=|h_j|>0$ at a finite point, this equality persists on a neighborhood. If $h_i=h_j=0$ and the two other coordinates are nonzero, both $h_i,h_j$ remain zero locally.
+\end{lem}
+\begin{proof}
+Choose signs giving $\sigma_i h_i=\sigma_j h_j=a\ge0$ and choose the third sign on $k'$ in a triple through $i,j$ so that $\sigma_{k'} h_{k'}<a$. This is possible in each of the two triples under either hypothesis. Divide (1) by $W_{k'}^{\sigma_{k'}}/W_i^{\sigma_i}$, a square. In the first sum only slot $k'$ contributes after scaling, and in the second only $i,j$ contribute. Thus
+\[
+ c_{k'}(c_i+c_j t^4)\ \in k(Y)^2,\qquad
+ t^4=\overline{W_i^{\sigma_i}/W_j^{\sigma_j}}.
+ \tag{3}
+\]
+Here zero is allowed, and the chosen fourth root reduces to a function $t$. For fixed signs of $i,j$ the two coefficient ratios differ even modulo $p$. The absolute determinants of the two coefficient rows on any pair are 1 or 2.
+
+If $t$ varies, these two square roots give a map from $Y$ to the smooth model of a biquadratic cover of $\PP^1_t$. Its two quartics have disjoint sets of four simple zeros, and the cover is unramified at infinity. Riemann--Hurwitz gives $2g-2=-8+16=8$. A map to this genus-five curve is impossible by (2), also for inseparable maps by factoring off Frobenius. Thus $t$ is constant. All outgoing slopes of $\sigma_i h_i-\sigma_j h_j$ vanish. For a zero pair this holds for both relative signs, proving the claim.
+\end{proof}
+
+\head{Why the ray slopes alone do not suffice.}
+On a terminal ray the $|h_j|$ have slope one, but their constant terms may differ. Lemma \ref{wall} controls a meeting of two coordinates. It does not assert that a meeting occurs.
+
+\newpage
+\sect{3. The two middle values and the elliptic exception}
+On $\{M_2>0\}$, the functions $M_1,M_2$ are locally signed coordinates by Lemma \ref{wall}, hence harmonic. The locus $M_3=0$ there is both closed and open by the zero-pair assertion. It cannot contain a component. Such a component would contain no terminal ray and would have $M_2=0$ on its boundary, contradicting the maximum principle. Here and below we use that the graph is finite after truncating the rays and that the marked set is nonempty.
+
+Consequently $M_3$ too is harmonic on $\{M_2>0\}$. The difference $M_2-M_3$ vanishes on its boundary and is constant along the far end of each ray. The maximum principle gives
+\[
+ M_2=M_3. \tag{4}
+\]
+For clarity, a component without boundary would be the whole graph. That is impossible since $M_2$ would be harmonic everywhere with slope one along every end. On a component with boundary, truncate the rays where the difference has zero slope. A positive maximum propagates to the boundary by harmonicity.
+
+On any component of $\{M_1>0\}$ without a point where just one coordinate is nonzero, the identical argument gives $M_1=M_2$. At a point $x$ with just one nonzero coordinate $h_d$, consider any two other slots $i,j$. For both relative signs, (3) holds using the triple containing $d$. A nonconstant $t$ would map $Y_x$ to a genus-one curve, since one quartic with four simple zeros now occurs. In genus zero this is impossible. Hence the three zero coordinates would all stay zero locally. The singleton locus would be closed and open in its component of $\{M_1>0\}$, which must contain a ray by the maximum principle for $M_1$. This proves $M_1=M_2=M_3$ in genus zero.
+
+\head{Genus one.}
+Suppose a component of $\{M_1>0\}$ contains a singleton. Every component $D$ of $\{M_2>0\}$ within it abuts a singleton along an edge, by connectedness and subdivision. At such an attachment $x$, some $t$ in (3) varies. Thus $g(Y_x)=1$, and there can be only one such $x$ by (2). A nonconstant $t$ gives a map between genus-one curves, unramified after removing a power of Frobenius. The coordinate $t$ on the quartic model has simple zeros and poles. Consequently every nonzero outgoing order of such a $t$ is, in absolute value, a power of $p$, hence odd.
+
+Take the direction into $D$. By (4) the three initially zero coordinates have absolute slopes $m,m,l$ with $m>0$ and $0\le l\le m$. A signed ratio of the two slots of slope magnitude $m$ gives $|\ord(t)|=m$, since $t^4$ is a ratio of signed squares. If $l<m$, the two relative signs on an $m,l$ pair give orders of magnitudes $(m+l)/2$ and $(m-l)/2$, both positive odd integers. Their sum $m$ cannot be odd. Thus $l=m$. All three are tied on the incident edge and stay tied throughout $D$ by Lemma \ref{wall} and continuity, as their common magnitude cannot reach zero in $D$.
+
+\newpage
+\sect{4. Consequences for rows and neighboring signs}
+Near $P$ take a local parameter $z$ and write $Z_j^{s_j}=a_j z+O(z^2)$. Far along the ray one has
+\[
+ |h_j|=v(z)+v(a_j),\qquad v(U_j)=2(v(a_1)-v(a_j)).
+ \tag{5}
+\]
+Thus (4) gives the middle tie in Theorem \ref{main}. Three tied largest absolute phase valuations give three tied smallest valuations of $U_j$. In the exceptional component of genus one, three tied smallest absolute phase valuations give three tied largest valuations of $U_j$. This proves the theorem.
+
+\begin{cor}\label{paired}
+In genus zero, suppose $v(U_d)$ exceeds the three equal remaining values at a geometric mark of row $s$. Some geometric mark has row $s^{(d)}$, obtained by flipping just $d$. For each fixed place of the base, the sums of these positive excesses on the two rows agree, counting all geometric marks. The same conclusion holds in genus one for positive excesses.
+\end{cor}
+\begin{proof}
+Work on the component $A$ of $\{M_1>0\}$ containing the ray. By the description in \S3, a strict positive excess forces three fixed slots with common magnitude $H=M_1>0$ and constant signs on $A$. Indeed at each positive tie the set of indices at the maximum is locally constant. The fourth coordinate $J=h_d$ satisfies $|J|<H$. Both functions are harmonic and vanish on the finite boundary of $A$.
+
+Truncate the rays and sum the outgoing fluxes of $H\,dJ-J\,dH$ around the vertices. Interior edges cancel since the functions are affine on each edge, and finite boundary terms vanish. The remaining sum is
+\[
+ 0=\sum_P (s_d(P)H-J)
+   =\frac12\sum_P s_d(P)\left(v(U_d(P))-\min_j v(U_j(P))\right),
+\]
+using (5) at the cut on each ray. Both signs occur, and summing by components proves the claim.
+\end{proof}
+
+\head{A refinement by reduction.}
+The matching also holds separately at each fixed tuple of reductions of the ratios $W_i^{s_i}/W_j^{s_j}$ among the three maximum slots. In fact their valuations are zero throughout $A$, and their reductions are constant at every vertex by (3). These constants agree along each edge. To see this, on a closed subannulus in the edge the Laurent series of such a unit has a unique dominant constant term in its interior, by the constant valuation. At an endpoint the nonzero value of the constant reduction in the edge direction is the same residue. The same argument applies on a terminal annulus by taking the value at its mark.
+
+This gives a test across different row fields, without requiring either to be Galois. In genus zero, after local primitive normalization of the four $U_j$, at most one is a nonunit at any odd place. In particular, at least one of $U_2$ and $U_4/U_3$ is a unit there in either genus.
+
+\newpage
+\sect{5. The exceptional component for a rational norm-one curve}
+Suppose now that $X$ descends to $\QQ$, the functions and roots are defined over $K$, and coefficient conjugation sends $Z_j$ to $Z_j^{-1}$. These are the hypotheses of the original lifted problem. There is a further restriction on the direction of an unequal valuation.
+
+\begin{thm}\label{exception}
+For $g(X)\le1$, the case $b_1<b_2=b_3=b_4$ of Theorem \ref{main} requires genus one and $p\equiv1\bmod 8$. The exceptional slot $d$ of smallest valuation is 1 or 2. At a fixed place of $K$, all such marks belong to a single pair of oriented rows, related by reversing the three signs other than $d$. The sums of the positive gaps $b_2-b_1$ in these rows agree.
+\end{thm}
+
+\begin{proof}
+By \S3 there is a vertex $x$ of residue genus one with just $h_d\ne0$. It is unique even among type-two points, since any two of them can be included in one refinement in (2). If $p$ is inert, a local Galois element inducing conjugation on $K$ fixes $x$ and negates every $h_j$ there, which is impossible. Hence $p\equiv1\bmod4$, in particular $p\ge5$.
+
+If $d=3$ or $4$, use the weighted triple on $1,3,4$. The remaining two slots have coefficients of absolute values 2 and 1. For the same two slots, reversing both signs in (3) replaces $t$ by $t^{-1}$ up to fourth roots of unity. Clearing $t^4$ gives two binomials with determinant $\pm3$. Thus both relative signs force constant ratios by the genus-five argument. The two zero coordinates in this pair then have zero slopes, contrary to the three equal positive magnitudes at an attachment. Hence $d=1$ or $2$.
+
+\head{Coherence of signs.}
+Write $z_i=\overline{Z_i}\in k(Y_x)$ for $i\ne d$. At each point $y$ of $Y_x$ with a zero or pole of some $z_i$, the three orders have the same absolute value $m_y$, a power of $p$, by the argument of \S3 in that tangent direction. All other directions have zero orders. For each pair and signs we have
+\[
+ t^2=\pm z_i^{\epsilon}/z_j^{\delta},\qquad
+ 1+c t^4\in k(Y_x)^2,\qquad c\in k^\times .
+\]
+For any nonconstant $t$ the map to its elliptic quartic has inseparable degree $p^a$. Every nonzero order of $t$ has absolute value $p^a$, since its separable part is unramified. These orders are among the $m_y$.
+
+Let $q=\min_y m_y$, taken over the nonempty support. All $t$ are $q$-th powers in the function field by Frobenius factorization. Each $z_i$ is also a $q$-th power, since up to a scalar it is the product of square roots of $z_i/z_j$ and $z_i z_j$. Extract the common $q$-th roots. If any new magnitude were still divisible by $p$, the three pair functions with nonzero orders there would all be $p$-th powers. Their squares are the three pairwise products of the locally oriented $z_i$, so the $z_i$ would all be $p$-th powers as well, contradicting the minimum one. Here and below in the local calculation we use the extracted functions.
+
+\newpage
+\noindent
+At any point $y$ of this support, orient the three $z_i$ to have simple zeros. Let $t_{ij}$ square to the corresponding product up to sign. All three elliptic maps are separable. For a fixed nonzero regular differential $\Omega$ on $Y_x$, their pullbacks satisfy
+\[
+ \frac{dt_{ij}}{\sqrt{1+c_{ij}t_{ij}^4}}=a_{ij}\Omega,\qquad a_{ij}\in k^\times .
+\]
+Use any one of these $t_{ij}$ as a parameter $u$. Dividing the differential identities gives $dt_{ij}/du=a+O(u^4)$ with $a\ne0$. As $p\ge5$, this implies $t_{ij}=au+O(u^5)$, even at $p=5$. Thus each locally oriented $z_i$, a product of two $t$'s divided by the third up to sign, satisfies $d\log z_i=du/u+O(u^3)\,du$. Consequently
+\[
+ (d\log z_i)^2-(d\log z_j)^2
+\]
+is regular everywhere and vanishes at each mark on $Y_x$. It is zero since the canonical bundle on a genus-one curve is trivial. The logarithmic differentials agree up to fixed signs. Their residues at the zeros and poles are $\pm1$ and distinguish the signs. The divisors therefore agree up to sign. This conclusion persists on restoring the common $q$-th powers.
+
+\head{The constant field.}
+Choose the resulting fixed signs $e_i$ so that $b_i'=e_i\overline{W_i}^{e_i}=a_i R$ for nonzero constants $a_i$ and one nonconstant $R$. For a pair $i,j$ other than $d$ take $\sigma_i=e_i,\sigma_j=-e_j$ in its triple with $d$. The reduced two-term sum is
+\[
+ \lambda_i b_i'-\lambda_j/b_j'.
+\]
+After removing constant and square factors over $k$, its square condition is $1-r_{ij}T^4$ square, with $R=T^2$ and $r_{ij}=(\lambda_i/\lambda_j)a_i a_j$. If two $r_{ij}$ differed, the same genus-five argument would apply to $T$. Equating the three yields
+\[
+ d=1:\quad b_2'=b_3'=-b_4',\qquad
+ d=2:\quad b_1'=b_3'=b_4'.
+\]
+Choose the sign of $d$ so that $\sigma_d h_d>0$. The reduction of $w_{\lambda,\sigma}/Z_d^{-\sigma_d}$ has square $c_d(\lambda_i b_i'-\lambda_j/b_j')$. Compare the unit triple $123$ with the weighted triple through $d,3,4$ in the pair orders $(2,3),(3,4)$ for $d=1$ and $(1,3),(3,4)$ for $d=2$. The two sums are both $-b_3'-1/b_3'$. Their coefficients $c_d$ have ratio $\pm2$. The ratio of the reduced roots is a constant with square $\pm2$. Each root is the reduction at the unique $x$ of a function defined over $\QQ_p$, so this constant is Galois fixed, hence in $\FF_p$. Therefore $p\equiv1\bmod8$.
+
+Finally the dominant coordinate has fixed sign on its component. The other three have common absolute value and the fixed relative signs at $x$ just proved, which propagate along every incident nonzero branch. They vanish together elsewhere on the singleton locus. Apply the flux calculation of Corollary \ref{paired} with $H=|h_d|$ and $J$ any one of these three coordinates. This pairs the two rows and proves equality of the gap sums.
+\end{proof}
+
+\newpage
+\sect{6. Arithmetic exclusions in all degrees}
+\head{Places over 5 and 13.}
+Suppose a mark has residue field $M$ with a place of residue field $\FF_5$ or $\FF_{13}$. This means residue degree one at the indicated place, allowing ramification and arbitrary $[M:K]$. In genus at most one the only possible patterns are
+\[
+\begin{array}{ccl}
+\toprule
+\text{Signs} &\text{Unique larger valuation}&
+      \text{Rows with }s_1=+1\\
+\midrule
+ s_1=s_3=s_4 & 2 & ++++,\quad +-++\\
+ s_2=s_3=-s_4 & 1 & +++-,\quad +--+\\
+\bottomrule
+\end{array}
+\]
+In particular the rows $++-+$, $++--$, $+-+-$, $+---$ and their negatives cannot have such a place. For a quartic field over $K$ at one of these excluded rows, every residue degree over 5 and 13 is even, since a degree-three place would leave a degree-one place.
+
+To check this, align the signs with $s$ except at a single flipped slot $i$ in (1). Reduction at the mark after dividing by the leading square gives $\lambda_i(\lambda_j V_j+\lambda_k V_k)$ square, including zero. With $(A,B,C,D)=(V_1,V_2,V_3,V_4)$ the twelve tests up to sign are
+\[
+ \begin{gathered}
+ A\pm B,\qquad 2(C\pm D),\qquad A-C,\quad 2A-C,\quad A-D,\quad 2A-D,\\
+ B-C,\qquad 2B-C,\qquad B+D,\qquad 2B+D .
+ \end{gathered}
+\]
+Divide all entries by a fourth power of minimal valuation among the $U_j$. A unique minimum is impossible, since the tests would force 2 square in the residue field. By Theorem \ref{main} there are therefore four or three units. Each nonzero reduction lies in $s_j(\FF_p^\times)^4$. The fourth-power groups are $\{1\}$ and $\{1,3,9\}$ for 5 and 13. Testing these sets gives the table. Equivalently, the fourth-power ratio of two units in slots 1 and 2 would require both $1\pm t^4$ square, which fails for every entry in either group. Hence exactly one of 1 and 2 drops out. Relative to the remaining one, a signed ratio $w$ on the other side must make $1-w,2-w$ squares. Only $w=1$ works among the signed fourth powers, taking the negative ratio for the pair $24$.
+
+\head{An exclusion at any odd prime.}
+The full-support example [3] has eight projective rows $s_m=(1,\pm1,\pm1,\pm1)$ in lexicographic order with plus first. Its residue data are
+\[
+ U_j(m)=\prod_{\ell:\,s_{\ell j}\ne s_{mj}}
+       \left(\frac{m-\ell}{m+\ell}\right)^4 .
+\]
+For $m=1$ the 3-adic valuations are $(0,-8,0,-8)$ with $v(3)=1$. The two middle entries after sorting differ. The same obstruction applies to $m=2,4,5,7,8$ at 3, to $m=3$ at 11, and to $m=6$ at 13. Any one of these rows, even after extension of its field, forces genus at least five under the common-support hypothesis.
+
+\newpage
+\sect{7. A global obstruction when the odd valuations all agree}
+At a fixed odd place, new edges can appear by reduction even when the original graph is empty. We use the square equations on the components where all four phase valuations are zero.
+
+\begin{thm}\label{unit}
+Suppose all sixteen directions occur, each with $n$ geometric marks, and $g(X)\le1$. Fix a place of the base over $p\ge5$. Assume that at every geometric mark, all the $U_j$ are units at this place and the graph formed using the \emph{reductions} of the $V_j$ is connected. Then necessarily
+\[
+ g(X)=1,\qquad p>5,\qquad p\mid n.
+\]
+In particular, at $p=5$ such data cannot occur, in any degree.
+\end{thm}
+
+\head{Reduction to residue curves.}
+At every finite graph point the four $|h_i|$ agree. Indeed in each component of $\{M_1>0\}$ the set of indices attaining $M_1$ is locally constant by Lemma \ref{wall}. There is a terminal ray, and on it all indices attain the maximum by (5). The signs are fixed throughout this component. Along it the aligned ratios have constant reductions by (3) and the annulus argument in \S4.
+
+At any vertex with $h=0$ incident to a nonzero slope, consider the reductions of the four phases on its residue curve $Y$. Call such a vertex active. At least one exists since there are different directions. A branch leaving zero with positive magnitude slope $m$ gives orders $(s_j m)_j$ for the reductions of the $Z_j$. The corresponding leading ratios on $Y$ are the reductions from the terminal marks in that component. This follows by evaluating the valuation-zero aligned ratio at the tangent direction of the branch. All zeros and poles on $Y$ arise this way. Equation (1) still holds upon reduction, since the factors at the vertex have nonnegative valuation.
+
+Extract a common maximal power of Frobenius from the reduced $Z_j$, so some logarithmic differential is nonzero. The square conditions persist, since $p$ is odd. Magnitudes $m$ are divided by the same power, and Frobenius preserves all cancellation equalities. Use $W_j$ now for the squares of the extracted functions on $Y$ and write $\omega_j=d\log W_j$. At the points of their divisors the orders of $W_j$ are $2m s_j$.
+
+\head{Connected reductions.}
+At an edge $j,k$ flip the third slot in (1). If the aligned pair in the second factor cancels to relative order exactly one, then the product has order $-4m+1$, impossible. Its cancellation to order at least two implies $s_j\omega_j-s_k\omega_k$ vanishes there. Thus $\omega_j^2-\omega_k^2$ is regular there. Adding along paths shows all such differences are regular on $Y$.
+
+In genus zero all four differentials agree up to sign. In genus one write $f_j=\omega_j/\Omega$ for a nowhere zero regular differential $\Omega$. Then $f_j^2=L+a_j$ for constants $a_j$. If $L$ varies, two $a_j$ agree. Otherwise the four distinct linear factors define a degree-16 cover of the $L$-line with index two over their four roots and infinity, of genus five. This would give an impossible map from $Y$.
+
+\newpage
+\sect{8. Counting zeros on a residue curve}
+We show that if two logarithmic differentials agree up to sign, the corresponding signed ratio is constant. Choose $j,k$ and signs $e_j,e_k$ giving
+\[
+ A=W_j^{e_j},\quad B=W_k^{e_k},\quad d\log A=d\log B=\eta .
+\]
+Let $a$ count points of the common support with $p\nmid m$, and put $b=\sum m$ over points where $A,B$ have opposite orders. If $b>0$, $A/B$ is a nonconstant $p$-th power of degree $2b$, by summing the absolute orders and halving. Thus any specified value has at most $2b/p$ distinct preimages.
+
+In each of the two triples through $j,k$, denote the third slot by $i$. Write $\alpha=\lambda_j e_j$, $\beta=\lambda_k e_k$. Take $\tau=\pm1$, $C=W_i^\tau$, $\gamma=\lambda_i\tau$ and
+\[
+ P=\frac{\alpha A+\beta B}{\gamma C},\qquad
+ Q=\frac{(\alpha/A+\beta/B)C}{\gamma},\qquad
+ \theta=d\log P=\eta-\tau\omega_i=-d\log Q.
+\]
+Equation (1) makes $(1+P)(1+Q)$ square. Use only signs with $\theta\ne0$. If $a>0$ there is at least one per triple. If $a=0$, omit a triple only when $\eta=\omega_i=0$.
+
+Let $N$ be the total pole degree of $P$ and $Q$ together, also the total number of zeros with multiplicity of $1+P$ and $1+Q$. We need that an unshared zero has even multiplicity even if the other factor has a pole. Outside the support this follows immediately. At opposite orders both numerators $\alpha A+\beta B$ and $\alpha/A+\beta/B$ have order $-2m$, so one of $P,Q$ has pole order $4m$ and the other has order zero. When $A,B$ have equal orders and $C$ has that same order, neither $P$ nor $Q$ has a pole. When $A,B$ have equal orders and $C$ has opposite order, one of $P,Q$ has strictly positive order, so its shifted factor is a unit. Thus any zero opposite a pole sees an even pole order.
+
+If a shifted factor vanishes to order $r>0$, then $\ord\theta\ge r-1$. Hence an unshared zero contributes at most $2\ord\theta$, and a shared zero at most $2+2\ord\theta$. Shared zeros require
+\[
+ (\alpha A+\beta B)(\alpha/A+\beta/B)=\gamma^2,
+\]
+a quadratic in $A/B$. Thus there are at most $4b/p$ common zeros. If $a_\tau$ is the number of poles of $\theta$, all simple, we obtain
+\[
+ N\le 8b/p+2a_\tau. \tag{6}
+\]
+Here we used $g(Y)\le1$ to bound the degree of the zero divisor of $\theta$.
+
+\newpage
+\sect{9. Finishing the obstruction}
+Assume first $a>0$ and $b>0$. At the $a$ points, $A,B$ have the same order since their logarithmic differentials agree. For a given triple let $G_i$ count those of the $a$ points at which the polar sum has no leading cancellation. This sum is $\alpha A+\beta B$ when $A,B$ have poles and $\alpha/A+\beta/B$ when they have zeros. The two triples have different coefficient ratios, so $\sum_iG_i\ge a$.
+
+At a point counted by $G_i$, exactly one sign $\tau$ gives $C$ the opposite order to $A$. It contributes a pole of order $4m$ to $P$ or $Q$, and $\theta$ has nonzero residue there. Each of the $a$ points contributes a pole to exactly one of the two $\theta$'s. Every opposite-order point contributes $4m$ to $N$ for each sign used. Summing (6) over the $r_i\ge1$ usable signs gives
+\[
+ 4G_i+4r_i b\le 8r_i b/p+2a .
+\]
+Adding the two inequalities contradicts $p\ge5$ and $b>0$. If $a=0$ and $b>0$, even one usable sign contradicts (6), and some sign works because the four differentials are not all zero.
+
+\head{Rational residue components.}
+Here $a>0$. Use the pair $12$, for which the differentials agree up to sign. We have ruled out $b>0$. If $b=0$, write $A/B=r$ constant. For the two unit triples the constant products $PQ$ are $2\pm(r+1/r)$, summing to 4. In characteristic at least five at least one product lies outside $\{0,1\}$. Use that triple. Both sums are nonzero and there are no common zeros. The same count gives $4a\le2a$, a contradiction. Thus no rational residue vertex is active. In genus zero the argument uses only that slots 1 and 2 are in the same connected component at every reduced mark, since that already makes $\omega_1^2-\omega_2^2$ regular.
+
+\head{The unique remaining vertex.}
+By (2) there is a single active vertex, of genus one. Each nonzero component attaches to it and has one fixed sign row. For any pair and any fixed orientations, some rows have opposite orders, so $b>0$. If $a>0$, $L$ has a pole and the repeated pair of \S7 contradicts the count. Hence $a=0$. The original outgoing magnitudes are all divisible by $p$. Summing slopes on the nonzero components for each row shows $p\mid n$, since the outgoing slope on each of its $n$ terminal rays is one in absolute value.
+
+Finally when $a=0$, the four $\omega_i$ are regular and all are $\FF_p$-multiples of one nonzero $d\log f$. Indeed if $d\log g=c\,d\log f$ for $c\in k$, expand $g$ in the basis $1,f,\ldots,f^{p-1}$ over $k(Y)^p$. Comparing coefficients after differentiation gives $c\in\FF_p$. At $p=5$ there are only three scalars up to sign, including zero. Thus a repeated pair exists and $b>0$ is again impossible. This proves Theorem \ref{unit}.
+
+\head{Consequence at 5.}
+If all $U_j$ are units at all marks over a fixed prime above 5, at least one reduced graph is disconnected. In particular some mark must have local residue degree at least three over $\FF_5$. In $\FF_{25}$ the signed fourth powers are the sixth roots of unity, and the tests $1\pm B$, $1-C,2-C$, $1-D,2-D$ after setting $A=1$ force $B,C,D=\pm1$. The pairs $12,34$ and at least one cross edge then connect the graph. In particular if $n=4$ with one closed point per direction, there must be a quartic row field in which this prime is inert. Indeed a degree-three place would force a degree-one place, excluded for four units by \S6.
+
+\newpage
+\sect{10. Scope and remaining case}
+An immediate application excludes the formal pattern $(1,16,256,4096)$ at every row, even over fields splitting all the tests. It has no cancellation in characteristic zero and has equal valuations at all odd places. At 5 the ratios reduce to one and Theorem \ref{unit} applies.
+
+Here are leading data that escape the valuation and connectedness obstructions. Take a primitive $35$th root of unity $\zeta$. At each of the eight rows with $s_1=1$ prescribe
+\[
+ (U_1,U_2,U_3,U_4)=(1,\zeta,\zeta^2,\zeta^3)
+\]
+and use conjugate data on the opposite rows. These are fourth powers since $35$ is odd. Every pair test and every aligned product $(\sum_j\lambda_j V_j)(\sum_j\lambda_j/V_j)$ is nonzero. Indeed the two sums, after clearing negative exponents, involve nonzero polynomials of degree at most three, whereas $\zeta$ has degree 24 over $\QQ$.
+
+Adjoin square roots of all these tests and their conjugates to $K(\zeta)$. In this field one can take all sixteen roots in formal Laurent series at each row, using $W_j^{s_j}=z^2/U_j$ and $Z_j^{s_j}=z/\sqrt{U_j}$. The aligned products are constants. For a flip the leading coefficient is a square times its test and the order is $-4$, so formal square roots exist in characteristic zero. The signed ratios have fourth roots as well. This common field is only a splitting field for the expansions.
+
+All $U_j$ are units. At any odd prime the reduced order of $\zeta$ is 35, 7 or 5. No ratio of two distinct entries is a sign. Thus $12,34$ are absent from the reduced graph. A cross edge requires a ratio of signed entries equal to $\pm2$. Neither slot 1 nor slot 2 can meet both 3 and 4, since that would give their ratio equal to a sign. There are at most two edges and the graph remains disconnected.
+
+\head{Remaining question.}
+Can such directions occur together on one rational or elliptic curve satisfying (1) and common support? Formal expansions give no such realization. Even an exclusion of all these curves would leave isolated points and other configurations in the magic-square problem.
+
+\head{Verification.}
+The accompanying \texttt{check\_boundary\_ties.py} compares direct flips with the pair tests, checks the finite fields and evaluates the eight witnesses in \S6. The geometric arguments are by hand.
+\sect{References and scope}
+\noindent [1] Long Mathematics, \href{https://github.com/long-mathematics/magic-square-of-squares/blob/33de2ad59f87f4f5be30c4ede18545fb5fa20115/notes/cubic-boundary.md}{\emph{The cubic boundary and the limit of a local obstruction}}, \S5, and \href{https://github.com/long-mathematics/magic-square-of-squares/blob/33de2ad59f87f4f5be30c4ede18545fb5fa20115/notes/quartic-rows.md}{\emph{Disconnected rows in the four Gaussian projections}}, \S1. Project notes, 26 December 2026.
+
+\noindent [2] M. Baker, S. Payne and J. Rabinoff, \href{https://arxiv.org/abs/1404.0279}{\emph{On the structure of nonarchimedean analytic curves}}, formula (4.18.1) and Theorem 5.15.
+
+\noindent [3] Long Mathematics, \href{https://github.com/long-mathematics/magic-square-of-squares/blob/33de2ad59f87f4f5be30c4ede18545fb5fa20115/notes/edgeless-boundary.md}{\emph{An edgeless boundary with full support}}. Project note, 26 December 2026.
+
+\medskip
+\noindent\small The exact-grid classification in \href{https://aixiv.online/html/2612.02329v2}{\emph{Curves of genus at most one on the surface of $3\times3$ magic squares of squares}} concerns the addition equations. We use only the larger norm cover. No priority claim is made.
+\end{document}
+
